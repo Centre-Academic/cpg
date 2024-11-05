@@ -13,4 +13,12 @@ export default defineNuxtConfig({
       brands: ['orcid', 'google-scholar', 'github', 'twitter'],
     },
   },
+  gsap: {
+    composables: true,
+    provide: false,
+    extraPlugins: {
+      scrollTrigger: true,
+      flip: true,
+    },
+  },
 });
