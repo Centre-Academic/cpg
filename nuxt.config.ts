@@ -5,5 +5,12 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/tailwindcss',
     '@hypernym/nuxt-gsap',
+    '@vesp/nuxt-fontawesome',
   ],
+  fontawesome: {
+    icons: {
+      solid: ['envelope'],
+      brands: ['orcid', 'google-scholar', 'github', 'twitter'],
+    },
+  },
 });
