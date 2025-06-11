@@ -8,6 +8,7 @@ export default defineNuxtConfig({
       '@nuxt/ui',
       '@hypernym/nuxt-gsap',
       '@vesp/nuxt-fontawesome',
+      '@vueuse/motion/nuxt',
     ],
     fontawesome: {
         icons: {
