@@ -1,28 +1,25 @@
 <script setup lang="ts">
-onMounted(() => {
-    const tl = useGsap.timeline();
-
-    tl
-        .from('#name', { x: -800, opacity: 0, duration: 1 })
-        .from('#title', { x: -800, opacity: 0, duration: 1 }, '-=50%');
-});
 </script>
 
 <template>
-    <div class="container flex flex-row justify-end py-24">
-        <div class="basis-2/5 -mr-32 z-10 pt-24 flex flex-col gap-4 items-end">
-            <div id="name" class="text-3xl py-2 px-5 bg-primary-300 rounded-full w-fit titles sm:text-gray-600">Cristian Pachón García</div>
-            <div id="title" class="text-md py-2 px-5 bg-primary-300 rounded-full w-fit titles">Ph. D. Student in Statistics and Operations Research</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 pt-12 md:pt-24">
+        <div>
+            <img src="../assets/man-with-dog.png" class="mx-auto" />
         </div>
-        <div class="basis-3/5">
-            <img src="../assets/man-with-dog.png" width="80%" />
+        <div class="flex flex-col gap-5 md:text-right md:order-first">
+            <h3 class="flex flex-col">
+                <span class="font-bold text-2xl">Cristian</span>
+                <span class="font-black text-5xl">Pachón-García</span>
+            </h3>
+            <div>
+                <p>
+                    Cristian Pachón García is a Ph.D. Candidate at the Universitat Politècnica de Catalunya since  1-12-2020 in the Explainable Machine Learning field, holding a 3 years AQU Doctorate Scholarship. He holds a B.Sc. in Mathematics (2010, UPC), and a M.Sc. in Statistics and Operations Research (2019, UPC). He has followed two Postgraduate Programs at UPC: one in Artificial Intelligence with Deep Learning (2020) and another one in Quantitative Techniques for Financial Products (2012).
+                </p>
+
+                <p>
+                    He has professional experience as Risk Analyst (Banc Sabadell, 2 years), developing risk models in order to manage the credit portfolio using Machine Learning algorithms, Data Scientist (Pagantis, 5 years) reducing credit and fraud risk and increasing customer acceptance by means of Machine Learning algorithms, and Machine Learning Engineer (Softonic, 1 year), improving the main KPI's using Machine Learning algorithms.
+                </p>
+            </div>
         </div>
     </div>
 </template>
-
-<style scoped>
-.titles {
-    background-image: radial-gradient(100% 100% at top right, var(--color-primary-200) 0, var(--color-primary-400) 100%);
-    box-shadow: var(--color-primary-800) 0px -2px 5px inset, var(--color-primary-200) 0px 2px 5px inset;
-}
-</style>

@@ -1,7 +1,5 @@
 <template>
-    <footer class="absolute bottom-0 right-0 left-0
-        bg-radial-[farthest-side_at_bottom_right] from-primary-700 from-50% to-transparent to-95%"
-    >
+    <footer class="bg-radial-[farthest-side_at_bottom_right] from-primary-700 from-50% to-transparent to-95%">
         <div class="h-40 px-5 py-2 flex flex-row justify-end items-end gap-3 text-primary-950">
             <a href="https://orcid.org/0000-0001-9518-4874" target="_blank" title="Cristian Pachón-García - ORCID">
                 <font-awesome :icon="['fab', 'orcid']" class="fa-2x" />
