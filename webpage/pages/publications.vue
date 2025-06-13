@@ -57,5 +57,7 @@ const columns = [
 </script>
 
 <template>
-    <UTable :data="mockPublications" :columns="columns" />
+    <UContainer>
+        <UTable :data="mockPublications" :columns="columns" />
+    </UContainer>
 </template>

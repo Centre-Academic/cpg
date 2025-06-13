@@ -5,7 +5,7 @@
                 <slot />
             </div>
 
-            <Footer />
+            <LayoutFooter />
         </div>
     </UApp>
 </template>

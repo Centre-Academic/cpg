@@ -1,13 +1,13 @@
 <template>
     <UApp>
         <div class="flex flex-col min-h-dvh">
-            <Header />
+            <LayoutHeader />
 
             <div class="flex-grow-1">
                 <slot />
             </div>
 
-            <Footer />
+            <LayoutFooter />
         </div>
     </UApp>
 </template>
