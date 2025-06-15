@@ -8,10 +8,11 @@ const mockPublications = [
         ],
         date: '2024',
         type: 'article',
+        abstract: '',
         links: [
             { label: '', url: '', source: 'journal' },
             { label: '', url: '', source: 'orcid' },
-        ]
+        ],
     },
     {
         title: 'Multidimensional scaling for big data',
@@ -21,9 +22,10 @@ const mockPublications = [
         ],
         date: '2024',
         type: 'article',
+        abstract: '',
         links: [
             { label: '', url: '', source: 'journal' },
-        ]
+        ],
     },
     {
         title: 'Interpreting Machine Learning Models for Survival Analysis: A Study of Cutaneous Melanoma Using the SEER Database',
@@ -35,6 +37,7 @@ const mockPublications = [
         ],
         date: '2024',
         type: 'conference-paper',
+        abstract: '',
         links: [
             { label: '', url: '', source: 'journal' },
         ],
@@ -46,6 +49,7 @@ const columns = [
     { accessorKey: 'title' },
     { accessorKey: 'authors' },
     { accessorKey: 'type' },
+    { accessorKey: 'abstract' },
     {
         id: 'card',
         meta: {
@@ -66,7 +70,7 @@ const filterPublications = ref('');
             :data="mockPublications"
             :columns="columns"
             v-model:global-filter="filterPublications"
-            :column-visibility="{ date: false, title: false, authors: false, type: false }"
+            :column-visibility="{ date: false, title: false, authors: false, type: false, abstract: false }"
             :ui="{
                 tr: 'border-0',
                 td: 'py-2',

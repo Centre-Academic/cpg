@@ -9,6 +9,7 @@ defineProps<{
         url: string;
         source: string;
     }[];
+    abstract: string;
 }>();
 
 const icons = {
@@ -24,12 +25,23 @@ const icons = {
         }"
         class="flex flex-col"
     >
-        <div>
-            <span class="font-semibold">{{ title }}</span> ({{ date }})
-        </div>
-        <div>
-            <span class="italic">{{ authors.join(' - ') }}</span>
-        </div>
+        <UCollapsible>
+            <div>
+                <span class="font-semibold">{{ title }}</span> ({{ date }})
+            </div>
+            <div>
+                <span class="italic">{{ authors.join(' - ') }}</span>
+            </div>
+
+            <template #content>
+                <div class="flex flex-col gap-1 py-2">
+                    <USeparator />
+                    <div class="font-semibold">Abstract</div>
+                    <div>{{ abstract }}</div>
+                </div>
+            </template>
+        </UCollapsible>
+
         <div class="flex flex-row justify-end gap-2 align-middle">
             <div class="flex flex-row">
                 <UButton
