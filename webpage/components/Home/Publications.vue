@@ -49,7 +49,7 @@ const icons = {
 
 <template>
     <div
-        class="w-fit md:max-w-[70%] flex flex-col gap-3"
+        class="w-fit sm:max-w-[70%] flex flex-col gap-3"
         v-motion
         :initial="{
             opacity: 0,
@@ -65,34 +65,11 @@ const icons = {
         <div class="text-center">Publications</div>
 
         <div class="flex flex-col gap-2">
-            <UCard
+            <PublicationCard
                 v-for="(paper, index) in mockPublications"
                 :key="index"
-                :ui="{
-                    root: 'ring-transparent shadow-md shadow-primary-400',
-                }"
-                class="flex flex-col"
-            >
-                <div>
-                    <span class="font-semibold">{{ paper.title }}</span> ({{ paper.date }})
-                </div>
-                <div>
-                    <span class="italic">{{ paper.authors.join(' - ') }}</span>
-                </div>
-                <div class="flex flex-row justify-end gap-2 align-middle">
-                    <div class="flex flex-row">
-                        <UButton
-                            v-for="(link, index) in paper.links"
-                            :key="index"
-                            :icon="icons[link.source]"
-                            size="xl"
-                            variant="ghost"
-                            class="p-1"
-                        />
-                        </div>
-                    <UBadge size="sm" variant="soft" class="rounded-full">{{ paper.type }}</UBadge>
-                </div>
-            </UCard>
+                v-bind="paper"
+            />
         </div>
 
         <UButton

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const mockPublications = [
-    { row: {
+    {
         title: 'Functional relevance based on the continuous Shapley value',
         authors: [
             'Pero Delicado',
@@ -13,8 +13,7 @@ const mockPublications = [
             { label: '', url: '', source: 'orcid' },
         ]
     },
-},
-    { row: {
+    {
         title: 'Multidimensional scaling for big data',
         authors: [
             'Pero Delicado',
@@ -26,8 +25,7 @@ const mockPublications = [
             { label: '', url: '', source: 'journal' },
         ]
     },
-},
-    { row: {
+    {
         title: 'Interpreting Machine Learning Models for Survival Analysis: A Study of Cutaneous Melanoma Using the SEER Database',
         authors: [
             'Carlos',
@@ -39,25 +37,44 @@ const mockPublications = [
         type: 'conference-paper',
         links: [
             { label: '', url: '', source: 'journal' },
-        ]
+        ],
     },
-},
 ];
 
 const columns = [
+    { accessorKey: 'date' },
+    { accessorKey: 'title' },
+    { accessorKey: 'authors' },
+    { accessorKey: 'type' },
     {
-        accessorKey: 'row',
-        cell: ({ cell }) => {
-            const data = cell.getValue();
-            return data.title;
+        id: 'card',
+        meta: {
+            class: {
+                td: 'whitespace-normal',
+            },
         },
-    }
+    },
 ];
 
+const filterPublications = ref('');
 </script>
 
 <template>
-    <UContainer>
-        <UTable :data="mockPublications" :columns="columns" />
+    <UContainer class="flex flex-col w-fit sm:max-w-[70%]">
+        <UInput v-model="filterPublications" class="px-4 self-end" placeholder="Filter..." />
+        <UTable
+            :data="mockPublications"
+            :columns="columns"
+            v-model:global-filter="filterPublications"
+            :column-visibility="{ date: false, title: false, authors: false, type: false }"
+            :ui="{
+                tr: 'border-0',
+                td: 'py-2',
+            }"
+        >
+            <template #card-cell="{ row }">
+                <PublicationCard v-bind="row.original" />
+            </template>
+        </UTable>
     </UContainer>
 </template>

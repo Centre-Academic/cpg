@@ -6,9 +6,9 @@ definePageMeta({
 
 <template>
     <UContainer class="flex flex-col gap-20 items-center">
-        <Presentation />
+        <HomePresentation />
 
-        <Publications />
+        <HomePublications />
     </UContainer>
 </template>
 
