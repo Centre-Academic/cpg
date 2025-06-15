@@ -2,18 +2,33 @@
 import { breakpointsTailwind } from '@vueuse/core';
 
 const { sm } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.sm });
+
+const route = useRoute();
+
+const pageTitle = {
+    publications: 'Publications',
+}[route.name];
+
+const headerTitleItems = ref([
+    {
+        icon: 'lucide:house',
+        to: '/',
+    },
+    {
+        label: pageTitle,
+    }
+]);
 </script>
 
 <template>
     <header class="p-2">
-        <UContainer class="flex flex-row justify-between py-4">
-            <UButton
-                icon="lucide:house"
-                variant="ghost"
-                size="xl"
-                to="/"
+        <UContainer class="flex flex-row justify-between py-4 items-center">
+            <UBreadcrumb
+                :items="headerTitleItems"
                 :ui="{
-                    leadingIcon: 'text-2xl'
+                    separatorIcon: 'text-2xl',
+                    linkLabel: 'text-2xl',
+                    linkLeadingIcon: 'text-2xl',
                 }"
             />
             <LayoutHeaderMenu v-if="sm" />
