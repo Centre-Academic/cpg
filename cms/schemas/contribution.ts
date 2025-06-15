@@ -1,0 +1,27 @@
+import { defineField, defineType } from 'sanity';
+
+export default defineType({
+    type: 'document',
+    name: 'contribution',
+    title: 'Technical contributions',
+    fields: [
+        defineField({
+            name: 'title',
+            title: 'Title',
+            type: 'string',
+            validation: rule => rule.required(),
+        }),
+        defineField({
+            name: 'description',
+            title: 'Description',
+            type: 'internationalizedArrayString',
+            validation: rule => rule.required(),
+        }),
+        defineField({
+            name: 'url',
+            title: 'Url',
+            type: 'url',
+            validation: rule => rule.required(),
+        }),
+    ],
+});

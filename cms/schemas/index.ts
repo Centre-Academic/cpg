@@ -1,0 +1,21 @@
+import about from './about';
+import education from './education';
+import experience from './experience';
+import publication from './publication';
+import contribution from './contribution';
+import conference from './conference';
+import talk from './talk';
+import recognition from './recognition';
+import teaching from './teaching';
+
+export const schemaTypes = [
+    about,
+    education,
+    experience,
+    publication,
+    contribution,
+    conference,
+    talk,
+    recognition,
+    teaching,
+];
