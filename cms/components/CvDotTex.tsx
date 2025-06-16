@@ -1,20 +1,13 @@
-import type { CvSections, Translator } from '../tools/cvDotTex/types';
+import type { CvSections, LanguageConfig } from '../tools/cvDotTex/types';
 
 import { Tool, useClient } from 'sanity';
 import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Grid, Heading, Inline, Stack, Text } from '@sanity/ui';
 import { useEffect, useState } from 'react';
 
-interface LanguageConfig {
-    id: string;
-    code: string;
-    name: string;
-    i18n: Translator;
-}
-
 interface CvDotTexToolOptions {
     languages: LanguageConfig[];
     queries: { [key: string]: string }[];
-    generateLatex: (data: CvSections, language: string, T: Translator) => string;
+    generateLatex: (data: CvSections, language: LanguageConfig) => string;
 }
 
 export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) {
@@ -38,7 +31,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
             );
 
             setLatexCode(
-                generateLatex(data, language.name, language.i18n)
+                generateLatex(data, language),
             );
         })();
     }, [language]);

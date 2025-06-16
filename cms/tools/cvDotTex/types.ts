@@ -25,6 +25,13 @@ export interface CvSections {
     experience: Experience[];
 }
 
+export interface LanguageConfig {
+    id: string;
+    code: string;
+    name: string;
+    i18n: Translator;
+}
+
 export interface Translator {
     [key: string]: string;
 }

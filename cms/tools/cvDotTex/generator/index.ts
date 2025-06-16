@@ -1,4 +1,4 @@
-import type { CvSections, Translator } from '../types';
+import type { CvSections, Translator, LanguageConfig } from '../types';
 
 import getHeader from './sections/header';
 import getAboutMe from './sections/aboutMe';
@@ -13,7 +13,7 @@ import getResearchInterests from './sections/researchInterests';
 import getExperience from './sections/experience';
 import getLanguages from './sections/languages';
 
-export default (data: CvSections, language: string, T: Translator) => `\\documentclass[a4paper,10pt]{article}
+export default (data: CvSections, language: LanguageConfig) => `\\documentclass[a4paper,10pt]{article}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%   LUALATEX   %%%%%%%%%%%%%%%%
@@ -22,7 +22,7 @@ export default (data: CvSections, language: string, T: Translator) => `\\documen
 %%%%%%%%%%%%%%%%
 %%% PACKAGES %%%
 %%%%%%%%%%%%%%%%
-\\usepackage[${language}]{babel}
+\\usepackage[${language.name}]{babel}
 \\usepackage{calc}
 \\usepackage[table]{xcolor}
 \\usepackage{tikz}
@@ -67,26 +67,26 @@ export default (data: CvSections, language: string, T: Translator) => `\\documen
 
 ${getHeader(data.about)}
 
-${getAboutMe(data.about, T)}
+${getAboutMe(data.about, language.i18n)}
 
-${getEducation(data.education, T)}
+${getEducation(data.education, language.i18n)}
 
-${getPublications(data.publications, T)}
+${getPublications(data.publications, language.i18n)}
 
-${getConferences(data.conferences, T, language)}
+${getConferences(data.conferences, language.i18n, language.code)}
 
-${getTalks(data.talks, T, language)}
+${getTalks(data.talks, language.i18n, language.code)}
 
-${getRecognitions(data.recognitions, T)}
+${getRecognitions(data.recognitions, language.i18n)}
 
-${getContributions(data.contributions, T)}
+${getContributions(data.contributions, language.i18n)}
 
-${getTeachingExperience(data.teachingExperience, T)}
+${getTeachingExperience(data.teachingExperience, language.i18n)}
 
-${getResearchInterests(data.about, T)}
+${getResearchInterests(data.about, language.i18n)}
 
-${getExperience(data.experience, T)}
+${getExperience(data.experience, language.i18n)}
 
-${getLanguages(data.about, T)}
+${getLanguages(data.about, language.i18n)}
 
 \\end{document}`;
