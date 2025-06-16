@@ -3,6 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas';
 import { structure } from './structure';
+import { cvDotTex } from './tools';
 import { internationalizedArray } from 'sanity-plugin-internationalized-array';
 import { defineField } from 'sanity';
 
@@ -47,6 +48,8 @@ export default defineConfig({
             ],
         }),
     ],
+
+    tools: [cvDotTex],
 
     schema: {
         types: schemaTypes,
