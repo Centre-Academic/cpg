@@ -851,23 +851,7 @@
       "scholar": {
         "type": "objectAttribute",
         "value": {
-          "type": "object",
-          "attributes": {
-            "title": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "string"
-              },
-              "optional": false
-            },
-            "url": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "string"
-              },
-              "optional": false
-            }
-          }
+          "type": "string"
         },
         "optional": false
       },
@@ -922,7 +906,7 @@
         },
         "optional": false
       },
-      "languages": {
+      "languagesLevel": {
         "type": "objectAttribute",
         "value": {
           "type": "array",
@@ -932,46 +916,16 @@
               "language": {
                 "type": "objectAttribute",
                 "value": {
-                  "type": "array",
-                  "of": {
-                    "type": "object",
-                    "attributes": {
-                      "_key": {
-                        "type": "objectAttribute",
-                        "value": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "rest": {
-                      "type": "inline",
-                      "name": "internationalizedArrayStringValue"
-                    }
-                  }
+                  "type": "string"
                 },
-                "optional": true
+                "optional": false
               },
               "level": {
                 "type": "objectAttribute",
                 "value": {
-                  "type": "array",
-                  "of": {
-                    "type": "object",
-                    "attributes": {
-                      "_key": {
-                        "type": "objectAttribute",
-                        "value": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "rest": {
-                      "type": "inline",
-                      "name": "internationalizedArrayStringValue"
-                    }
-                  }
+                  "type": "string"
                 },
-                "optional": true
+                "optional": false
               }
             },
             "rest": {

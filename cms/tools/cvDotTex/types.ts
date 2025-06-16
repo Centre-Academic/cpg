@@ -26,25 +26,5 @@ export interface CvSections {
 }
 
 export interface Translator {
-    aboutMe: string;
-    education: string;
-    present: string;
-    thesis: string;
-    advisor: string;
-    advisors: string;
-    program: string;
-    department: string;
-    university: string;
-    and: string;
-    publications: string;
-    journals: string;
-    conferencesAndProceedings: string;
-    conferencesAndWorkshops: string;
-    talks: string;
-    grantsHonoursAndAwards: string;
-    technicalContributions: string;
-    teachingExperience: string;
-    researchInterests: string;
-    experience: string;
-    languages: string;
+    [key: string]: string;
 }

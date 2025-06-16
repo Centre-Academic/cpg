@@ -4,13 +4,16 @@ import sectionTitle from '../helpers/sectionTitle';
 
 const capitalizeFirstLetter = (word: string) => word[0].toUpperCase() + word.slice(1);
 
-const languageEntry = ({ language, level }: { language: string; level: string }) => `\\textbf{${capitalizeFirstLetter(language)}}: ${capitalizeFirstLetter(level)}%`;
+const languageEntry = (
+    { language, level }: { language: string; level: string },
+    T: Translator,
+) => `\\textbf{${capitalizeFirstLetter(T[language])}}: ${capitalizeFirstLetter(T[level])}%`;
 
 const languageSeparator = () => `\n\\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n`;
 
 export default (about: About, T: Translator) => `${sectionTitle(T.languages)}
 
   {\\centering
-    ${about.languages.map(language => languageEntry(language)).join(languageSeparator())}
+    ${about.languagesLevel.map(language => languageEntry(language, T)).join(languageSeparator())}
     \\par
   }`;

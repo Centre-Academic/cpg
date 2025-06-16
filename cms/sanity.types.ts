@@ -174,10 +174,7 @@ export type About = {
   phoneNumber: string
   email: string
   orcid: string
-  scholar: {
-    title: string
-    url: string
-  }
+  scholar: string
   github: string
   presentation: Array<
     {
@@ -189,17 +186,9 @@ export type About = {
       _key: string
     } & InternationalizedArrayTextValue
   >
-  languages: Array<{
-    language?: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
-    level?: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
+  languagesLevel: Array<{
+    language: string
+    level: string
     _key: string
   }>
 }

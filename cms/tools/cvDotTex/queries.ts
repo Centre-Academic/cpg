@@ -11,10 +11,7 @@ export default {
         github,
         'presentation': presentation[_key == $language][0].value,
         'researchInterests': researchInterests[_key == $language][0].value,
-        'languages': languages[]{
-            'language': language[_key == $language][0].value,
-            'level': level[_key == $language][0].value,
-        },
+        languagesLevel,
     }`,
     education: `*[_type == 'education']|order(start desc){
         'title': title[_key == $language][0].value,

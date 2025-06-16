@@ -2,16 +2,16 @@ import type { CvSections, Translator } from '../types';
 
 import getHeader from './sections/header';
 import getAboutMe from './sections/aboutMe';
-import getEducation from './sections/education.js';
-import getPublications from './sections/publications.js';
-import getConferences from './sections/conferences.js';
-import getTalks from './sections/talks.js';
-import getRecognitions from './sections/recognitions.js';
-import getContributions from './sections/contributions.js';
-import getTeachingExperience from './sections/teachingExperience.js';
-import getResearchInterests from './sections/researchInterests.js';
-import getExperience from './sections/experience.js';
-import getLanguages from './sections/languages.js';
+import getEducation from './sections/education';
+import getPublications from './sections/publications';
+import getConferences from './sections/conferences';
+import getTalks from './sections/talks';
+import getRecognitions from './sections/recognitions';
+import getContributions from './sections/contributions';
+import getTeachingExperience from './sections/teachingExperience';
+import getResearchInterests from './sections/researchInterests';
+import getExperience from './sections/experience';
+import getLanguages from './sections/languages';
 
 export default (data: CvSections, language: string, T: Translator) => `\\documentclass[a4paper,10pt]{article}
 

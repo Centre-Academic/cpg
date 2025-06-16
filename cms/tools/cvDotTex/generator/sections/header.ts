@@ -18,7 +18,7 @@ export default (about: About) => `\\begin{center}
         \\hspace{\\smallspace}
         \\href{https://orcid.org/${about.orcid}}{{\\color{primary}\\faOrcid} ${about.orcid}}
         \\hspace{\\smallspace}
-        \\href{${about.scholar.url}}{{\\color{primary}\\aiGoogleScholar} ${about.scholar.title}}
+        \\href{${about.scholar}}{{\\color{primary}\\aiGoogleScholar} Cristian Pachón-García}
         \\hspace{\\smallspace}
         \\href{https://github.com/${about.github}}{{\\color{primary}\\faGithub} ${about.github}}
     }
