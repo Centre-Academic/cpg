@@ -1,6 +1,6 @@
-import { About } from '../../../../sanity.types';
+import { CAbout } from '../../types';
 
-export default (about: About) => `\\begin{center}
+export default (about: CAbout) => `\\begin{center}
     {\\color{primary}\\huge\\textsc{${about.name}}} \\\\
     \\vspace{\\tinyspace}
     {\\large ${about.title}} \\\\

@@ -1,5 +1,4 @@
-import { About } from '../../../../sanity.types';
-import { Translator } from '../../types';
+import { Translator, CAbout } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
 import capitalize from '../helpers/capitalize';
 
@@ -10,7 +9,7 @@ const languageEntry = (
 
 const languageSeparator = () => `\n\\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n`;
 
-export default (about: About, T: Translator) => `${sectionTitle(T.languages)}
+export default (about: CAbout, T: Translator) => `${sectionTitle(T.languages)}
 
   {\\centering
     ${about.languagesLevel.map(language => languageEntry(language, T)).join(languageSeparator())}

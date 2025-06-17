@@ -8,10 +8,17 @@ import type {
     Contribution,
     Teaching,
     Experience,
+    InternationalizedArrayBlockValue,
 } from '../../sanity.types';
 
-export interface CvSections {
-    about: About;
+export type CAbout = Omit<About, 'presentation'> & {
+    presentation: InternationalizedArrayBlockValue['value'][];
+}
+
+export type CvSections = {
+    about: Omit<About, 'presentation'> & {
+        presentation: InternationalizedArrayBlockValue['value'][];
+    };
     education: Education[];
     publications: Publication[];
     conferences: Conference[];
@@ -22,13 +29,11 @@ export interface CvSections {
     experience: Experience[];
 }
 
-export interface LanguageConfig {
+export type LanguageConfig = {
     id: string;
     code: string;
     name: string;
     i18n: Translator;
 }
 
-export interface Translator {
-    [key: string]: string;
-}
+export type Translator = Record<string, string>

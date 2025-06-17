@@ -1,6 +1,6 @@
-import { InternationalizedArrayBlockValue } from '../../../../sanity.types';
+import type { CAbout } from '../../types';
 
-export default (portableText: InternationalizedArrayBlockValue['value'][]) => portableText.map(
+export default (portableText: CAbout['presentation']) => portableText.map(
     ({ children, markDefs }) => children.map(
         ({ text, marks }) => {
             let formattedText = text;
