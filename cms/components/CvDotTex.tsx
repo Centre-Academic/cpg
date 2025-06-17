@@ -1,7 +1,8 @@
 import type { CvSections, LanguageConfig } from '../tools/cvDotTex/types';
 
 import { Tool, useClient } from 'sanity';
-import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Grid, Heading, Inline, Stack, Text } from '@sanity/ui';
+import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Button } from '@sanity/ui';
+import { CopyIcon, ThumbsUpIcon } from '@sanity/icons';
 import { useEffect, useState } from 'react';
 
 interface CvDotTexToolOptions {
@@ -20,6 +21,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
     
     const [language, setLanguage] = useState(languages[0]);
     const [latexCode, setLatexCode] = useState('');
+    const [textCopied, setTextCopied] = useState(false);
 
     useEffect(() => {
         (async function () {
@@ -36,8 +38,25 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
         })();
     }, [language]);
 
+    async function copyText() {
+        await navigator.clipboard.writeText(latexCode)
+
+        setTextCopied(true);
+
+        setTimeout(() => setTextCopied(false), 5000);
+    }
+
     return (
         <Container paddingY={5}>
+            <Flex justify='flex-end'>
+                <Button
+                    text={textCopied ? 'Copied!' : 'Copy text'}
+                    icon={textCopied ? ThumbsUpIcon : CopyIcon}
+                    tone={textCopied ? 'positive' : 'default'}
+                    onClick={copyText}
+                />
+            </Flex>
+
             <TabList space={2}>
                 {languages.map(({ id, name }, index) => (
                     <Tab
