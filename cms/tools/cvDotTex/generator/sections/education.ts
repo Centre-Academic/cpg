@@ -2,7 +2,7 @@ import { Education } from '../../../../sanity.types';
 import sectionTitle from '../helpers/sectionTitle';
 import { Translator } from '../../types';
 
-const commaSeparatedList = (list: string[], T: Translator) => list.slice(0, -1).join(', ').concat(` ${T.and} `, list.pop() as string);
+const commaSeparatedList = (list: string[], T: Translator) => list.join(', ').replace(/, ([^,]*$)/, ` ${T.and} $1`);
 
 const educationEntry = (
     { title, start, end, thesis, advisors, program, department, university }: Education,
