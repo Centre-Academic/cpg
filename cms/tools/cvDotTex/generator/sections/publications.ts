@@ -6,7 +6,7 @@ import { Translator } from '../../types';
 const me = 'Pachón-García, C.';
 
 const sectionSubtitleDictionary: Record<string, string> = {
-    article: 'journals',
+    article: 'journalPapers',
     inproceedings: 'chaptersOfBooks',
     preprint: 'preprints',
 };
