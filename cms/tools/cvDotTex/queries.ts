@@ -19,7 +19,7 @@ export default {
         end,
         thesis,
         advisors,
-        program,
+        programme,
         'department': department[_key == $language][0].value,
         university,
     }`,
