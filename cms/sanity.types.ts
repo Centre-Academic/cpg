@@ -92,6 +92,7 @@ export type Contribution = {
     } & InternationalizedArrayBlockValue
   >
   url: string
+  date: string
 }
 
 export type Publication = {

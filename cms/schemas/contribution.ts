@@ -23,5 +23,11 @@ export default defineType({
             type: 'url',
             validation: rule => rule.required(),
         }),
+        defineField({
+            name: 'date',
+            title: 'Date',
+            type: 'date',
+            validation: rule => rule.required(),
+        }),
     ],
 });

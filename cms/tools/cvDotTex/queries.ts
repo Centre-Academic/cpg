@@ -51,7 +51,7 @@ export default {
         start,
         end,
     }`,
-    contributions: `*[_type == 'contribution']{
+    contributions: `*[_type == 'contribution']|order(date desc){
         title,
         'description': description[_key == $language][0].value,
         url,
