@@ -47,7 +47,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
     }
 
     return (
-        <Container paddingY={5}>
+        <Container width={3} paddingY={5}>
             <Flex justify='flex-end'>
                 <Button
                     text={textCopied ? 'Copied!' : 'Copy text'}
@@ -79,7 +79,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
                     id={`lang-${id}-panel`}
                 >
                     <Card border marginTop={2} padding={4} radius={3}>
-                        <Code size={1}>{ latexCode }</Code>
+                        <Code size={1} wrap='wrap'>{ latexCode }</Code>
                     </Card>
                 </TabPanel>
             ))}
