@@ -29,6 +29,11 @@ export default defineType({
             name: 'semester',
             title: 'Semester',
             type: 'string',
+            options: {
+                list: ['first', 'second'],
+                layout: 'radio',
+                direction: 'horizontal',
+            },
             validation: rule => rule.required(),
         }),
         defineField({

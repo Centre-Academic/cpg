@@ -44,7 +44,17 @@
       "semester": {
         "type": "objectAttribute",
         "value": {
-          "type": "string"
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "first"
+            },
+            {
+              "type": "string",
+              "value": "second"
+            }
+          ]
         },
         "optional": false
       },
