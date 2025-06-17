@@ -6,7 +6,7 @@ export default {
         thesis: 'Thesis',
         advisor: 'Advisor',
         advisors: 'Advisors',
-        program: 'Program',
+        program: 'Programme',
         department: 'Department',
         university: 'University',
         and: 'and',

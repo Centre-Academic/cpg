@@ -45,8 +45,8 @@ export default defineType({
             },
         }),
         defineField({
-            name: 'program',
-            title: 'Program',
+            name: 'programme',
+            title: 'Programme',
             type: 'string',
         }),
         defineField({
