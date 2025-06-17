@@ -108,6 +108,7 @@ export type Publication = {
   location: string
   doi: string
   type: 'article' | 'inproceedings' | 'preprint'
+  submitted?: boolean
 }
 
 export type Experience = {

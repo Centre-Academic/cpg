@@ -23,8 +23,8 @@ const underlineMe = (list: string[]) => {
 
 const commaSeparatedList = (list: string[]) => underlineMe(list).join('; ');
 
-const publicationEntry = ({ authors, date, title, journal, location, doi }: Publication) =>
-`${commaSeparatedList(authors)} ${date.substring(0, 4)}. \\textbf{${title}}. \\textit{${journal}}. ${location}, {\\color{blue}\\url{${buildDoiUrl(journal, doi)}}}
+const publicationEntry = ({ authors, date, title, journal, location, doi, submitted, type }: Publication) =>
+`${commaSeparatedList(authors)} ${date.substring(0, 4)}${type === 'preprint' && submitted ? ' (submitted for publication)' : ''}. \\textbf{${title}}. \\textit{${journal}}. ${location}, {\\color{blue}\\url{${buildDoiUrl(journal, doi)}}}
 \\vspace{\\smallspace}`;
 
 const publicationType = (type: string, publications: Publication[], T: Translator) =>

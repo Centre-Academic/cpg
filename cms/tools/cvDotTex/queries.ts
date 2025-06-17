@@ -31,6 +31,7 @@ export default {
         journal,
         location,
         doi,
+        submitted,
     }`,
     conferences: `*[_type == 'conference']|order(start desc){
         title,

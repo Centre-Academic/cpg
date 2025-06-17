@@ -56,6 +56,12 @@ export default defineType({
             },
             validation: rule => rule.required(),
         }),
+        defineField({
+            name: 'submitted',
+            title: 'Submitted for publication',
+            type: 'boolean',
+            hidden: ({ document }) => document?.type !== 'preprint',
+        })
     ],
     preview: {
         select:{
