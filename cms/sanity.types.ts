@@ -89,7 +89,7 @@ export type Contribution = {
   description: Array<
     {
       _key: string
-    } & InternationalizedArrayStringValue
+    } & InternationalizedArrayBlockValue
   >
   url: string
 }
@@ -145,7 +145,7 @@ export type Education = {
   end?: string
   thesis?: string
   advisors?: Array<string>
-  program?: string
+  programme?: string
   department?: Array<
     {
       _key: string

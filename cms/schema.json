@@ -401,7 +401,7 @@
             },
             "rest": {
               "type": "inline",
-              "name": "internationalizedArrayStringValue"
+              "name": "internationalizedArrayBlockValue"
             }
           }
         },
@@ -709,7 +709,7 @@
         },
         "optional": true
       },
-      "program": {
+      "programme": {
         "type": "objectAttribute",
         "value": {
           "type": "string"

@@ -8,23 +8,26 @@ import type {
     Contribution,
     Teaching,
     Experience,
-    InternationalizedArrayBlockValue,
 } from '../../sanity.types';
 
+import type { PortableTextBlock } from '@portabletext/types';
+
 export type CAbout = Omit<About, 'presentation'> & {
-    presentation: InternationalizedArrayBlockValue['value'][];
+    presentation: PortableTextBlock[];
+}
+
+export type CContribution = Omit<Contribution, 'description'> & {
+    description: PortableTextBlock[];
 }
 
 export type CvSections = {
-    about: Omit<About, 'presentation'> & {
-        presentation: InternationalizedArrayBlockValue['value'][];
-    };
+    about: CAbout;
     education: Education[];
     publications: Publication[];
     conferences: Conference[];
     talks: Talk[];
     recognitions: Recognition[];
-    contributions: Contribution[];
+    contributions: CContribution[];
     teachingExperience: Teaching[];
     experience: Experience[];
 }

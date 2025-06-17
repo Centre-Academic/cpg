@@ -14,7 +14,7 @@ export default defineType({
         defineField({
             name: 'description',
             title: 'Description',
-            type: 'internationalizedArrayString',
+            type: 'internationalizedArrayBlock',
             validation: rule => rule.required(),
         }),
         defineField({

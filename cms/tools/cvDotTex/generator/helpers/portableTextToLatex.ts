@@ -1,6 +1,6 @@
-import type { CAbout } from '../../types';
+import type { PortableTextBlock } from '@portabletext/types';
 
-export default (portableText: CAbout['presentation']) => portableText.map(
+export default (portableText: PortableTextBlock[]) => portableText.map(
     ({ children, markDefs }) => children.map(
         ({ text, marks }) => {
             let formattedText = text;
@@ -18,7 +18,7 @@ export default (portableText: CAbout['presentation']) => portableText.map(
             }
 
             formattedText = marks.filter((mark: string) => /^[0-9a-f]{12}$/.test(mark)).reduce(
-                (accText, markKey) => `\\href{${markDefs.find(markDef => markDef._key === markKey).href}}{${accText}}`,
+                (accText: string, markKey: string) => `\\href{${markDefs?.find(markDef => markDef._key === markKey)?.href}}{${accText}}`,
                 formattedText,
             );
 
