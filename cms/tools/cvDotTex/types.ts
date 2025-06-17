@@ -13,10 +13,7 @@ import type {
 export interface CvSections {
     about: About;
     education: Education[];
-    publications: {
-        journals: Publication[];
-        conferencesAndProceedings: Publication[];
-    };
+    publications: Publication[];
     conferences: Conference[];
     talks: Talk[];
     recognitions: Recognition[];

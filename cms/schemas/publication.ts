@@ -51,11 +51,9 @@ export default defineType({
             title: 'Type',
             type: 'string',
             options: {
-                list: ['journals', 'conferences & proceedings'],
-                layout: 'radio',
-                direction: 'horizontal',
+                list: ['article', 'inproceedings', 'preprint'],
+                layout: 'dropdown',
             },
-            initialValue: 'journals',
             validation: rule => rule.required(),
         }),
     ],

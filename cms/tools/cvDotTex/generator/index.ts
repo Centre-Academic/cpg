@@ -1,4 +1,4 @@
-import type { CvSections, Translator, LanguageConfig } from '../types';
+import type { CvSections, LanguageConfig } from '../types';
 
 import getHeader from './sections/header';
 import getAboutMe from './sections/aboutMe';
@@ -77,9 +77,9 @@ ${getConferences(data.conferences, language.i18n, language.code)}
 
 ${getTalks(data.talks, language.i18n, language.code)}
 
-${getRecognitions(data.recognitions, language.i18n)}
-
 ${getContributions(data.contributions, language.i18n)}
+
+${getRecognitions(data.recognitions, language.i18n)}
 
 ${getTeachingExperience(data.teachingExperience, language.i18n)}
 

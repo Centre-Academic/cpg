@@ -23,13 +23,14 @@ export default {
         'department': department[_key == $language][0].value,
         university,
     }`,
-    publications: `{
-        'journals': *[_type == 'publication' && type == 'journals']|order(date desc){
-            authors, date, title, journal, location, doi,
-        },
-        'conferencesAndProceedings': *[_type == 'publication' && type == 'conferences & proceedings']|order(date desc){
-            authors, date, title, journal, location, doi,
-        },
+    publications: `*[_type == 'publication']|order(date desc){
+        type,
+        authors,
+        date,
+        title,
+        journal,
+        location,
+        doi,
     }`,
     conferences: `*[_type == 'conference']|order(start desc){
         title,

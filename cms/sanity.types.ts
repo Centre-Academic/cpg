@@ -106,7 +106,7 @@ export type Publication = {
   journal: string
   location: string
   doi: string
-  type: 'journals' | 'conferences & proceedings'
+  type: 'article' | 'inproceedings' | 'preprint'
 }
 
 export type Experience = {

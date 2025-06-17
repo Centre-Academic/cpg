@@ -493,11 +493,15 @@
           "of": [
             {
               "type": "string",
-              "value": "journals"
+              "value": "article"
             },
             {
               "type": "string",
-              "value": "conferences & proceedings"
+              "value": "inproceedings"
+            },
+            {
+              "type": "string",
+              "value": "preprint"
             }
           ]
         },

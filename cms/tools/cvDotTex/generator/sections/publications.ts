@@ -5,6 +5,16 @@ import { Translator } from '../../types';
 
 const me = 'Pachón-García, C.';
 
+const sectionSubtitleDictionary: Record<string, string> = {
+    article: 'journals',
+    inproceedings: 'chaptersOfBooks',
+    preprint: 'preprints',
+};
+
+const buildDoiUrl = (journal: string, doi: string) => journal === 'arXiv'
+    ? `https://arxiv.org/abs/${doi}`
+    : `https://doi.org/${doi}`;
+
 const underlineMe = (list: string[]) => {
   list.splice(list.indexOf(me), 1, `\\underline{${me}}`);
 
@@ -14,18 +24,25 @@ const underlineMe = (list: string[]) => {
 const commaSeparatedList = (list: string[]) => underlineMe(list).join('; ');
 
 const publicationEntry = ({ authors, date, title, journal, location, doi }: Publication) =>
-  `${commaSeparatedList(authors)} ${date.substring(0, 4)}. \\textbf{${title}}. \\textit{${journal}}. ${location}, {\\color{blue}\\url{${doi}}}
-  \\vspace{\\smallspace}`;
+`${commaSeparatedList(authors)} ${date.substring(0, 4)}. \\textbf{${title}}. \\textit{${journal}}. ${location}, {\\color{blue}\\url{${buildDoiUrl(journal, doi)}}}
+\\vspace{\\smallspace}`;
+
+const publicationType = (type: string, publications: Publication[], T: Translator) =>
+`${sectionSubtitle(T[sectionSubtitleDictionary[type]])}
+
+${publications.map((publication) => publicationEntry(publication)).join('\n\n')}`;
+
+function publicationEntriesByType(publications: Publication[], T: Translator) {
+    const groupedPublications: {
+        [key: keyof typeof sectionSubtitleDictionary]: Publication[];
+    } = Object.groupBy(publications, ({ type }) => type);
+
+    return Object.keys(sectionSubtitleDictionary).map(type => publicationType(type, groupedPublications[type], T)).join('\n\n');
+}
 
 export default (
-    publications: { journals: Publication[]; conferencesAndProceedings: Publication[]; },
+    publications: Publication[],
     T: Translator,
 ) => `${sectionTitle(T.publications)}
 
-${sectionSubtitle(T.journals)}
-
-${publications.journals.map((publication) => publicationEntry(publication)).join('\n\n')}
-
-${sectionSubtitle(T.conferencesAndProceedings)}
-
-${publications.conferencesAndProceedings.map((publication) => publicationEntry(publication)).join('\n\n')}`;
+${publicationEntriesByType(publications, T)}`;

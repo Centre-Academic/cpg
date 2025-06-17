@@ -40,7 +40,7 @@ export default defineType({
         select: {
             title: 'title',
             location: 'location',
-            date: 'date',
+            date: 'start',
         },
         prepare: ({ title, location, date }) => ({
             title,
