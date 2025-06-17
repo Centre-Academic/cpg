@@ -1,4 +1,6 @@
-export const structure = async (S) => {
+import { StructureBuilder } from 'sanity/structure';
+
+export const structure = async (S: StructureBuilder) => {
     return S.list()
         .title('Content')
         .items([
