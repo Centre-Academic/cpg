@@ -1,13 +1,12 @@
 import { About } from '../../../../sanity.types';
 import { Translator } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
-
-const capitalizeFirstLetter = (word: string) => word[0].toUpperCase() + word.slice(1);
+import capitalize from '../helpers/capitalize';
 
 const languageEntry = (
     { language, level }: { language: string; level: string },
     T: Translator,
-) => `\\textbf{${capitalizeFirstLetter(T[language])}}: ${capitalizeFirstLetter(T[level])}%`;
+) => `\\textbf{${capitalize(T[language])}}: ${capitalize(T[level])}%`;
 
 const languageSeparator = () => `\n\\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n`;
 

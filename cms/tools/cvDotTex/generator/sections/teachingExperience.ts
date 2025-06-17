@@ -1,9 +1,10 @@
 import { Teaching } from '../../../../sanity.types';
 import { Translator } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
+import capitalize from '../helpers/capitalize';
 
 const teachingExperienceEntry = ({ academicYear, semester, place, subject, hours }: Teaching) =>
-  `${academicYear.substring(0, 4)} - ${parseInt(academicYear.substring(0, 4)) + 1} & ${semester} & ${place} & ${subject} & ${hours}h. \\tabularnewline`;
+  `${academicYear.substring(0, 4)} - ${parseInt(academicYear.substring(0, 4)) + 1} & ${capitalize(semester)} & ${place} & ${subject} & ${hours}h. \\tabularnewline`;
 
 export default (teachingExperience: Teaching[], T: Translator) => `${sectionTitle(T.teachingExperience)}
 
