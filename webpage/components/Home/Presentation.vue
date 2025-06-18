@@ -1,4 +1,14 @@
 <script setup lang="ts">
+import { PortableText } from '@portabletext/vue';
+import type { About } from '~/app.types';
+
+const { data, status } = await useSanityQuery<About>(groq`*[_type == 'about'][0]{
+    name,
+    surname,
+    'presentation': presentation[_key == $languageCode][0].value,
+}`, {
+    languageCode: 'en-GB',
+});
 </script>
 
 <template>
@@ -23,7 +33,7 @@
                         },
                     }"
                 >
-                    Cristian
+                    {{ data?.name }}
                 </span>
                 <span
                     class="font-black text-5xl"
@@ -41,7 +51,7 @@
                         },
                     }"
                 >
-                    Pachón-García
+                    {{ data?.surname }}
                 </span>
             </h3>
             <div
@@ -58,13 +68,21 @@
                     },
                 }"
             >
-                <p>
-                    Cristian Pachón García is a Ph.D. Candidate at the Universitat Politècnica de Catalunya since  1-12-2020 in the Explainable Machine Learning field, holding a 3 years AQU Doctorate Scholarship. He holds a B.Sc. in Mathematics (2010, UPC), and a M.Sc. in Statistics and Operations Research (2019, UPC). He has followed two Postgraduate Programs at UPC: one in Artificial Intelligence with Deep Learning (2020) and another one in Quantitative Techniques for Financial Products (2012).
-                </p>
-
-                <p>
-                    He has professional experience as Risk Analyst (Banc Sabadell, 2 years), developing risk models in order to manage the credit portfolio using Machine Learning algorithms, Data Scientist (Pagantis, 5 years) reducing credit and fraud risk and increasing customer acceptance by means of Machine Learning algorithms, and Machine Learning Engineer (Softonic, 1 year), improving the main KPI's using Machine Learning algorithms.
-                </p>
+                <PortableText
+                    :v-if="status === 'success' && !!data"
+                    :value="data!.presentation"
+                    :components="{
+                        block: {
+                            normal: (_, { slots }) => h('p', { class: 'mb-3' }, slots.default?.()),
+                        },
+                        marks: {
+                            'prog-lang': (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
+                            package: (_, { slots }) => h('span', { class: 'font-bold' }, slots.default?.()),
+                            code: (_, { slots }) => h('span', { class: 'font-mono' }, slots.default?.()),
+                            link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
+                        },
+                    }"
+                />
             </div>
         </div>
     </div>
