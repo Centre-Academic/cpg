@@ -179,6 +179,7 @@ export type About = {
   orcid: string
   scholar: string
   github: string
+  twitter: string
   presentation: Array<
     {
       _key: string

@@ -897,6 +897,13 @@
         },
         "optional": false
       },
+      "twitter": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
       "presentation": {
         "type": "objectAttribute",
         "value": {

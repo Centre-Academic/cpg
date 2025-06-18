@@ -95,6 +95,13 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
+            name: 'twitter',
+            title: 'Twitter',
+            type: 'string',
+            fieldset: 'social',
+            validation: rule => rule.required(),
+        }),
+        defineField({
             name: 'presentation',
             title: 'Presentation',
             type: 'internationalizedArrayBlock',
