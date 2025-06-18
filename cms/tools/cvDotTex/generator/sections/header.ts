@@ -1,7 +1,7 @@
 import { CAbout } from '../../types';
 
 export default (about: CAbout) => `\\begin{center}
-    {\\color{primary}\\huge\\textsc{${about.name}}} \\\\
+    {\\color{primary}\\huge\\textsc{${about.name} ${about.surname}}} \\\\
     \\vspace{\\tinyspace}
     {\\large ${about.title}} \\\\
     \\vspace{\\tinyspace}

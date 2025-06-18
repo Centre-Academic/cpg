@@ -803,6 +803,13 @@
         },
         "optional": false
       },
+      "surname": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
       "title": {
         "type": "objectAttribute",
         "value": {

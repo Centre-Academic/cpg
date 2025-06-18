@@ -163,6 +163,7 @@ export type About = {
   _updatedAt: string
   _rev: string
   name: string
+  surname: string
   title: Array<
     {
       _key: string

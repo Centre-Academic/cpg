@@ -18,6 +18,13 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
+            name: 'surname',
+            title: 'Surname',
+            type: 'string',
+            fieldset: 'personal',
+            validation: rule => rule.required(),
+        }),
+        defineField({
             name: 'title',
             title: 'Title',
             type: 'internationalizedArrayString',

@@ -1,6 +1,7 @@
 export default {
     about: `*[_type == 'about'][0]{
         name,
+        surname,
         'title': title[_key == $language][0].value,
         birthYear,
         phoneNumber,
