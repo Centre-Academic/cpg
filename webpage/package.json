@@ -15,7 +15,6 @@
     "@nuxtjs/sanity": "^1.13.3",
     "@portabletext/types": "^2.0.13",
     "@portabletext/vue": "^1.0.12",
-    "@vesp/nuxt-fontawesome": "^1.2.1",
     "@vueuse/motion": "^3.0.3",
     "@vueuse/nuxt": "^13.3.0",
     "nuxt": "^3.17.5",
@@ -24,9 +23,6 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@fortawesome/free-brands-svg-icons": "^6.7.2",
-    "@fortawesome/free-regular-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@hypernym/nuxt-gsap": "^2.4.3"
   }
 }

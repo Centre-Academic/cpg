@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { PortableText } from '@portabletext/vue';
-import type { About } from '~/app.types';
+import type { AboutPersonal } from '~/app.types';
 
-const { data, status } = await useSanityQuery<About>(groq`*[_type == 'about'][0]{
+const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'about'][0]{
     name,
     surname,
     'presentation': presentation[_key == $languageCode][0].value,

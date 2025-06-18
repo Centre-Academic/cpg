@@ -7,7 +7,6 @@ export default defineNuxtConfig({
       '@nuxt/icon',
       '@nuxt/ui',
       '@hypernym/nuxt-gsap',
-      '@vesp/nuxt-fontawesome',
       '@vueuse/motion/nuxt',
       '@vueuse/nuxt',
       '@nuxtjs/sanity',
@@ -15,13 +14,8 @@ export default defineNuxtConfig({
     sanity: {
         projectId: 'fbmw17ft',
         dataset: 'production',
+        apiVersion: '2025-06-18',
         token: 'skguDETmgmfRMDdJWkm5a5foM3poG4sGDu7WpEOCJOd5uR9lBUYE941PMXA0eP4Aak0ukv3DcwxvMgkRxRljozWLl1DzQwkTHAassRpH6nHsUIbnXCVHHLYtsAvm2Oba6uhsHman5vVKGyHWdhVqaryxOAYdou07hGoQcbxtYbHG0rPm467C',
-    },
-    fontawesome: {
-        icons: {
-            solid: ['envelope'],
-            brands: ['orcid', 'google-scholar', 'github', 'twitter'],
-        },
     },
     gsap: {
         composables: true,
