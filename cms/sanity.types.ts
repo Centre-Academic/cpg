@@ -129,6 +129,11 @@ export type Publication = {
   doi: string
   type: 'article' | 'inproceedings' | 'preprint'
   submitted?: boolean
+  links?: Array<{
+    source: 'journal' | 'arxiv'
+    url: string
+    _key: string
+  }>
 }
 
 export type Experience = {
