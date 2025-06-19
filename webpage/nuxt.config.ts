@@ -3,27 +3,11 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-05-15',
     css: ['~/assets/css/main.css'],
     devtools: { enabled: true },
-    modules: [
-      '@nuxt/icon',
-      '@nuxt/ui',
-      '@hypernym/nuxt-gsap',
-      '@vueuse/motion/nuxt',
-      '@vueuse/nuxt',
-      '@nuxtjs/sanity',
-      'dayjs-nuxt',
-    ],
+    modules: ['@nuxt/icon', '@nuxt/ui', '@vueuse/motion/nuxt', '@vueuse/nuxt', '@nuxtjs/sanity', 'dayjs-nuxt'],
     sanity: {
         projectId: 'fbmw17ft',
         dataset: 'production',
         apiVersion: '2025-06-18',
         token: 'skguDETmgmfRMDdJWkm5a5foM3poG4sGDu7WpEOCJOd5uR9lBUYE941PMXA0eP4Aak0ukv3DcwxvMgkRxRljozWLl1DzQwkTHAassRpH6nHsUIbnXCVHHLYtsAvm2Oba6uhsHman5vVKGyHWdhVqaryxOAYdou07hGoQcbxtYbHG0rPm467C',
-    },
-    gsap: {
-        composables: true,
-        provide: false,
-        extraPlugins: {
-            scrollTrigger: true,
-            flip: true,
-        },
     },
 });

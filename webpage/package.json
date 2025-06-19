@@ -22,8 +22,5 @@
     "typescript": "^5.8.3",
     "vue": "^3.5.16",
     "vue-router": "^4.5.1"
-  },
-  "devDependencies": {
-    "@hypernym/nuxt-gsap": "^2.4.3"
   }
 }
