@@ -4,14 +4,14 @@ export type AboutPersonal = {
     name: string;
     surname: string;
     presentation: PortableTextBlock;
-}
+};
 
 export type AboutSocial = {
     github: string;
     orcid: string;
     scholar: string;
     twitter: string;
-}
+};
 
 export type AboutContact = AboutSocial & {
     email: {
@@ -19,6 +19,18 @@ export type AboutContact = AboutSocial & {
         server: string;
         domain: string;
     };
-}
+};
 
 export type About = AboutPersonal & AboutContact;
+
+export type Publication = {
+    title: string;
+    abstract: PortableTextBlock;
+    authors: string[];
+    date: string;
+    type: string;
+    links: {
+        source: string;
+        url: string;
+    }[];
+};

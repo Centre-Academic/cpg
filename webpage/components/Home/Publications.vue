@@ -1,55 +1,20 @@
 <script setup lang="ts">
-const mockPublications = [
-    {
-        title: 'Functional relevance based on the continuous Shapley value',
-        authors: [
-            'Pero Delicado',
-            'Cristian',
-        ],
-        date: '2024',
-        type: 'article',
-        links: [
-            { label: '', url: '', source: 'journal' },
-            { label: '', url: '', source: 'orcid' },
-        ]
-    },
-    {
-        title: 'Multidimensional scaling for big data',
-        authors: [
-            'Pero Delicado',
-            'Cristian',
-        ],
-        date: '2024',
-        type: 'article',
-        links: [
-            { label: '', url: '', source: 'journal' },
-        ]
-    },
-    {
-        title: 'Interpreting Machine Learning Models for Survival Analysis: A Study of Cutaneous Melanoma Using the SEER Database',
-        authors: [
-            'Carlos',
-            'Vero',
-            'Cristian',
-            'Pero Delicado',
-        ],
-        date: '2024',
-        type: 'conference-paper',
-        links: [
-            { label: '', url: '', source: 'journal' },
-        ]
-    },
-];
+import type { Publication } from '~/app.types';
 
-const icons = {
-    journal: 'lucide:book-open',
-    orcid: 'academicons:orcid',
-}
+const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) [0..2] {
+    title,
+    abstract,
+    authors,
+    date,
+    type,
+    links,
+}`);
+
 </script>
 
 <template>
     <div
-        class="w-fit sm:max-w-[70%] flex flex-col gap-3"
+        class="w-full md:w-[70%] flex flex-col gap-3"
         v-motion
         :initial="{
             opacity: 0,
@@ -64,11 +29,11 @@ const icons = {
     >
         <div class="text-center">Publications</div>
 
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-4">
             <PublicationCard
-                v-for="(paper, index) in mockPublications"
+                v-for="(publication, index) in publications"
                 :key="index"
-                v-bind="paper"
+                v-bind="publication"
             />
         </div>
 

@@ -10,6 +10,7 @@ export default defineNuxtConfig({
       '@vueuse/motion/nuxt',
       '@vueuse/nuxt',
       '@nuxtjs/sanity',
+      'dayjs-nuxt',
     ],
     sanity: {
         projectId: 'fbmw17ft',

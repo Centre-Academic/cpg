@@ -1,59 +1,66 @@
 <script setup lang="ts">
-defineProps<{
-    type: string;
-    title: string;
-    authors: string[];
-    date: string;
-    links: {
-        label: string;
-        url: string;
-        source: string;
-    }[];
-    abstract: string;
-}>();
+import { PortableText } from '@portabletext/vue';
+import type { Publication } from '~/app.types';
 
-const icons = {
+defineProps<Publication>();
+
+const dayjs = useDayjs();
+
+const icons: Record<string, string> = {
     journal: 'lucide:book-open',
-    orcid: 'academicons:orcid',
-}
+    arxiv: 'academicons:arxiv',
+};
 </script>
 
 <template>
     <UCard
         :ui="{
             root: 'ring-transparent shadow-md shadow-primary-400',
+            body: 'flex flex-col gap-3 sm:p-4',
         }"
-        class="flex flex-col"
     >
         <UCollapsible>
-            <div>
-                <span class="font-semibold">{{ title }}</span> ({{ date }})
-            </div>
-            <div>
-                <span class="italic">{{ authors.join(' - ') }}</span>
+            <div class="cursor-pointer">
+                <div>
+                    <span class="font-semibold">{{ title }}</span> ({{ dayjs(date).year() }})
+                </div>
+                <div class="flex flex-row flex-wrap gap-1 items-center">
+                    <template
+                        v-for="(author, index) in authors"
+                        :key="index"
+                    >
+                        <UIcon v-if="index !== 0" name="ep:minus" />
+                        <span class="italic">{{ author }}</span>
+                    </template>
+                </div>
             </div>
 
             <template #content>
-                <div class="flex flex-col gap-1 py-2">
-                    <USeparator />
+                <div class="flex flex-col gap-1 mt-3 p-2 bg-primary-50 rounded-sm">
                     <div class="font-semibold">Abstract</div>
-                    <div>{{ abstract }}</div>
+                    <USeparator />
+                    <div class="text-sm">
+                        <PortableText
+                            :value="abstract"
+                        />
+                    </div>
                 </div>
             </template>
         </UCollapsible>
 
-        <div class="flex flex-row justify-end gap-2 align-middle">
-            <div class="flex flex-row">
-                <UButton
-                    v-for="(link, index) in links"
-                    :key="index"
-                    :icon="icons[link.source]"
-                    size="xl"
-                    variant="ghost"
-                    class="p-1"
-                />
-                </div>
-            <UBadge size="sm" variant="soft" class="rounded-full">{{ type }}</UBadge>
+        <div class="flex flex-row justify-end gap-2">
+            <UButton
+                v-for="({ source, url }, index) in links"
+                :key="index"
+                :icon="icons[source]"
+                size="xl"
+                variant="soft"
+                class="p-1.5 rounded-full"
+                :class="`order-${Object.keys(icons).indexOf(source) + 1}`"
+                :to="url"
+                target="_blank"
+            />
+            <UBadge size="md" variant="soft" class="rounded-full order-last">{{ type }}</UBadge>
         </div>
     </UCard>
 </template>

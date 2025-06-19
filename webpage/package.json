@@ -17,6 +17,7 @@
     "@portabletext/vue": "^1.0.12",
     "@vueuse/motion": "^3.0.3",
     "@vueuse/nuxt": "^13.3.0",
+    "dayjs-nuxt": "^2.1.11",
     "nuxt": "^3.17.5",
     "typescript": "^5.8.3",
     "vue": "^3.5.16",
