@@ -12,6 +12,12 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
+            name: 'abstract',
+            title: 'Abstract',
+            type: 'techText',
+            validation: rule => rule.required(),
+        }),
+        defineField({
             name: 'date',
             title: 'Date',
             type: 'date',

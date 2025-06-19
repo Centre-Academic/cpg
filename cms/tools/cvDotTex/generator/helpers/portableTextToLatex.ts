@@ -9,11 +9,11 @@ export default (portableText: PortableTextBlock[]) => portableText.map(
                 formattedText = `\\texttt{${formattedText}}`;
             }
 
-            if (marks.includes('prog-lang')) {
+            if (marks.includes('progLang')) {
                 formattedText = `\\textsf{${formattedText}}`;
             }
 
-            if (marks.includes('package')) {
+            if (marks.includes('strong')) {
                 formattedText = `\\textbf{${formattedText}}`;
             }
 

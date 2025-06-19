@@ -7,6 +7,7 @@ import conference from './conference';
 import talk from './talk';
 import recognition from './recognition';
 import teaching from './teaching';
+import techText from './techText';
 
 export const schemaTypes = [
     about,
@@ -18,4 +19,5 @@ export const schemaTypes = [
     talk,
     recognition,
     teaching,
+    techText,
 ];

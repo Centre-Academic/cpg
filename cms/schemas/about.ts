@@ -104,7 +104,7 @@ export default defineType({
         defineField({
             name: 'presentation',
             title: 'Presentation',
-            type: 'internationalizedArrayBlock',
+            type: 'internationalizedArrayTechText',
             fieldset: 'personal',
             validation: rule => rule.required(),
         }),

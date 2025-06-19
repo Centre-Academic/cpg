@@ -13,6 +13,25 @@
  */
 
 // Source: schema.json
+export type TechText = Array<{
+  children?: Array<{
+    marks?: Array<string>
+    text?: string
+    _type: 'span'
+    _key: string
+  }>
+  style?: 'normal'
+  listItem?: never
+  markDefs?: Array<{
+    href?: string
+    _type: 'link'
+    _key: string
+  }>
+  level?: number
+  _type: 'block'
+  _key: string
+}>
+
 export type Teaching = {
   _id: string
   _type: 'teaching'
@@ -89,7 +108,7 @@ export type Contribution = {
   description: Array<
     {
       _key: string
-    } & InternationalizedArrayBlockValue
+    } & InternationalizedArrayTechTextValue
   >
   url: string
   date: string
@@ -102,6 +121,7 @@ export type Publication = {
   _updatedAt: string
   _rev: string
   title: string
+  abstract: TechText
   date: string
   authors: Array<string>
   journal: string
@@ -183,7 +203,7 @@ export type About = {
   presentation: Array<
     {
       _key: string
-    } & InternationalizedArrayBlockValue
+    } & InternationalizedArrayTechTextValue
   >
   researchInterests: Array<
     {
@@ -197,26 +217,9 @@ export type About = {
   }>
 }
 
-export type InternationalizedArrayBlockValue = {
-  _type: 'internationalizedArrayBlockValue'
-  value?: Array<{
-    children?: Array<{
-      marks?: Array<string>
-      text?: string
-      _type: 'span'
-      _key: string
-    }>
-    style?: 'normal'
-    listItem?: never
-    markDefs?: Array<{
-      href?: string
-      _type: 'link'
-      _key: string
-    }>
-    level?: number
-    _type: 'block'
-    _key: string
-  }>
+export type InternationalizedArrayTechTextValue = {
+  _type: 'internationalizedArrayTechTextValue'
+  value?: TechText
 }
 
 export type InternationalizedArrayTextValue = {
@@ -229,10 +232,10 @@ export type InternationalizedArrayStringValue = {
   value?: string
 }
 
-export type InternationalizedArrayBlock = Array<
+export type InternationalizedArrayTechText = Array<
   {
     _key: string
-  } & InternationalizedArrayBlockValue
+  } & InternationalizedArrayTechTextValue
 >
 
 export type InternationalizedArrayText = Array<
@@ -366,6 +369,7 @@ export type SanityAssetSourceData = {
 }
 
 export type AllSanitySchemaTypes =
+  | TechText
   | Teaching
   | Recognition
   | Talk
@@ -375,10 +379,10 @@ export type AllSanitySchemaTypes =
   | Experience
   | Education
   | About
-  | InternationalizedArrayBlockValue
+  | InternationalizedArrayTechTextValue
   | InternationalizedArrayTextValue
   | InternationalizedArrayStringValue
-  | InternationalizedArrayBlock
+  | InternationalizedArrayTechText
   | InternationalizedArrayText
   | InternationalizedArrayString
   | SanityImagePaletteSwatch
