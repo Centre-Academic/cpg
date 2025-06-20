@@ -9,6 +9,8 @@ defineI18nRoute({
     },
 });
 
+const { t } = useI18n();
+
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {
     title,
     abstract,
@@ -39,7 +41,7 @@ const filterPublications = ref('');
 
 <template>
     <UContainer class="flex flex-col w-full sm:w-[70%]">
-        <UInput v-model="filterPublications" class="px-4 self-end" :placeholder="$t('message.filter')" />
+        <UInput v-model="filterPublications" class="px-4 self-end" :placeholder="t('message.filter')" />
         <UTable
             v-if="!!publications"
             :data="publications"

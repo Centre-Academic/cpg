@@ -3,13 +3,14 @@ const route = useRoute();
 const localePath = useLocalePath();
 
 const { sections }  = useAppConfig();
+const { t } = useI18n();
 </script>
 
 <template>
     <nav class="flex flex-col gap-1">
         <template v-for="(section, index) in sections" :key="index">
             <UButton
-                :label="$t(`section.${section.name}.title`)"
+                :label="t(`section.${section.name}.title`)"
                 :icon="section.icon"
                 :active="section.name === (route.name as string)?.split('___')[0]"
                 active-variant="solid"

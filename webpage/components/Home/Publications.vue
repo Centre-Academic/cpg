@@ -2,6 +2,7 @@
 import type { Publication } from '~/app.types';
 
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) [0..2] {
     title,
@@ -29,7 +30,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
             }
         }"
     >
-        <div class="text-center">{{ $t('section.publications.title') }}</div>
+        <div class="text-center">{{ t('section.publications.title') }}</div>
 
         <div class="flex flex-col gap-4">
             <PublicationCard
@@ -40,7 +41,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
         </div>
 
         <UButton
-            :label="$t('message.viewAll', { section: 'section.publications.name' })"
+            :label="t('message.viewAll', { section: 'section.publications.name' })"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"
