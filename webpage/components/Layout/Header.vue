@@ -7,6 +7,7 @@ const route = useRoute();
 const localePath = useLocalePath();
 const { t } = useI18n();
 
+const openedDialog = ref(false);
 const headerTitleItems = computed(() => [
     {
         title: t('message.home'),
@@ -37,7 +38,7 @@ const headerTitleItems = computed(() => [
                     header: 'border-0',
                 }"
                 :close="{ size: 'xl', color: 'primary' }"
-                
+                v-model:open="openedDialog"
             >
                 <UButton
                     icon="lucide:menu"
@@ -55,7 +56,7 @@ const headerTitleItems = computed(() => [
                 </template>
 
                 <template #body>
-                    <LayoutHeaderMenu />
+                    <LayoutHeaderMenu @close-dialog="openedDialog = false" />
                 </template>
             </USlideover>
         </UContainer>

@@ -22,6 +22,7 @@ const { t } = useI18n();
                     leadingIcon: 'text-xl',
                 }"
                 class="p-3 text-md rounded-sm"
+                @click="$emit('closeDialog')"
             />
         </template>
     </nav>
