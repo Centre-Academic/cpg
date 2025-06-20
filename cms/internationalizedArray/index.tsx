@@ -1,11 +1,11 @@
 import { defineField } from 'sanity';
 
 export const languages = [
-    { id: 'en-GB', title: 'English' },
-    { id: 'ca-ES', title: 'Català' },
+    { id: 'en', title: 'English' },
+    { id: 'ca', title: 'Català' },
 ];
 
-export const defaultLanguages = ['en-GB'];
+export const defaultLanguages = ['en'];
 
 export const fieldTypes = [
     'string',
