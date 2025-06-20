@@ -2,12 +2,14 @@
 import { PortableText } from '@portabletext/vue';
 import type { AboutPersonal } from '~/app.types';
 
+const { locale } = useI18n();
+
 const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'about'][0]{
     name,
     surname,
     'presentation': presentation[_key == $languageCode][0].value,
 }`, {
-    languageCode: 'en-GB',
+    languageCode: locale,
 });
 </script>
 

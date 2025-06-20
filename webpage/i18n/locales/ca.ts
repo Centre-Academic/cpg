@@ -13,5 +13,6 @@ export default {
             : `Veure totes les ${linked(named('section') as string)}`,
         home: 'Inici',
         filter: 'Filtrar...',
+        abstract: 'Resum',
     },
 };

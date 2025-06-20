@@ -9,5 +9,6 @@ export default {
         viewAll: 'View all @:{section}',
         home: 'Home @:{section}',
         filter: 'Filter...',
+        abstract: 'Abstract',
     },
 };

@@ -5,6 +5,7 @@ import type { Publication } from '~/app.types';
 defineProps<Publication>();
 
 const dayjs = useDayjs();
+const { t } = useI18n();
 
 const icons: Record<string, string> = {
     journal: 'lucide:book-open',
@@ -37,7 +38,7 @@ const icons: Record<string, string> = {
 
             <template #content>
                 <div class="flex flex-col gap-1 mt-3 p-2 bg-primary-50 rounded-sm">
-                    <div class="font-semibold">Abstract</div>
+                    <div class="font-semibold">{{ t('message.abstract') }}</div>
                     <USeparator />
                     <div class="text-sm">
                         <PortableText
