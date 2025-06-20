@@ -10,7 +10,7 @@ const { t } = useI18n();
 <template>
     <UCard
         :ui="{
-            root: 'ring-transparent shadow-md shadow-primary-400',
+            root: 'ring-transparent shadow-md shadow-primary-400 max-w-90 sm:max-w-70',
             body: 'flex flex-col gap-1 sm:p-4 h-full',
         }"
     >

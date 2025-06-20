@@ -40,7 +40,7 @@ const filterPublications = ref('');
 </script>
 
 <template>
-    <UContainer class="flex flex-col w-full sm:w-[70%]">
+    <UContainer class="flex flex-col w-full sm:w-[90%] lg:w-[70%]">
         <UInput v-model="filterPublications" class="px-4 self-end" :placeholder="t('message.filter')" />
         <UTable
             v-if="!!publications"
