@@ -7,4 +7,10 @@ export default defineAppConfig({
             white: 'white',
         },
     },
+    sections: [
+        {
+            name: 'publications',
+            icon: 'lucide:book',
+        }
+    ],
 });

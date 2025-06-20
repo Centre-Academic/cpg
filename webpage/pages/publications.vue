@@ -39,7 +39,7 @@ const filterPublications = ref('');
 
 <template>
     <UContainer class="flex flex-col w-full sm:w-[70%]">
-        <UInput v-model="filterPublications" class="px-4 self-end" placeholder="Filter..." />
+        <UInput v-model="filterPublications" class="px-4 self-end" :placeholder="$t('message.filter')" />
         <UTable
             v-if="!!publications"
             :data="publications"

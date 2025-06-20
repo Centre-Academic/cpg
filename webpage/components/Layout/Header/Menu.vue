@@ -2,24 +2,20 @@
 const route = useRoute();
 const localePath = useLocalePath();
 
-const menuItems = [{
-    title: 'Publications',
-    urlName: 'publications',
-    icon: 'lucide:book',
-}];
+const { sections }  = useAppConfig();
 </script>
 
 <template>
     <nav class="flex flex-col gap-1">
-        <template v-for="(item, index) in menuItems" :key="index">
+        <template v-for="(section, index) in sections" :key="index">
             <UButton
-                :label="item.title"
-                :icon="item.icon"
-                :active="item.urlName === route.name"
+                :label="$t(`section.${section.name}`)"
+                :icon="section.icon"
+                :active="section.name === (route.name as string)?.split('___')[0]"
                 active-variant="solid"
                 focus-variant="solid"
                 variant="ghost"
-                :to="localePath(item.urlName)"
+                :to="localePath(section.name)"
                 :ui="{
                     label: 'text-primary-200',
                     leadingIcon: 'text-xl',

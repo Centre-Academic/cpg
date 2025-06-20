@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { locales, setLocale, locale: currentLocale} = useI18n();
+const { locales, setLocale, locale: currentLocale } = useI18n();
 </script>
 
 <template>

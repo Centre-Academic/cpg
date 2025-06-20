@@ -5,18 +5,16 @@ const { sm } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwi
 
 const route = useRoute();
 const localePath = useLocalePath();
+const { t } = useI18n();
 
-const pageTitle = {
-    publications: 'Publications',
-}[route.name];
-
-const headerTitleItems = ref([
+const headerTitleItems = computed(() => [
     {
+        title: t('message.home'),
         icon: 'lucide:house',
         to: localePath('/'),
     },
     {
-        label: pageTitle,
+        label: t(`section.${(route.name as string)?.split('___')[0]}`),
     }
 ]);
 </script>

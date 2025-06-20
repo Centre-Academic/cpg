@@ -1,3 +1,10 @@
 {
-    "hi": "hola"
+    "section": {
+        "publications": "Publicacions"
+    },
+    "message": {
+        "viewAll": "Veure-les totes",
+        "home": "Inici",
+        "filter": "Filtrar..."
+    }
 }
