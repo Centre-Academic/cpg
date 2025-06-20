@@ -40,7 +40,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
         <UButton
             label="View all"
             trailing-icon="lucide:chevrons-right"
-            variant="ghost"
+            variant="link"
             class="place-self-end"
             to="/publications"
         />
