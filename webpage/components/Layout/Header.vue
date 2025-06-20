@@ -14,7 +14,7 @@ const headerTitleItems = computed(() => [
         to: localePath('/'),
     },
     {
-        label: t(`section.${(route.name as string)?.split('___')[0]}`),
+        label: t(`section.${(route.name as string)?.split('___')[0]}.title`),
     }
 ]);
 </script>

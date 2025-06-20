@@ -22,9 +22,9 @@ export default defineNuxtConfig({
         strategy: 'prefix_except_default',
         defaultLocale: 'en',
         locales: [
-            { code: 'en', name: 'English', file: 'en.json' },
-            { code: 'ca', name: 'Català', file: 'ca.json' },
-            { code: 'es', name: 'Castellano', file: 'es.json' },
+            { code: 'en', name: 'English', file: 'en.ts' },
+            { code: 'ca', name: 'Català', file: 'ca.ts' },
+            { code: 'es', name: 'Castellano', file: 'es.ts' },
         ],
         bundle: {
             optimizeTranslationDirective: false, // https://github.com/nuxt-modules/i18n/issues/3238#issuecomment-2672492536
