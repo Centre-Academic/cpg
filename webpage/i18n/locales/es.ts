@@ -6,6 +6,10 @@ export default {
             name: 'publicaciones',
             title: '@.capitalize:section.publications.name',
         },
+        technicalContributions: {
+            name: 'contribuciones técnicas',
+            title: '@.capitalize:section.technicalContributions.name',
+        },
     },
     message: {
         viewAll: ({ linked, named, values }: MessageContext) => values.gender === 'M'
@@ -14,5 +18,6 @@ export default {
         home: 'Inicio',
         filter: 'Filtrar...',
         abstract: 'Resumen',
+        viewSource: 'Ver código',
     },
 };

@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import type { TechnicalContribution } from '~/app.types';
+
+defineI18nRoute({
+    paths: {
+        en: '/technical-contributions',
+        ca: '/contribucions-tecniques',
+        // es: '/contribuciones-tecnicas',
+    },
+});
+const { locale } = useI18n();
+const { t } = useI18n();
+
+const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
+    title,
+    'description': description[_key == $languageCode][0].value,
+    'plainDescription': pt::text(description[_key == $languageCode][0].value),
+    url,
+}`, {
+    languageCode: locale,
+});
+
+const filter = ref('');
+const filteredTechnicalContributions = computed(() => {
+    if (!filter.value) return technicalContributions.value;
+
+    const filterRegexp = new RegExp(filter.value, 'i');
+
+    return technicalContributions.value?.filter(({ title, plainDescription, url }) => [title, plainDescription, url].some(item => item.match(filterRegexp)));
+});
+</script>
+
+<template>
+    <UContainer class="flex flex-col gap-4 w-full sm:w-[70%]">
+        <UInput v-model="filter" class="self-end" :placeholder="t('message.filter')" />
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <TechnicalContributionCard
+                v-for="(technicalContribution, index) in filteredTechnicalContributions"
+                :key="index"
+                v-bind="technicalContribution"
+            />
+        </div>
+    </UContainer>
+</template>

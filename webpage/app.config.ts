@@ -11,6 +11,10 @@ export default defineAppConfig({
         {
             name: 'publications',
             icon: 'lucide:book',
-        }
+        },
+        {
+            name: 'technicalContributions',
+            icon: 'hugeicons:code',
+        },
     ],
 });

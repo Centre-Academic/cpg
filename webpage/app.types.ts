@@ -34,3 +34,10 @@ export type Publication = {
         url: string;
     }[];
 };
+
+export type TechnicalContribution = {
+    title: string;
+    description: PortableTextBlock;
+    plainDescription: string;
+    url: string;
+};
