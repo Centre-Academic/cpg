@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Publication } from '~/app.types';
 
+const localePath = useLocalePath();
+
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) [0..2] {
     title,
     abstract,
@@ -42,7 +44,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"
-            to="/publications"
+            :to="localePath('publications')"
         />
     </div>
 </template>

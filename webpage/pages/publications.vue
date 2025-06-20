@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import type { Publication } from '~/app.types';
 
+defineI18nRoute({
+    paths: {
+        en: '/publications',
+        ca: '/publicacions',
+        es: '/publicaciones',
+    },
+});
+
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {
     title,
     abstract,

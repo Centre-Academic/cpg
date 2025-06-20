@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute();
+const localePath = useLocalePath();
 
 const menuItems = [{
     title: 'Publications',
@@ -18,7 +19,7 @@ const menuItems = [{
                 active-variant="solid"
                 focus-variant="solid"
                 variant="ghost"
-                :to="{ name: item.urlName }"
+                :to="localePath(item.urlName)"
                 :ui="{
                     label: 'text-primary-200',
                     leadingIcon: 'text-xl',

@@ -4,6 +4,7 @@ import { breakpointsTailwind } from '@vueuse/core';
 const { sm } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.sm });
 
 const route = useRoute();
+const localePath = useLocalePath();
 
 const pageTitle = {
     publications: 'Publications',
@@ -12,7 +13,7 @@ const pageTitle = {
 const headerTitleItems = ref([
     {
         icon: 'lucide:house',
-        to: '/',
+        to: localePath('/'),
     },
     {
         label: pageTitle,
@@ -50,7 +51,7 @@ const headerTitleItems = ref([
                 />
 
                 <template #title>
-                    <ULink to="/" class="text-primary-400">
+                    <ULink :to="localePath('/')" class="text-primary-400">
                         Cristian Pachón-García
                     </ULink>
                 </template>
