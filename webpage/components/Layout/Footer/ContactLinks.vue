@@ -84,10 +84,7 @@ onMounted(() => {
             size="xl"
             variant="ghost"
             color="primary"
-            :ui="{
-                leadingIcon: 'text-xl sm:text-3xl',
-            }"
-            class="cursor-pointer"
+            class="cursor-pointer text-xl sm:text-3xl"
             target="_blank"
         />
     </div>

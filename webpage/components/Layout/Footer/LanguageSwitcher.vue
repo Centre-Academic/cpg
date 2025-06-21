@@ -13,10 +13,7 @@ const { locales, setLocale, locale: currentLocale } = useI18n();
             <UButton
                 icon="clarity:language-solid"
                 variant="ghost"
-                class="cursor-pointer"
-                :ui="{
-                    leadingIcon: 'text-xl sm:text-3xl',
-                }"
+                class="cursor-pointer text-xl sm:text-3xl"
             />
 
             <template #content>
