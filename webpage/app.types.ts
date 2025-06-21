@@ -33,6 +33,7 @@ export type Publication = {
         source: string;
         url: string;
     }[];
+    plainText: string;
 };
 
 export type TechnicalContribution = {

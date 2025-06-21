@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Publication } from '~/app.types';
+import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
     paths: {
@@ -15,47 +16,42 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
     title,
     abstract,
     authors,
-    'authorsString': array::join(authors, ', '),
     date,
     type,
     links,
-}`);
+}`, {}, {
+    transform: (input) => input.map(publication => ({
+        ...publication,
+        plainText: [
+            publication.title,
+            toPlainText(publication.abstract),
+            publication.authors.join(' '),
+            publication.date,
+            publication.type,
+        ].join(' '),
+    })),
+});
 
-const columns = [
-    { accessorKey: 'date' },
-    { accessorKey: 'title' },
-    { accessorKey: 'authorsString' },
-    { accessorKey: 'type' },
-    {
-        id: 'card',
-        meta: {
-            class: {
-                td: 'whitespace-normal',
-            },
-        },
-    },
-];
+const filter = ref('');
+const filteredPublications = computed(() => {
+    if (!filter.value) return publications.value;
 
-const filterPublications = ref('');
+    const filterRegexp = new RegExp(filter.value, 'i');
+
+    return publications.value?.filter(({ plainText }) => plainText.match(filterRegexp));
+});
 </script>
 
 <template>
-    <UContainer class="flex flex-col w-full sm:w-[90%] lg:w-[70%]">
-        <UInput v-model="filterPublications" class="px-4 self-end" :placeholder="t('message.filter')" />
-        <UTable
-            v-if="!!publications"
-            :data="publications"
-            :columns="columns"
-            v-model:global-filter="filterPublications"
-            :column-visibility="{ date: false, title: false, authorsString: false, type: false }"
-            :ui="{
-                tr: 'border-0',
-                td: 'py-2',
-            }"
-        >
-            <template #card-cell="{ row }">
-                <PublicationCard v-bind="row.original" />
-            </template>
-        </UTable>
+    <UContainer class="flex flex-col gap-4 w-full sm:w-[90%] lg:w-[70%]">
+        <UInput v-model="filter" class="self-end" :placeholder="t('message.filter')" />
+
+        <div class="flex flex-col gap-4">
+            <PublicationCard
+                v-for="(publication, index) in filteredPublications"
+                :key="index"
+                v-bind="publication"
+            />
+        </div>
     </UContainer>
 </template>
