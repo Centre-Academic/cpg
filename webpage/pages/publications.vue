@@ -43,8 +43,8 @@ const filteredPublications = computed(() => {
 </script>
 
 <template>
-    <UContainer class="flex flex-col gap-4 w-full sm:w-[90%] lg:w-[70%]">
-        <UInput v-model="filter" class="self-end" :placeholder="t('message.filter')" />
+    <UContainer class="flex flex-col gap-4 sm:w-[90%] lg:w-[70%]">
+        <UInput v-model="filter" class="self-center md:self-end w-full md:w-50" :placeholder="t('message.filter')" />
 
         <div class="flex flex-col gap-4">
             <PublicationCard
