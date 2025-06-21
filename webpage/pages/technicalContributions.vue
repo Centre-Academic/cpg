@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TechnicalContribution } from '~/app.types';
+import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
     paths: {
@@ -14,10 +15,17 @@ const { t } = useI18n();
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
     title,
     'description': description[_key == $languageCode][0].value,
-    'plainDescription': pt::text(description[_key == $languageCode][0].value),
     url,
 }`, {
     languageCode: locale,
+}, {
+    transform: (input) => input.map(tc => ({
+        ...tc,
+        plainText: [
+            tc.title,
+            toPlainText(tc.description),
+        ].join(' '),
+    })),
 });
 
 const filter = ref('');
@@ -26,7 +34,7 @@ const filteredTechnicalContributions = computed(() => {
 
     const filterRegexp = new RegExp(filter.value, 'i');
 
-    return technicalContributions.value?.filter(({ title, plainDescription, url }) => [title, plainDescription, url].some(item => item.match(filterRegexp)));
+    return technicalContributions.value?.filter(({ plainText }) => plainText.match(filterRegexp));
 });
 </script>
 

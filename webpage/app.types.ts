@@ -39,6 +39,6 @@ export type Publication = {
 export type TechnicalContribution = {
     title: string;
     description: PortableTextBlock;
-    plainDescription: string;
     url: string;
+    plainText: string;
 };
