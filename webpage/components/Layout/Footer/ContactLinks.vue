@@ -8,7 +8,7 @@ type ContactOption = {
     class: string;
 };
 
-const { data } = await useSanityQuery<AboutContact>(groq`*[_type == 'about'][0]{
+const { data: contactLinks } = await useSanityQuery<AboutContact>(groq`*[_type == 'about'][0]{
     orcid,
     scholar,
     github,
@@ -69,7 +69,7 @@ onMounted(() => {
         username,
         server,
         domain,
-    } = data.value?.email!;
+    } = contactLinks.value?.email!;
 
     obfuscatedEmail.value = `${username}@${server}.${domain}`;
 });
@@ -78,11 +78,11 @@ onMounted(() => {
 <template>
     <div class="flex flex-row sm:gap-1">
         <UButton
-            v-for="(value, source, index) in data"
+            v-for="(value, source, index) in contactLinks"
             :key="index"
             v-bind="transformContactOption(source, typeof value === 'string' ? value : undefined)"
             size="xl"
-            variant="ghost"
+            variant="link"
             color="primary"
             class="cursor-pointer text-xl sm:text-3xl"
             target="_blank"

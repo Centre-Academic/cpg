@@ -12,7 +12,7 @@ const { locales, setLocale, locale: currentLocale } = useI18n();
         >
             <UButton
                 icon="clarity:language-solid"
-                variant="ghost"
+                variant="link"
                 class="cursor-pointer text-xl sm:text-3xl"
             />
 
