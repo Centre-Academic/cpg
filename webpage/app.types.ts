@@ -33,12 +33,12 @@ export type Publication = {
         source: string;
         url: string;
     }[];
-    plainText: string;
+    plainText?: string;
 };
 
 export type TechnicalContribution = {
     title: string;
     description: PortableTextBlock;
     url: string;
-    plainText: string;
+    plainText?: string;
 };

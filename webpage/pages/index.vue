@@ -9,6 +9,8 @@ definePageMeta({
         <HomePresentation />
 
         <HomePublications />
+
+        <HomeTechnicalContributions />
     </UContainer>
 </template>
 

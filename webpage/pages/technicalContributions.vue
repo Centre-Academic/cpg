@@ -34,7 +34,7 @@ const filteredTechnicalContributions = computed(() => {
 
     const filterRegexp = new RegExp(filter.value, 'i');
 
-    return technicalContributions.value?.filter(({ plainText }) => plainText.match(filterRegexp));
+    return technicalContributions.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
 });
 </script>
 

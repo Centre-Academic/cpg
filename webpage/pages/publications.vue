@@ -38,7 +38,7 @@ const filteredPublications = computed(() => {
 
     const filterRegexp = new RegExp(filter.value, 'i');
 
-    return publications.value?.filter(({ plainText }) => plainText.match(filterRegexp));
+    return publications.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
 });
 </script>
 
