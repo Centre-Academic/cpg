@@ -1,3 +1,5 @@
+import { projectId, apiVersion, environment, token } from './env';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-05-15',
@@ -13,10 +15,14 @@ export default defineNuxtConfig({
         '@nuxtjs/i18n',
     ],
     sanity: {
-        projectId: 'fbmw17ft',
-        dataset: 'production',
-        apiVersion: '2025-06-18',
-        token: 'skguDETmgmfRMDdJWkm5a5foM3poG4sGDu7WpEOCJOd5uR9lBUYE941PMXA0eP4Aak0ukv3DcwxvMgkRxRljozWLl1DzQwkTHAassRpH6nHsUIbnXCVHHLYtsAvm2Oba6uhsHman5vVKGyHWdhVqaryxOAYdou07hGoQcbxtYbHG0rPm467C',
+        projectId,
+        dataset: environment,
+        apiVersion,
+    },
+    runtimeConfig: {
+        sanity: {
+            token,
+        },
     },
     i18n: {
         strategy: 'prefix_except_default',

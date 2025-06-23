@@ -1,0 +1,4 @@
+export const environment = process.env.MODE || 'development';
+export const apiVersion = process.env.SANITY_STUDIO_API_VERSION || '2025-06-18';
+export const token = process.env.SANITY_STUDIO_ACCESS_TOKEN || '';
+export const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '';
