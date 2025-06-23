@@ -5,6 +5,13 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-05-15',
     css: ['~/assets/css/main.css'],
     devtools: { enabled: true },
+    app: {
+        head: {
+            link: [
+                { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+            ],
+        },
+    },
     modules: [
         '@nuxt/icon',
         '@nuxt/ui',
@@ -14,15 +21,15 @@ export default defineNuxtConfig({
         'dayjs-nuxt',
         '@nuxtjs/i18n',
     ],
-    sanity: {
-        projectId,
-        dataset: environment,
-        apiVersion,
-    },
     runtimeConfig: {
         sanity: {
             token,
         },
+    },
+    sanity: {
+        projectId,
+        dataset: environment,
+        apiVersion,
     },
     i18n: {
         strategy: 'prefix_except_default',

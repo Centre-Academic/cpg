@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Publication } from '~/app.types';
+import type { NameVariants, Publication } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
@@ -11,6 +11,12 @@ defineI18nRoute({
 });
 
 const { t } = useI18n();
+
+const nameVariants = useState<NameVariants>('nameVariants');
+
+useSeoMeta({
+    title: `${t(`section.publications.title`)} - ${nameVariants.value.full}`,
+});
 
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {
     title,

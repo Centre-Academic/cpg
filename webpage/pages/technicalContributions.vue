@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TechnicalContribution } from '~/app.types';
+import type { NameVariants, TechnicalContribution } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
@@ -9,8 +9,13 @@ defineI18nRoute({
         // es: '/contribuciones-tecnicas',
     },
 });
-const { locale } = useI18n();
-const { t } = useI18n();
+const { t, locale } = useI18n();
+
+const nameVariants = useState<NameVariants>('nameVariants');
+
+useSeoMeta({
+    title: `${t(`section.technicalContributions.title`)} - ${nameVariants.value.full}`,
+});
 
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
     title,

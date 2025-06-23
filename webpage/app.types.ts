@@ -1,5 +1,13 @@
 import type { PortableTextBlock } from '@portabletext/types';
 
+export type NameVariants = {
+    first: string;
+    last: string;
+    full: string;
+    doctor: string;
+    doctorReverse: string;
+};
+
 export type AboutPersonal = {
     name: string;
     surname: string;

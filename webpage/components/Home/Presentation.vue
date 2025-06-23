@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { PortableText } from '@portabletext/vue';
-import type { AboutPersonal } from '~/app.types';
+import type { NameVariants, AboutPersonal } from '~/app.types';
 
 const { locale } = useI18n();
 
+const nameVariants = useState<NameVariants>('nameVariants');
+
 const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'about'][0]{
-    name,
-    surname,
     'presentation': presentation[_key == $languageCode][0].value,
 }`, {
     languageCode: locale,
@@ -35,7 +34,7 @@ const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'ab
                         },
                     }"
                 >
-                    {{ data?.name }}
+                    {{ nameVariants.first }}
                 </span>
                 <span
                     class="font-black text-5xl"
@@ -53,7 +52,7 @@ const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'ab
                         },
                     }"
                 >
-                    {{ data?.surname }}
+                    {{ nameVariants.last }}
                 </span>
             </h3>
             <div

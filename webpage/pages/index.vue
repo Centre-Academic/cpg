@@ -1,6 +1,16 @@
 <script setup lang="ts">
+import type { NameVariants } from '~/app.types';
+
 definePageMeta({
     layout: 'home',
+});
+
+const { t } = useI18n();
+
+const nameVariants = useState<NameVariants>('nameVariants');
+
+useSeoMeta({
+    title: `${t('message.home')} - ${nameVariants.value.full}`,
 });
 </script>
 
