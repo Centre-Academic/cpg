@@ -43,6 +43,12 @@ const icons: Record<string, string> = {
                     <div class="text-sm">
                         <PortableText
                             :value="abstract"
+                            :components="{
+                                marks: {
+                                    progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
+                                    link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
+                                },
+                        }"
                         />
                     </div>
                 </div>

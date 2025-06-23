@@ -20,8 +20,14 @@ const { t } = useI18n();
             <USeparator />
         <div class="flex-grow-1 text-sm">
             <PortableText
-                    :value="description"
-                />
+                :value="description"
+                :components="{
+                    marks: {
+                        progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
+                        link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
+                    },
+                }"
+            />
         </div>
         <UButton
             :title="t('message.viewSource')"

@@ -78,7 +78,7 @@ const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'ab
                             normal: (_, { slots }) => h('p', { class: 'mb-3' }, slots.default?.()),
                         },
                         marks: {
-                            'progLang': (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
+                            progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
                             link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
                         },
                     }"
