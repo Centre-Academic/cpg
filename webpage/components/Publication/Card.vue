@@ -41,15 +41,7 @@ const icons: Record<string, string> = {
                     <div class="font-semibold">{{ t('message.abstract') }}</div>
                     <USeparator />
                     <div class="text-sm">
-                        <PortableText
-                            :value="abstract"
-                            :components="{
-                                marks: {
-                                    progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
-                                    link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
-                                },
-                        }"
-                        />
+                        <SharedPortableText :text-block="abstract" />
                     </div>
                 </div>
             </template>

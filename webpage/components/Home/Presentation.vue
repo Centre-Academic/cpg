@@ -70,19 +70,7 @@ const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'ab
                     },
                 }"
             >
-                <PortableText
-                    :v-if="status === 'success' && !!data"
-                    :value="data!.presentation"
-                    :components="{
-                        block: {
-                            normal: (_, { slots }) => h('p', { class: 'mb-3' }, slots.default?.()),
-                        },
-                        marks: {
-                            progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
-                            link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
-                        },
-                    }"
-                />
+                <SharedPortableText :v-if="status === 'success' && !!data" :text-block="data!.presentation" />
             </div>
         </div>
     </div>
