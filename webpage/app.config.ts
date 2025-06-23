@@ -16,5 +16,9 @@ export default defineAppConfig({
             name: 'technicalContributions',
             icon: 'hugeicons:code',
         },
+        {
+            name: 'dissemination',
+            icon: 'hugeicons:teacher',
+        },
     ],
 });

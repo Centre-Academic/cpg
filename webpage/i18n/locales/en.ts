@@ -8,6 +8,10 @@ export default {
             name: 'technical contributions',
             title: '@.capitalize:section.technicalContributions.name',
         },
+        dissemination: {
+            name: 'scientific dissemination',
+            title: '@.capitalize:section.dissemination.name',
+        },
     },
     message: {
         viewAll: 'View all @:{section}',

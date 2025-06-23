@@ -42,3 +42,13 @@ export type TechnicalContribution = {
     url: string;
     plainText?: string;
 };
+
+export type Talk = {
+    title: string;
+    location: string;
+    event?: string;
+    organization?: string;
+    start: string;
+    end: string;
+    plainText?: string;
+};

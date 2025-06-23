@@ -10,6 +10,10 @@ export default {
             name: 'contribuciones técnicas',
             title: '@.capitalize:section.technicalContributions.name',
         },
+        dissemination: {
+            name: 'divulgacion científica',
+            title: '@.capitalize:section.dissemination.name',
+        },
     },
     message: {
         viewAll: ({ linked, named, values }: MessageContext) => values.gender === 'M'

@@ -11,6 +11,8 @@ definePageMeta({
         <HomePublications />
 
         <HomeTechnicalContributions />
+
+        <HomeDissemination />
     </UContainer>
 </template>
 
