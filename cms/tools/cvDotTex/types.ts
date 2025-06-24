@@ -2,8 +2,7 @@ import type {
     About,
     Education,
     Publication,
-    Conference,
-    Talk,
+    Dissemination,
     Recognition,
     Contribution,
     Teaching,
@@ -24,8 +23,8 @@ export type CvSections = {
     about: CAbout;
     education: Education[];
     publications: Publication[];
-    conferences: Conference[];
-    talks: Talk[];
+    contributedTalks: Dissemination[];
+    invitedTalks: Dissemination[];
     recognitions: Recognition[];
     contributions: CContribution[];
     teachingExperience: Teaching[];
@@ -33,7 +32,6 @@ export type CvSections = {
 }
 
 export type LanguageConfig = {
-    id: string;
     code: string;
     name: string;
     i18n: Translator;

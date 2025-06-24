@@ -98,6 +98,26 @@ export type Conference = {
   end: string
 }
 
+export type Dissemination = {
+  _id: string
+  _type: 'dissemination'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title: string
+  location: Array<
+    {
+      _key: string
+    } & InternationalizedArrayStringValue
+  >
+  organization: string
+  event?: string
+  start: string
+  end: string
+  type: 'congress' | 'conference' | 'seminar' | 'workshop'
+  invited: boolean
+}
+
 export type Contribution = {
   _id: string
   _type: 'contribution'
@@ -132,6 +152,7 @@ export type Publication = {
   links?: Array<{
     source: 'journal' | 'arxiv'
     url: string
+    _type: 'link'
     _key: string
   }>
 }
@@ -379,6 +400,7 @@ export type AllSanitySchemaTypes =
   | Recognition
   | Talk
   | Conference
+  | Dissemination
   | Contribution
   | Publication
   | Experience

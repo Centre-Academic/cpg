@@ -4,8 +4,8 @@ import getHeader from './sections/header';
 import getAboutMe from './sections/aboutMe';
 import getEducation from './sections/education';
 import getPublications from './sections/publications';
-import getConferences from './sections/conferences';
-import getTalks from './sections/talks';
+import getContributedTalks from './sections/contributedTalks';
+import getInvitedTalks from './sections/invitedTalks';
 import getRecognitions from './sections/recognitions';
 import getContributions from './sections/contributions';
 import getTeachingExperience from './sections/teachingExperience';
@@ -73,9 +73,9 @@ ${getEducation(data.education, language.i18n)}
 
 ${getPublications(data.publications, language.i18n)}
 
-${getConferences(data.conferences, language.i18n, language.code)}
+${getContributedTalks(data.contributedTalks, language.i18n, language.code)}
 
-${getTalks(data.talks, language.i18n, language.code)}
+${getInvitedTalks(data.invitedTalks, language.i18n, language.code)}
 
 ${getContributions(data.contributions, language.i18n)}
 

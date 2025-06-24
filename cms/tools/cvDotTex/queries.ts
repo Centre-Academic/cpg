@@ -34,18 +34,21 @@ export default {
         doi,
         submitted,
     }`,
-    conferences: `*[_type == 'conference']|order(start desc){
+    contributedTalks: `*[_type == 'dissemination' && invited == false]|order(start desc){
         title,
         event,
         'location': location[_key == $language][0].value,
+        organization,
         start,
         end,
     }`,
-    talks: `*[_type == 'talk']|order(date desc){
+    invitedTalks: `*[_type == 'dissemination' && invited == true]|order(start desc){
         title,
         organization,
         'location': location[_key == $language][0].value,
-        date,
+        event,
+        start,
+        end,
     }`,
     recognitions: `*[_type == 'recognition']|order(start desc){
         title,
