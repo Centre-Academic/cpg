@@ -51,6 +51,32 @@ export type Teaching = {
     } & InternationalizedArrayStringValue
   >
   hours: number
+  degree: Array<
+    {
+      _key: string
+    } & InternationalizedArrayStringValue
+  >
+  school: {
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: 'school'
+  }
+  description?: Array<
+    {
+      _key: string
+    } & InternationalizedArrayTechTextValue
+  >
+}
+
+export type School = {
+  _id: string
+  _type: 'school'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name: string
+  acronym: string
 }
 
 export type Recognition = {
@@ -397,6 +423,7 @@ export type SanityAssetSourceData = {
 export type AllSanitySchemaTypes =
   | TechText
   | Teaching
+  | School
   | Recognition
   | Talk
   | Conference

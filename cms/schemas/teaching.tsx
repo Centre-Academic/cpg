@@ -1,29 +1,42 @@
 import { defineField, defineType } from 'sanity';
-import { Card, Text } from '@sanity/ui'
+import { Card, Text } from '@sanity/ui';
 
 export default defineType({
     type: 'document',
     name: 'teaching',
     title: 'Teaching experience',
+    fieldsets: [
+        {
+            name: 'course',
+            options: { columns: 2 },
+        },
+        {
+            name: 'subject',
+            options: { columns: 2 },
+        },
+    ],
+    groups: [
+        {
+            name: 'advanced',
+        },
+    ],
     fields: [
         defineField({
             name: 'academicYear',
             title: 'Academic year',
-            type: 'date',
-            options: {
-                dateFormat: 'YYYY',
-            },
+            type: 'string',
             components: {
                 field: (props) => (
                     <>
                         {props.renderDefault(props)}
                         <Card paddingTop={3}>
-                            <Text size={1} muted>({props.value?.substring(0, 4)} - {parseInt(props.value?.substring(0, 4) || '') + 1})</Text>
+                            <Text size={1} muted>({props.value} - {parseInt(props.value || '') + 1})</Text>
                         </Card>
                     </>
                 ),
             },
-            validation: rule => rule.required(),
+            fieldset: 'course',
+            validation: rule => rule.required().regex(/^\d{4}$/),
         }),
         defineField({
             name: 'semester',
@@ -34,6 +47,7 @@ export default defineType({
                 layout: 'radio',
                 direction: 'horizontal',
             },
+            fieldset: 'course',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -41,6 +55,9 @@ export default defineType({
             title: 'Place',
             type: 'internationalizedArrayString',
             validation: rule => rule.required(),
+            deprecated: {
+                reason: 'Use Degree and School instead',
+            },
         }),
         defineField({
             name: 'subject',
@@ -53,6 +70,25 @@ export default defineType({
             title: 'Hours',
             type: 'number',
             validation: rule => rule.required().positive().precision(0),
+        }),
+        defineField({
+            name: 'degree',
+            title: 'Degree',
+            type: 'internationalizedArrayString',
+            validation: rule => rule.required(),
+        }),
+        defineField({
+            name: 'school',
+            title: 'School',
+            type: 'reference',
+            to: [{ type: 'school' }],
+            validation: rule => rule.required(),
+        }),
+        defineField({
+            name: 'description',
+            title: 'Description',
+            type: 'internationalizedArrayTechText',
+            group: 'advanced',
         }),
     ],
     preview: {
