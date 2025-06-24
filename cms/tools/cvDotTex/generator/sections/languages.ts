@@ -7,11 +7,12 @@ const languageEntry = (
     T: Translator,
 ) => `\\textbf{${capitalize(T[language])}}: ${capitalize(T[level])}%`;
 
-const languageSeparator = () => `\n\\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n`;
+const languageSeparator = () => `\n    \\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n    `;
 
 export default (about: CAbout, T: Translator) => `${sectionTitle(T.languages)}
 
-  {\\centering
+{
+\\centering
     ${about.languagesLevel.map(language => languageEntry(language, T)).join(languageSeparator())}
-    \\par
-  }`;
+\\par
+}`;

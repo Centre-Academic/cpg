@@ -9,4 +9,4 @@ const talkEntry = ({ title, organization, location, start, end }: Dissemination,
 
 export default (talks: Dissemination[], T: Translator, language: string) => `${sectionTitle(T.talks)}
 
-    ${talks.map((talk) => talkEntry(talk, language)).join('\n\n')}`;
+${talks.map((talk) => talkEntry(talk, language)).join('\n\n')}`;

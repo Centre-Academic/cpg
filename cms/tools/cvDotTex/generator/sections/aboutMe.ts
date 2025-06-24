@@ -5,7 +5,8 @@ import portableTextToLatex from '../helpers/portableTextToLatex';
 
 export default (about: CAbout, T: Translator) => about.presentation && `${sectionTitle(T.aboutMe)}
   
-  {\\setlength{\\parindent}{12pt}
-    ${portableTextToLatex(about.presentation)}
-  }
-  \\vspace{\\smallspace}`;
+{
+\\setlength{\\parindent}{12pt}
+${portableTextToLatex(about.presentation)}
+}
+\\vspace{\\smallspace}`;
