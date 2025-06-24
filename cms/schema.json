@@ -189,12 +189,12 @@
           "type": "union",
           "of": [
             {
-              "type": "string",
-              "value": "first"
+              "type": "number",
+              "value": 1
             },
             {
-              "type": "string",
-              "value": "second"
+              "type": "number",
+              "value": 2
             }
           ]
         },

@@ -41,9 +41,12 @@ export default defineType({
         defineField({
             name: 'semester',
             title: 'Semester',
-            type: 'string',
+            type: 'number',
             options: {
-                list: ['first', 'second'],
+                list: [
+                    { title: 'First', value: 1 },
+                    { title: 'Second', value: 2 },
+                ],
                 layout: 'radio',
                 direction: 'horizontal',
             },
@@ -100,7 +103,7 @@ export default defineType({
         },
         prepare: ({ place, subject, academicYear, semester }) => ({
             title: `${subject[0].value} (${place[0].value})`,
-            subtitle: `${academicYear.substring(0, 4)} - ${parseInt(academicYear.substring(0, 4)) + 1} | ${semester} semester`,
+            subtitle: `${academicYear} - ${parseInt(academicYear) + 1} | ${semester === 1 ? 'First' : 'Second'} semester`,
         }),
     },
 });
