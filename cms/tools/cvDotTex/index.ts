@@ -12,16 +12,14 @@ export const cvDotTex = {
     options: {
         languages: [
             {
-                id: 'en',
-                code: 'en-GB',
+                code: 'en',
                 name: 'english',
-                i18n: i18n['en-GB'],
+                i18n: i18n['en'],
             },
             {
-                id: 'ca',
-                code: 'ca-ES',
+                code: 'ca',
                 name: 'català',
-                i18n: i18n['ca-ES'],
+                i18n: i18n['ca'],
             },
         ],
         queries,

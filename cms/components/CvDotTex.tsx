@@ -58,25 +58,25 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
             </Flex>
 
             <TabList space={2}>
-                {languages.map(({ id, name }, index) => (
+                {languages.map(({ code, name }, index) => (
                     <Tab
                         key={index}
-                        aria-controls={`lang-${id}`}
-                        id={`lang-${id}-tab`}
+                        aria-controls={`lang-${code}`}
+                        id={`lang-${code}-tab`}
                         label={name}
-                        onClick={() => setLanguage(languages.find(language => language.id === id)!)}
-                        selected={language.id === id}
+                        onClick={() => setLanguage(languages.find(language => language.code === code)!)}
+                        selected={language.code === code}
                         style={{ textTransform: 'capitalize' }}
                     />
                 ))}
             </TabList>
 
-            {languages.map(({ id }, index) => (
+            {languages.map(({ code }, index) => (
                 <TabPanel
                     key={index}
-                    aria-labelledby={`lang-${id}`}
-                    hidden={language.id !== id}
-                    id={`lang-${id}-panel`}
+                    aria-labelledby={`lang-${code}`}
+                    hidden={language.code !== code}
+                    id={`lang-${code}-panel`}
                 >
                     <Card border marginTop={2} padding={4} radius={3}>
                         <Code size={1} wrap='wrap'>{ latexCode }</Code>

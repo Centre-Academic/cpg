@@ -1,5 +1,5 @@
 export default {
-    'en-GB': {
+    'en': {
         aboutMe: 'About me',
         education: 'Education',
         present: 'present',
@@ -30,7 +30,7 @@ export default {
         advanced: 'advanced',
         fair: 'fair',
     },
-    'ca-ES': {
+    'ca': {
         aboutMe: 'Sobre mi',
         education: 'Educació',
         present: 'present',
