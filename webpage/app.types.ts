@@ -60,3 +60,32 @@ export type Talk = {
     end: string;
     plainText?: string;
 };
+
+export type Course = {
+    academicYear: number;
+    semester: 1 | 2;
+    subject: string;
+    degree: string;
+    school: {
+        name: string;
+        acronym: string;
+        fullName: string;
+    },
+    description?: PortableTextBlock;
+    plainText?: string;
+};
+
+
+
+
+
+type Semester = Course[];
+
+type Semesters = {
+    1?: Semester,
+    2?: Semester,
+};
+
+type AcademicYear = [number, Semesters];
+
+export type AcademicYears = AcademicYear[];

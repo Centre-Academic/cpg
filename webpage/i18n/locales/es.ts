@@ -14,6 +14,10 @@ export default {
             name: 'divulgacion científica',
             title: '@.capitalize:section.dissemination.name',
         },
+        teaching: {
+            name: 'docencia',
+            title: '@.capitalize:section.teaching.name',
+        },
     },
     message: {
         viewAll: ({ linked, named, values }: MessageContext) => values.gender === 'M'
@@ -23,5 +27,12 @@ export default {
         filter: 'Filtrar...',
         abstract: 'Resumen',
         viewSource: 'Ver código',
+        first: 'primer',
+        second: 'segundo',
+        semester: 'semestre',
+        nthSemester: '@.capitalize:message.first @:message.semester | @.capitalize:message.second @:message.semester',
+        currently: 'Actualmente',
+        allCourses: 'todos los cursos',
+        noActiveCourses: 'No hay ningún curso activo en estos momentos. Puedes navegar por {link} de otros años.',
     },
 };

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { PortableText } from '@portabletext/vue';
 import type { Publication } from '~/app.types';
 
 defineProps<Publication>();

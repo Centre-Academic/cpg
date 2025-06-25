@@ -23,6 +23,8 @@ useSeoMeta({
         <HomeTechnicalContributions />
 
         <HomeDissemination />
+
+        <HomeTeaching />
     </UContainer>
 </template>
 

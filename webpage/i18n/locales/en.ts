@@ -12,6 +12,10 @@ export default {
             name: 'scientific dissemination',
             title: '@.capitalize:section.dissemination.name',
         },
+        teaching: {
+            name: 'teaching',
+            title: '@.capitalize:section.teaching.name',
+        },
     },
     message: {
         viewAll: 'View all @:{section}',
@@ -19,5 +23,12 @@ export default {
         filter: 'Filter...',
         abstract: 'Abstract',
         viewSource: 'View source',
+        first: 'first',
+        second: 'second',
+        semester: 'semester',
+        nthSemester: '@.capitalize:message.first @:message.semester | @.capitalize:message.second @:message.semester',
+        currently: 'Currently',
+        allCourses: 'all courses',
+        noActiveCourses: 'There are no active courses at the moment. You can browse {link} from other years.',
     },
 };

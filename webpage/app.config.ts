@@ -20,5 +20,9 @@ export default defineAppConfig({
             name: 'dissemination',
             icon: 'hugeicons:teacher',
         },
+        {
+            name: 'teaching',
+            icon: 'lineicons:school-bench',
+        },
     ],
 });
