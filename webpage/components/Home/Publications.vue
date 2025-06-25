@@ -32,7 +32,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
         <div class="text-center">{{ t('section.publications.title') }}</div>
 
         <div class="flex flex-col gap-4">
-            <PublicationCard
+            <SectionsPublicationCard
                 v-for="(publication, index) in publications"
                 :key="index"
                 v-bind="publication"

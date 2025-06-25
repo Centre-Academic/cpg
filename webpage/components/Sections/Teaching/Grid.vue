@@ -48,7 +48,7 @@ const isCurrentAcademicYear = (academicYear: number): boolean => dayjs().isBetwe
                     >
                         {{ t('message.nthSemester', index + 1 ) }}
                     </div>
-                    <TeachingCard
+                    <SectionsTeachingCard
                         v-for="(course, index) in semesterCourses"
                         :key="index"
                         v-bind="course"

@@ -53,7 +53,7 @@ const filteredPublications = computed(() => {
         <UInput v-model="filter" class="self-center md:self-end w-full md:w-50" :placeholder="t('message.filter')" />
 
         <div class="flex flex-col gap-4">
-            <PublicationCard
+            <SectionsPublicationCard
                 v-for="(publication, index) in filteredPublications"
                 :key="index"
                 v-bind="publication"

@@ -48,7 +48,7 @@ const filteredTechnicalContributions = computed(() => {
         <UInput v-model="filter" class="self-center sm:self-end w-full max-w-90 sm:w-50" :placeholder="t('message.filter')" />
         
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 justify-items-center">
-            <TechnicalContributionCard
+            <SectionsTechnicalContributionCard
                 v-for="(technicalContribution, index) in filteredTechnicalContributions"
                 :key="index"
                 v-bind="technicalContribution"

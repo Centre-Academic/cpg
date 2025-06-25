@@ -51,7 +51,7 @@ const groupedBySemester = computed<AcademicYears>(() => {
     >
         <div class="text-center">{{ t('section.teaching.title') }}</div>
 
-        <TeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
+        <SectionsTeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
         <UCard
             v-else
             :ui="{
