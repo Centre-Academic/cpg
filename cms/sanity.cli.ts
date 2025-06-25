@@ -1,9 +1,10 @@
 import { defineCliConfig } from 'sanity/cli';
+import { projectId, environment } from './env';
 
 export default defineCliConfig({
     api: {
-        projectId: 'fbmw17ft',
-        dataset: 'production',
+        projectId,
+        dataset: environment,
     },
     /**
      * Enable auto-updates for studios.

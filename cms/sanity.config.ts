@@ -6,13 +6,14 @@ import { structure } from './structure';
 import { cvDotTex } from './tools';
 import { languages, defaultLanguages, fieldTypes } from './internationalizedArray';
 import { internationalizedArray } from 'sanity-plugin-internationalized-array';
+import { projectId, environment } from './env';
 
 export default defineConfig({
     name: 'default',
     title: 'Cristian Pachón-García CMS',
 
-    projectId: 'fbmw17ft',
-    dataset: 'production',
+    projectId,
+    dataset: environment,
 
     plugins: [
         structureTool({ structure }),
