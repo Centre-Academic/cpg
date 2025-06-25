@@ -31,7 +31,7 @@ const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'disseminat
             }
         }"
     >
-        <div class="text-center">{{ t('section.dissemination.title') }}</div>
+        <SharedHeading :title="t('section.dissemination.title')" />
 
         <SectionsDisseminationAccordion v-if="!!talks" :talks="talks" />
 

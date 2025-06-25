@@ -49,7 +49,7 @@ const groupedBySemester = computed<AcademicYears>(() => {
             }
         }"
     >
-        <div class="text-center">{{ t('section.teaching.title') }}</div>
+        <SharedHeading :title="t('section.teaching.title')" />
 
         <SectionsTeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
         <UCard

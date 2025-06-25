@@ -29,7 +29,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
             }
         }"
     >
-        <div class="text-center">{{ t('section.publications.title') }}</div>
+        <SharedHeading :title="t('section.publications.title')" />
 
         <div class="flex flex-col gap-4">
             <SectionsPublicationCard
