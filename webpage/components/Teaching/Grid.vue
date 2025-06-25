@@ -43,7 +43,7 @@ const isCurrentAcademicYear = (academicYear: number): boolean => dayjs().isBetwe
                         class="place-self-center text-primary-500 font-stretch-condensed"
                         :class="[
                             !semesterCourses && 'hidden',
-                            !isHome && 'md:hidden',
+                            !semesterCourses && isHome && 'md:block',
                         ]"
                     >
                         {{ t('message.nthSemester', index + 1 ) }}
