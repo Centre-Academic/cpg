@@ -24,19 +24,19 @@ export default defineType({
         defineField({
             name: 'academicYear',
             title: 'Academic year',
-            type: 'string',
+            type: 'number',
             components: {
                 field: (props) => (
                     <>
                         {props.renderDefault(props)}
                         <Card paddingTop={3}>
-                            <Text size={1} muted>({props.value} - {parseInt(props.value || '') + 1})</Text>
+                            <Text size={1} muted>({props.value} - {(props.value ?? 0) + 1})</Text>
                         </Card>
                     </>
                 ),
             },
             fieldset: 'course',
-            validation: rule => rule.required().regex(/^\d{4}$/),
+            validation: rule => rule.required().positive().greaterThan(2000).lessThan(2070),
         }),
         defineField({
             name: 'semester',
@@ -103,7 +103,7 @@ export default defineType({
         },
         prepare: ({ place, subject, academicYear, semester }) => ({
             title: `${subject[0].value} (${place[0].value})`,
-            subtitle: `${academicYear} - ${parseInt(academicYear) + 1} | ${semester === 1 ? 'First' : 'Second'} semester`,
+            subtitle: `${academicYear} - ${academicYear + 1} | ${semester === 1 ? 'First' : 'Second'} semester`,
         }),
     },
 });

@@ -38,7 +38,7 @@ export type Teaching = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  academicYear: string
+  academicYear: number
   semester: 1 | 2
   place: Array<
     {
