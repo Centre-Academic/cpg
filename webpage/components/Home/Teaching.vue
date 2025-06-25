@@ -72,7 +72,7 @@ const groupedBySemester = computed<AcademicYears>(() => courses.value
 
         <UButton
             v-if="!!groupedBySemester"
-            :label="t('message.viewAll', { section: 'section.teaching.name' })"
+            :label="t('message.viewAll', { elements: t('message.courses') }, 2)"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"

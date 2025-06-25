@@ -1,5 +1,3 @@
-import type { MessageContext } from '@intlify/core-base';
-
 export default {
     section: {
         publications: {
@@ -20,9 +18,11 @@ export default {
         },
     },
     message: {
-        viewAll: ({ linked, named, values }: MessageContext) => values.gender === 'M'
-            ? `Veure tots els ${linked(named('section') as string)}`
-            : `Veure totes les ${linked(named('section') as string)}`,
+        viewAll: 'Veure totes les {elements} | Veure tots els {elements}',
+        publications: 'publicacions',
+        contributions: 'contribucions',
+        talks: 'ponències',
+        courses: 'cursos',
         home: 'Inici',
         filter: 'Filtrar...',
         abstract: 'Resum',

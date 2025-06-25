@@ -39,7 +39,7 @@ const { data: technicalContributions } = await useSanityQuery<TechnicalContribut
         </div>
 
         <UButton
-            :label="t('message.viewAll', { section: 'section.technicalContributions.name' })"
+            :label="t('message.viewAll', { elements: t('message.contributions') })"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"

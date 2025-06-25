@@ -36,7 +36,7 @@ const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'disseminat
         <DisseminationAccordion v-if="!!talks" :talks="talks" />
 
         <UButton
-            :label="t('message.viewAll', { section: 'section.dissemination.name' })"
+            :label="t('message.viewAll', { elements: t('message.talks') })"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"

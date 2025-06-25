@@ -18,7 +18,11 @@ export default {
         },
     },
     message: {
-        viewAll: 'View all @:{section}',
+        viewAll: 'View all {elements}',
+        publications: 'publications',
+        contributions: 'contributions',
+        talks: 'talks',
+        courses: 'courses',
         home: 'Home @:{section}',
         filter: 'Filter...',
         abstract: 'Abstract',

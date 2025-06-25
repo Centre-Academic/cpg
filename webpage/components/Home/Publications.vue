@@ -41,7 +41,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
         </div>
 
         <UButton
-            :label="t('message.viewAll', { section: 'section.publications.name' })"
+            :label="t('message.viewAll', { elements: t('message.publications') })"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"
