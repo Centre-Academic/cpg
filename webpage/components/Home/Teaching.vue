@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NameVariants, Course, AcademicYears } from '~/app.types';
+import type { Course, AcademicYears } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
 const { t, locale } = useI18n();
@@ -8,15 +8,9 @@ const dayjs = useDayjs();
 
 dayjs.extend(isBetween);
 
-const nameVariants = useState<NameVariants>('nameVariants');
-
-useSeoMeta({
-    title: `${t(`section.teaching.title`)} - ${nameVariants.value.full}`,
-});
-
-const { data: courses, status } = await useSanityQuery<Course[]>(groq`*[
+const { data: courses } = await useSanityQuery<Course[]>(groq`*[
     _type == 'teaching'
-    && dateTime(array::join([academicYear, '-07-01T00:00:00Z'], '')) < dateTime(now())
+    && dateTime(array::join([academicYear, '-09-01T00:00:00Z'], '')) < dateTime(now())
     && dateTime(array::join([academicYear + 1, '-08-31T00:00:00Z'], '')) > dateTime(now())
 ] | order(semester asc) {
     academicYear,
@@ -33,9 +27,11 @@ const { data: courses, status } = await useSanityQuery<Course[]>(groq`*[
     languageCode: locale,
 });
 
-const groupedBySemester = computed<AcademicYears>(() => status.value === 'success' && courses.value
-    ? [[courses.value[0].academicYear, Object.groupBy(courses.value, ({ semester }) => semester)]]
-    : []);
+const groupedBySemester = computed<AcademicYears>(() => {
+    return courses.value && courses.value.length > 0
+        ? [[courses.value[0].academicYear, Object.groupBy(courses.value, ({ semester }) => semester)]]
+        : [];
+});
 </script>
 
 <template>
@@ -55,7 +51,7 @@ const groupedBySemester = computed<AcademicYears>(() => status.value === 'succes
     >
         <div class="text-center">{{ t('section.teaching.title') }}</div>
 
-        <TeachingGrid v-if="!!groupedBySemester" :courses="groupedBySemester" :isHome="true" />
+        <TeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
         <UCard
             v-else
             :ui="{

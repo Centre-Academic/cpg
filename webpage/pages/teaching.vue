@@ -57,13 +57,11 @@ const filteredCourses = computed(() => {
 const groupedCourses = computed(() => {
     const groupedByYear = Object.groupBy(filteredCourses.value || [], ({ academicYear }) => academicYear);
 
-    const groupedByYearAndSemester: AcademicYears = Object.entries(groupedByYear).map(
-        ([academicYear, yearCourses]) => [
+    const groupedByYearAndSemester: AcademicYears = Object.entries(groupedByYear)
+        .map(([academicYear, yearCourses]) => [
             parseInt(academicYear),
             Object.groupBy(yearCourses || [], ({ semester }) => semester),
-        ],
-        [],
-    );
+        ]);
 
     return groupedByYearAndSemester.sort(([yearA], [yearB]) => (yearB as number) - (yearA as number));
 });

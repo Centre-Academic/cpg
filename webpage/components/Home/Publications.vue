@@ -12,7 +12,6 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
     type,
     links,
 }`);
-
 </script>
 
 <template>
