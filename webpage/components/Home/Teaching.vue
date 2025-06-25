@@ -14,7 +14,7 @@ useSeoMeta({
     title: `${t(`section.teaching.title`)} - ${nameVariants.value.full}`,
 });
 
-const { data: courses } = await useSanityQuery<Course[]>(groq`*[
+const { data: courses, status } = await useSanityQuery<Course[]>(groq`*[
     _type == 'teaching'
     && dateTime(array::join([academicYear, '-07-01T00:00:00Z'], '')) < dateTime(now())
     && dateTime(array::join([academicYear + 1, '-08-31T00:00:00Z'], '')) > dateTime(now())
@@ -33,7 +33,7 @@ const { data: courses } = await useSanityQuery<Course[]>(groq`*[
     languageCode: locale,
 });
 
-const groupedBySemester = computed<AcademicYears>(() => courses.value
+const groupedBySemester = computed<AcademicYears>(() => status.value === 'success' && courses.value
     ? [[courses.value[0].academicYear, Object.groupBy(courses.value, ({ semester }) => semester)]]
     : []);
 </script>
