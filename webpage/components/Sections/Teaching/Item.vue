@@ -9,7 +9,7 @@ const isHome = inject('isHome');
 
 <template>
     <UCard>
-        <UCollapsible>
+        <UCollapsible :disabled="!description">
             <div :class="!!description && 'cursor-pointer'">
                 <div class="flex justify-between">
                     <div class="font-semibold">{{ subject }}</div>
