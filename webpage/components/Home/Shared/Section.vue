@@ -1,0 +1,39 @@
+<script setup lang="ts">
+const { name: sectionName } = defineProps<{
+    name: string;
+}>();
+
+const kind = useAppConfig().sections.find(({ name }) => name === sectionName)?.kind;
+
+const localePath = useLocalePath();
+const { t } = useI18n();
+</script>
+
+<template>
+    <div
+        class="w-full md:w-[70%] flex flex-col gap-3"
+        v-motion
+        :initial="{
+            opacity: 0,
+            y: 10,
+        }"
+        :visible="{
+            opacity: 1,
+            transition: {
+                delay: 200,
+            }
+        }"
+    >
+        <SharedHeading :title="t(`section.${name}.title`)" />
+
+        <slot></slot>
+
+        <UButton
+            :label="t('message.viewAll', { elements: t(`message.${kind}`) })"
+            trailing-icon="lucide:chevrons-right"
+            variant="link"
+            class="place-self-end"
+            :to="localePath(name)"
+        />
+    </div>
+</template>

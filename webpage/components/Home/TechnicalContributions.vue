@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { TechnicalContribution } from '~/app.types';
 
-const localePath = useLocalePath();
-const { t, locale } = useI18n();
+const { locale } = useI18n();
 
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
     title,
@@ -14,22 +13,7 @@ const { data: technicalContributions } = await useSanityQuery<TechnicalContribut
 </script>
 
 <template>
-    <div
-        class="w-full md:w-[70%] flex flex-col gap-3"
-        v-motion
-        :initial="{
-            opacity: 0,
-            y: 10,
-        }"
-        :visible="{
-            opacity: 1,
-            transition: {
-                delay: 200,
-            }
-        }"
-    >
-        <SharedHeading :title="t('section.technicalContributions.title')" />
-
+    <HomeSharedSection name="technicalContributions">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 justify-items-center">
             <SectionsTechnicalContributionCard
                 v-for="(technicalContribution, index) in technicalContributions"
@@ -37,13 +21,5 @@ const { data: technicalContributions } = await useSanityQuery<TechnicalContribut
                 v-bind="technicalContribution"
             />
         </div>
-
-        <UButton
-            :label="t('message.viewAll', { elements: t('message.contributions') })"
-            trailing-icon="lucide:chevrons-right"
-            variant="link"
-            class="place-self-end"
-            :to="localePath('technicalContributions')"
-        />
-    </div>
+    </HomeSharedSection>
 </template>

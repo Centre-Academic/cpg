@@ -2,7 +2,7 @@
 import type { Course, AcademicYears } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
-const { t, locale } = useI18n();
+const { locale } = useI18n();
 const localePath = useLocalePath();
 const dayjs = useDayjs();
 
@@ -35,22 +35,7 @@ const groupedBySemester = computed<AcademicYears>(() => {
 </script>
 
 <template>
-    <div
-        class="w-full md:w-[70%] flex flex-col gap-3"
-        v-motion
-        :initial="{
-            opacity: 0,
-            y: 10,
-        }"
-        :visible="{
-            opacity: 1,
-            transition: {
-                delay: 200,
-            }
-        }"
-    >
-        <SharedHeading :title="t('section.teaching.title')" />
-
+    <HomeSharedSection name="teaching">
         <SectionsTeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
         <UCard
             v-else
@@ -65,14 +50,5 @@ const groupedBySemester = computed<AcademicYears>(() => {
                 </template>
             </i18n-t>
         </UCard>
-
-        <UButton
-            v-if="!!groupedBySemester"
-            :label="t('message.viewAll', { elements: t('message.courses') }, 2)"
-            trailing-icon="lucide:chevrons-right"
-            variant="link"
-            class="place-self-end"
-            :to="localePath('teaching')"
-        />
-    </div>
+    </HomeSharedSection>
 </template>

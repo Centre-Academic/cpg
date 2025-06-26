@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { Talk } from '~/app.types';
 
-const localePath = useLocalePath();
-const { t, locale } = useI18n();
+const { locale } = useI18n();
 
 const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'dissemination'] | order(start desc) {
     title,
@@ -17,30 +16,7 @@ const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'disseminat
 </script>
 
 <template>
-    <div
-        class="w-full md:w-[70%] flex flex-col gap-3"
-        v-motion
-        :initial="{
-            opacity: 0,
-            y: 10,
-        }"
-        :visible="{
-            opacity: 1,
-            transition: {
-                delay: 200,
-            }
-        }"
-    >
-        <SharedHeading :title="t('section.dissemination.title')" />
-
+    <HomeSharedSection name="dissemination">
         <SectionsDisseminationAccordion v-if="!!talks" :talks="talks" />
-
-        <UButton
-            :label="t('message.viewAll', { elements: t('message.talks') })"
-            trailing-icon="lucide:chevrons-right"
-            variant="link"
-            class="place-self-end"
-            :to="localePath('dissemination')"
-        />
-    </div>
+    </HomeSharedSection>
 </template>
