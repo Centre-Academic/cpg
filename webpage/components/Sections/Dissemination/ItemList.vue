@@ -9,8 +9,7 @@ const dayjs = useDayjs();
 <template>
     <UCard
         :ui="{
-            root: 'ring-transparent shadow-md shadow-primary-400',
-            body: 'sm:p-2',
+            body: 'sm:p-2 p-2',
         }"
     >
         <UAccordion

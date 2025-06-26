@@ -40,8 +40,7 @@ const groupedBySemester = computed<AcademicYears>(() => {
         <UCard
             v-else
             :ui="{
-                root: 'ring-transparent shadow-md shadow-primary-400',
-                body: 'flex flex-col gap-3 sm:p-4 text-center',
+                body: 'text-center',
             }"
         >
             <i18n-t keypath="message.noActiveCourses" tag="div">

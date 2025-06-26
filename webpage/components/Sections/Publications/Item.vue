@@ -15,11 +15,14 @@ const icons: Record<string, string> = {
 <template>
     <UCard
         :ui="{
-            root: 'ring-transparent shadow-md shadow-primary-400',
-            body: 'flex flex-col gap-3 sm:p-4',
+            body: 'gap-3',
         }"
     >
-        <UCollapsible>
+        <UCollapsible
+            :ui="{
+                content: 'flex flex-col gap-1',
+            }"
+        >
             <div class="cursor-pointer">
                 <div>
                     <span class="font-semibold">{{ title }}</span> ({{ dayjs(date).year() }})
@@ -36,13 +39,9 @@ const icons: Record<string, string> = {
             </div>
 
             <template #content>
-                <div class="flex flex-col gap-1 mt-3 p-2 bg-primary-50 rounded-sm">
-                    <div class="font-semibold">{{ t('message.abstract') }}</div>
-                    <USeparator />
-                    <div class="text-sm">
-                        <SharedPortableText :text-block="abstract" />
-                    </div>
-                </div>
+                <div class="font-semibold">{{ t('message.abstract') }}</div>
+                <USeparator />
+                <SharedPortableText :text-block="abstract" />
             </template>
         </UCollapsible>
 

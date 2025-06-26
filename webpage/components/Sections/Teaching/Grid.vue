@@ -2,7 +2,10 @@
 import type { AcademicYears } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
-defineProps<{ courses: AcademicYears, isHome?: boolean }>();
+defineProps<{
+    courses: AcademicYears;
+    isHome?: boolean;
+}>();
 
 const dayjs = useDayjs();
 const { t } = useI18n();
@@ -48,7 +51,7 @@ const isCurrentAcademicYear = (academicYear: number): boolean => dayjs().isBetwe
                     >
                         {{ t('message.nthSemester', index + 1 ) }}
                     </div>
-                    <SectionsTeachingCard
+                    <SectionsTeachingItem
                         v-for="(course, index) in semesterCourses"
                         :key="index"
                         v-bind="course"

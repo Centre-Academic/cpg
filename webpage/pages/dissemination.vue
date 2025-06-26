@@ -54,6 +54,6 @@ const filteredTalks = computed(() => {
     <UContainer class="flex flex-col gap-4 sm:w-[90%] lg:w-[70%]">
         <UInput v-model="filter" class="self-center md:self-end w-full md:w-50" :placeholder="t('message.filter')" />
 
-        <SectionsDisseminationAccordion v-if="!!filteredTalks" :talks="filteredTalks" />
+        <SectionsDisseminationItemList v-if="!!filteredTalks" :talks="filteredTalks" />
     </UContainer>
 </template>

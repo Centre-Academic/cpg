@@ -14,7 +14,7 @@ const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type 
 <template>
     <HomeSharedSection name="publications">
         <div class="flex flex-col gap-4">
-            <SectionsPublicationCard
+            <SectionsPublicationsItem
                 v-for="(publication, index) in publications"
                 :key="index"
                 v-bind="publication"

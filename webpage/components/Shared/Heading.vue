@@ -5,5 +5,7 @@ defineProps<{
 </script>
 
 <template>
-    <div class="text-center font-stretch-expanded font-bold text-lg text-primary-600">{{ title }}</div>
+    <div class="text-center font-stretch-expanded font-bold text-lg text-primary-600">
+        {{ title }}
+    </div>
 </template>

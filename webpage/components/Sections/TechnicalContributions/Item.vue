@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { PortableText } from '@portabletext/vue';
 import type { TechnicalContribution } from '~/app.types';
 
 defineProps<TechnicalContribution>();
@@ -10,17 +9,19 @@ const { t } = useI18n();
 <template>
     <UCard
         :ui="{
-            root: 'ring-transparent shadow-md shadow-primary-400 max-w-90 sm:max-w-70',
-            body: 'flex flex-col gap-1 sm:p-4 h-full',
+            body: 'gap-1 h-full',
         }"
     >
         <div class="font-semibold">
             {{ title }}
         </div>
-            <USeparator />
+
+        <USeparator />
+
         <div class="flex-grow-1 text-sm">
             <SharedPortableText :text-block="description" />
         </div>
+
         <UButton
             :title="t('message.viewSource')"
             icon="hugeicons:source-code"
