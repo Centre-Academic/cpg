@@ -2,13 +2,22 @@
 import type { Course } from '~/app.types';
 
 defineProps<Course>();
+const { t, } = useI18n();
+
+const isHome = inject('isHome');
 </script>
 
 <template>
     <UCard>
         <UCollapsible>
             <div :class="!!description && 'cursor-pointer'">
-                <div class="font-semibold">{{ subject }}</div>
+                <div class="flex justify-between">
+                    <div class="font-semibold">{{ subject }}</div>
+
+                    <UBadge size="md" variant="soft" class="rounded-full" :class="!isHome && 'hidden'">
+                        {{ t('message.nthSemester', semester) }}
+                    </UBadge>
+                </div>
                 <div class="text-sm">{{ degree }}, <span class="italic">{{ school.fullName }}</span></div>
             </div>
 

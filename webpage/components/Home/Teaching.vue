@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Course, AcademicYears } from '~/app.types';
+import type { Course } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
 const { locale } = useI18n();
@@ -26,17 +26,20 @@ const { data: courses } = await useSanityQuery<Course[]>(groq`*[
 }`, {
     languageCode: locale,
 });
-
-const groupedBySemester = computed<AcademicYears>(() => {
-    return courses.value && courses.value.length > 0
-        ? [[courses.value[0].academicYear, Object.groupBy(courses.value, ({ semester }) => semester)]]
-        : [];
-});
 </script>
 
 <template>
     <HomeSharedSection name="teaching">
-        <SectionsTeachingGrid v-if="groupedBySemester.length > 0" :courses="groupedBySemester" :isHome="true" />
+        <div
+            v-if="courses && courses.length > 0"
+            class="flex flex-col gap-4"
+        >
+            <SectionsTeachingItem
+                v-for="(course, index) in courses"
+                :key="index"
+                v-bind="course"
+            />
+        </div>
         <UCard
             v-else
             :ui="{

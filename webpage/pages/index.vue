@@ -12,6 +12,8 @@ const nameVariants = useState<NameVariants>('nameVariants');
 useSeoMeta({
     title: `${t('message.home')} - ${nameVariants.value.full}`,
 });
+
+provide('isHome', true);
 </script>
 
 <template>
