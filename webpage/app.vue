@@ -24,9 +24,6 @@ useHead({
     meta: [
         { name: 'description', content: 'My amazing site.' }
     ],
-    bodyAttrs: {
-        class: 'bg-neutral-300',
-    },
 });
 </script>
 
