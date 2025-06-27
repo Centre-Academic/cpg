@@ -20,6 +20,7 @@ export default defineNuxtConfig({
         '@nuxtjs/sanity',
         'dayjs-nuxt',
         '@nuxtjs/i18n',
+        '@nuxt/test-utils/module',
     ],
     runtimeConfig: {
         sanity: {
