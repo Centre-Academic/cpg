@@ -2,7 +2,7 @@
 import { PortableText } from '@portabletext/vue';
 import type { PortableTextBlock } from '@portabletext/types';
 
-defineProps<{ textBlock: PortableTextBlock }>();
+defineProps<{ textBlock: PortableTextBlock[] }>();
 </script>
 
 <template>

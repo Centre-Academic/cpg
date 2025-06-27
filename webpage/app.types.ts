@@ -11,7 +11,7 @@ export type NameVariants = {
 export type AboutPersonal = {
     name: string;
     surname: string;
-    presentation: PortableTextBlock;
+    presentation: PortableTextBlock[];
 };
 
 export type AboutSocial = {
@@ -33,7 +33,7 @@ export type About = AboutPersonal & AboutContact;
 
 export type Publication = {
     title: string;
-    abstract: PortableTextBlock;
+    abstract: PortableTextBlock[];
     authors: string[];
     date: string;
     type: string;
@@ -46,7 +46,7 @@ export type Publication = {
 
 export type TechnicalContribution = {
     title: string;
-    description: PortableTextBlock;
+    description: PortableTextBlock[];
     url: string;
     plainText?: string;
 };
@@ -71,7 +71,7 @@ export type Course = {
         acronym: string;
         fullName: string;
     },
-    description?: PortableTextBlock;
+    description?: PortableTextBlock[];
     plainText?: string;
 };
 
