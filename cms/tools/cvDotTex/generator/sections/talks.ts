@@ -18,7 +18,7 @@ export default (
     contributedTalks: Dissemination[],
     T: Translator,
     languageId: string,
-) => `${sectionTitle(T.lala)}
+) => `${sectionTitle(T.scientificDissemination)}
 
 ${sectionSubtitle(T.invitedTalks)}
 
