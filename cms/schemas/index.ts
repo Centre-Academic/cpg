@@ -6,7 +6,7 @@ import contribution from './contribution';
 import talk from './talk';
 import recognition from './recognition';
 import teaching from './teaching';
-import school from './school';
+import institution from './institution';
 import techText from './techText';
 
 export const schemaTypes = [
@@ -18,6 +18,6 @@ export const schemaTypes = [
     talk,
     recognition,
     teaching,
-    school,
+    institution,
     techText,
 ];

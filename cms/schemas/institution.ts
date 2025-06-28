@@ -2,8 +2,8 @@ import { defineField, defineType } from 'sanity';
 
 export default defineType({
     type: 'document',
-    name: 'school',
-    title: 'School',
+    name: 'institution',
+    title: 'Institution',
     fields: [
         defineField({
             name: 'name',
@@ -17,14 +17,26 @@ export default defineType({
             type: 'string',
             validation: rule => rule.required(),
         }),
+        defineField({
+            name: 'type',
+            title: 'Type',
+            type: 'string',
+            options: {
+                list: ['university'],
+                layout: 'radio',
+            },
+            validation: rule => rule.required(),
+        }),
     ],
     preview: {
         select: {
             name: 'name',
             acronym: 'acronym',
+            type: 'type',
         },
-        prepare: ({ name, acronym }) => ({
+        prepare: ({ name, acronym, type }) => ({
             title: `${name} (${acronym})`,
+            subtitle: type,
         }),
     },
 });

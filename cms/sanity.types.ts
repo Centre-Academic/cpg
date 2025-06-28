@@ -60,7 +60,7 @@ export type Teaching = {
     _ref: string
     _type: 'reference'
     _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'school'
+    [internalGroqTypeReferenceTo]?: 'institution'
   }
   description?: Array<
     {
@@ -69,14 +69,15 @@ export type Teaching = {
   >
 }
 
-export type School = {
+export type Institution = {
   _id: string
-  _type: 'school'
+  _type: 'institution'
   _createdAt: string
   _updatedAt: string
   _rev: string
   name: string
   acronym: string
+  type: 'university'
 }
 
 export type Recognition = {
@@ -398,7 +399,7 @@ export type SanityAssetSourceData = {
 export type AllSanitySchemaTypes =
   | TechText
   | Teaching
-  | School
+  | Institution
   | Recognition
   | Talk
   | Contribution

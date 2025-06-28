@@ -84,7 +84,7 @@ export default defineType({
             name: 'school',
             title: 'School',
             type: 'reference',
-            to: [{ type: 'school' }],
+            to: [{ type: 'institution' }],
             validation: rule => rule.required(),
         }),
         defineField({
