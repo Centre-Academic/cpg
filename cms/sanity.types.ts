@@ -40,11 +40,6 @@ export type Teaching = {
   _rev: string
   academicYear: number
   semester: 1 | 2
-  place: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
   subject: Array<
     {
       _key: string

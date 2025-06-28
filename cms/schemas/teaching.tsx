@@ -54,15 +54,6 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'place',
-            title: 'Place',
-            type: 'internationalizedArrayString',
-            validation: rule => rule.required(),
-            deprecated: {
-                reason: 'Use Degree and School instead',
-            },
-        }),
-        defineField({
             name: 'subject',
             title: 'Subject',
             type: 'internationalizedArrayString',
@@ -96,13 +87,13 @@ export default defineType({
     ],
     preview: {
         select: {
-            place: 'place',
             subject: 'subject',
+            school: 'school.acronym',
             academicYear: 'academicYear',
             semester: 'semester',
         },
-        prepare: ({ place, subject, academicYear, semester }) => ({
-            title: `${subject[0].value} (${place[0].value})`,
+        prepare: ({ subject, school, academicYear, semester }) => ({
+            title: `${subject[0].value} (${school})`,
             subtitle: `${academicYear} - ${academicYear + 1} | ${semester === 1 ? 'First' : 'Second'} semester`,
         }),
     },

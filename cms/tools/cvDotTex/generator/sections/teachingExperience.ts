@@ -2,8 +2,8 @@ import { Teaching } from '../../../../sanity.types';
 import { Translator } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
 
-const teachingExperienceEntry = ({ academicYear, semester, place, subject, hours }: Teaching) =>
-`${academicYear} - ${academicYear + 1} & ${semester === 1 ? 'First' : 'Second'} & ${place} & ${subject} & ${hours}h. \\tabularnewline`;
+const teachingExperienceEntry = ({ academicYear, semester, subject, programme, school, hours }: Teaching) =>
+`${academicYear} - ${academicYear + 1} & ${semester === 1 ? 'First' : 'Second'} & ${programme}, ${school} & ${subject} & ${hours}h. \\tabularnewline`;
 
 export default (teachingExperience: Teaching[], T: Translator) => `${sectionTitle(T.teachingExperience)}
 
