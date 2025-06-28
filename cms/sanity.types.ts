@@ -64,17 +64,6 @@ export type Teaching = {
   >
 }
 
-export type Institution = {
-  _id: string
-  _type: 'institution'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  name: string
-  acronym: string
-  type: 'university'
-}
-
 export type Recognition = {
   _id: string
   _type: 'recognition'
@@ -97,6 +86,12 @@ export type Talk = {
   url?: string
   event?: string
   organization?: string
+  organiser?: {
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: 'institution'
+  }
   location: {
     online: boolean
     city: Array<
@@ -113,6 +108,17 @@ export type Talk = {
   date: string
   type: 'congress' | 'seminar' | 'workshop'
   invited: boolean
+}
+
+export type Institution = {
+  _id: string
+  _type: 'institution'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name: string
+  acronym: string
+  type: 'university'
 }
 
 export type Contribution = {
@@ -394,9 +400,9 @@ export type SanityAssetSourceData = {
 export type AllSanitySchemaTypes =
   | TechText
   | Teaching
-  | Institution
   | Recognition
   | Talk
+  | Institution
   | Contribution
   | Publication
   | Experience

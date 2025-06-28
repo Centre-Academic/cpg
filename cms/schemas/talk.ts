@@ -39,6 +39,13 @@ export default defineType({
             name: 'organization',
             title: 'Organization',
             type: 'string',
+            deprecated: { reason: 'Moving to type Organiser' },
+        }),
+        defineField({
+            name: 'organiser',
+            title: 'Organiser',
+            type: 'reference',
+            to: [{ type: 'institution' }],
         }),
         defineField({
             name: 'location',
