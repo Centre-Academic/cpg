@@ -251,7 +251,7 @@
         },
         "optional": false
       },
-      "degree": {
+      "programme": {
         "type": "objectAttribute",
         "value": {
           "type": "array",

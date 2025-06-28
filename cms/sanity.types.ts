@@ -51,7 +51,7 @@ export type Teaching = {
     } & InternationalizedArrayStringValue
   >
   hours: number
-  degree: Array<
+  programme: Array<
     {
       _key: string
     } & InternationalizedArrayStringValue

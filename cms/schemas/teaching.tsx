@@ -75,8 +75,8 @@ export default defineType({
             validation: rule => rule.required().positive().precision(0),
         }),
         defineField({
-            name: 'degree',
-            title: 'Degree',
+            name: 'programme',
+            title: 'Programme',
             type: 'internationalizedArrayString',
             validation: rule => rule.required(),
         }),
