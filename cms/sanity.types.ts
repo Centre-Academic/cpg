@@ -91,6 +91,34 @@ export type Recognition = {
   end: string
 }
 
+export type Talk = {
+  _id: string
+  _type: 'talk'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title: string
+  url?: string
+  event?: string
+  organization?: string
+  location: {
+    online: boolean
+    city: Array<
+      {
+        _key: string
+      } & InternationalizedArrayStringValue
+    >
+    country: Array<
+      {
+        _key: string
+      } & InternationalizedArrayStringValue
+    >
+  }
+  date: string
+  type: 'congress' | 'seminar' | 'workshop'
+  invited: boolean
+}
+
 export type Dissemination = {
   _id: string
   _type: 'dissemination'
@@ -400,6 +428,7 @@ export type AllSanitySchemaTypes =
   | Teaching
   | School
   | Recognition
+  | Talk
   | Dissemination
   | Contribution
   | Publication
