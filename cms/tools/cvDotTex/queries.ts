@@ -39,7 +39,11 @@ export default {
         url,
         event,
         organization,
-        'location': location[_key == $language][0].value,
+        'location': location{
+            online, 
+            'city': city[_key == $language][0].value,
+            'country': country[_key == $language][0].value,
+        },
         date,
     }`,
     invitedTalks: `*[_type == 'dissemination' && invited == true]|order(date desc){
@@ -47,7 +51,11 @@ export default {
         url,
         event,
         organization,
-        'location': location[_key == $language][0].value,
+        'location': location{
+            online, 
+            'city': city[_key == $language][0].value,
+            'country': country[_key == $language][0].value,
+        },
         date,
     }`,
     recognitions: `*[_type == 'recognition']|order(start desc){

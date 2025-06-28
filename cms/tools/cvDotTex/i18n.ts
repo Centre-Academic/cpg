@@ -29,6 +29,7 @@ export default {
         native: 'native',
         advanced: 'advanced',
         fair: 'fair',
+        online: 'Online',
     },
     'ca': {
         aboutMe: 'Sobre mi',
@@ -60,5 +61,6 @@ export default {
         native: 'natiu',
         advanced: 'avançat',
         fair: 'suficient',
+        online: 'En línia',
     },
 }

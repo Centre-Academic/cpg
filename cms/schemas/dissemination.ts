@@ -16,16 +16,13 @@ function requireInternationlizedArrayValue(field: Value[]) {
 }
 
 function checkOnline(field: Value[], { document }: ValidationContext) {
-    return document?.online as boolean || requireInternationlizedArrayValue(field);
+    return (document?.location as Dissemination['location']).online || requireInternationlizedArrayValue(field);
 }
 
 export default defineType({
     type: 'document',
     name: 'dissemination',
     title: 'Scientific dissemination',
-    fieldsets: [
-        { name: 'location' },
-    ],
     fields: [
         defineField({
             name: 'title',
@@ -51,32 +48,30 @@ export default defineType({
         defineField({
             name: 'location',
             title: 'Location',
-            type: 'internationalizedArrayString',
+            type: 'object',
+            fields: [
+                defineField({
+                    name: 'online',
+                    title: 'Online',
+                    type: 'boolean',
+                    validation: rule => rule.required(),
+                }),
+                defineField({
+                    name: 'city',
+                    title: 'City',
+                    type: 'internationalizedArrayString',
+                    validation: rule => rule.required().custom<Dissemination['location']['city']>(checkOnline),
+                    hidden: ({ parent }: { parent: Dissemination['location'] }) => parent?.online,
+                }),
+                defineField({
+                    name: 'country',
+                    title: 'Country',
+                    type: 'internationalizedArrayString',
+                    validation: rule => rule.required().custom<Dissemination['location']['country']>(checkOnline),
+                    hidden: ({ parent }: { parent: Dissemination['location'] }) => parent?.online,
+                }),
+            ],
             validation: rule => rule.required(),
-            deprecated: { reason: 'Use fieldset Location' },
-        }),
-        defineField({
-            name: 'online',
-            title: 'Online',
-            type: 'boolean',
-            validation: rule => rule.required(),
-            fieldset: 'location',
-        }),
-        defineField({
-            name: 'city',
-            title: 'City',
-            type: 'internationalizedArrayString',
-            validation: rule => rule.required().custom<Dissemination['city']>(checkOnline),
-            hidden: ({ document }) => document?.online as boolean,
-            fieldset: 'location',
-        }),
-        defineField({
-            name: 'country',
-            title: 'Country',
-            type: 'internationalizedArrayString',
-            validation: rule => rule.required().custom<Dissemination['country']>(checkOnline),
-            hidden: ({ document }) => document?.online as boolean,
-            fieldset: 'location',
         }),
         defineField({
             name: 'date',
@@ -110,7 +105,7 @@ export default defineType({
         },
         prepare: ({ title, location, date }) => ({
             title,
-            subtitle: `${location[0].value} (${date})`,
+            subtitle: `${location.online ? 'Online' : [location.city[0].value, location.country[0].value].join(', ')} (${date})`,
         }),
     },
 });

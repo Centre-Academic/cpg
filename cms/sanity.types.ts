@@ -101,22 +101,19 @@ export type Dissemination = {
   url?: string
   event?: string
   organization?: string
-  location: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  online: boolean
-  city: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  country: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
+  location: {
+    online: boolean
+    city: Array<
+      {
+        _key: string
+      } & InternationalizedArrayStringValue
+    >
+    country: Array<
+      {
+        _key: string
+      } & InternationalizedArrayStringValue
+    >
+  }
   date: string
   type: 'congress' | 'seminar' | 'workshop'
   invited: boolean
