@@ -3,7 +3,7 @@ import { defineField, defineType } from 'sanity';
 export default defineType({
     type: 'document',
     name: 'dissemination',
-    title: 'Scientific disseminations',
+    title: 'Scientific dissemination',
     fields: [
         defineField({
             name: 'title',
@@ -12,16 +12,9 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'location',
-            title: 'Location',
-            type: 'internationalizedArrayString',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'organization',
-            title: 'Organization',
-            type: 'string',
-            validation: rule => rule.required(),
+            name: 'url',
+            title: 'Url',
+            type: 'url',
         }),
         defineField({
             name: 'event',
@@ -29,23 +22,28 @@ export default defineType({
             type: 'string',
         }),
         defineField({
-            name: 'start',
-            title: 'Start',
-            type: 'date',
+            name: 'organization',
+            title: 'Organization',
+            type: 'string',
+        }),
+        defineField({
+            name: 'location',
+            title: 'Location',
+            type: 'internationalizedArrayString',
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'end',
-            title: 'End',
+            name: 'date',
+            title: 'Date',
             type: 'date',
-            validation: rule => rule.required().min(rule.valueOfField('start')),
+            validation: rule => rule.required(),
         }),
         defineField({
             name: 'type',
             title: 'Type',
             type: 'string',
             options: {
-                list: ['congress', 'conference', 'seminar', 'workshop'],
+                list: ['congress', 'seminar', 'workshop'],
                 layout: 'radio',
                 direction: 'horizontal',
             },
@@ -62,7 +60,7 @@ export default defineType({
         select: {
             title: 'title',
             location: 'location',
-            date: 'start',
+            date: 'date',
         },
         prepare: ({ title, location, date }) => ({
             title,

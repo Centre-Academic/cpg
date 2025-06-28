@@ -13,6 +13,7 @@ export const cvDotTex = {
         languages: [
             {
                 code: 'en',
+                region: 'GB',
                 name: 'english',
                 i18n: i18n['en'],
             },

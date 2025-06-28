@@ -33,6 +33,7 @@ export type CvSections = {
 
 export type LanguageConfig = {
     code: string;
+    region?: string;
     name: string;
     i18n: Translator;
 }

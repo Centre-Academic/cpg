@@ -91,39 +91,6 @@ export type Recognition = {
   end: string
 }
 
-export type Talk = {
-  _id: string
-  _type: 'talk'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  organization: string
-  location: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  date: string
-}
-
-export type Conference = {
-  _id: string
-  _type: 'conference'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  event: string
-  location: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  start: string
-  end: string
-}
-
 export type Dissemination = {
   _id: string
   _type: 'dissemination'
@@ -131,16 +98,16 @@ export type Dissemination = {
   _updatedAt: string
   _rev: string
   title: string
+  url?: string
+  event?: string
+  organization?: string
   location: Array<
     {
       _key: string
     } & InternationalizedArrayStringValue
   >
-  organization: string
-  event?: string
-  start: string
-  end: string
-  type: 'congress' | 'conference' | 'seminar' | 'workshop'
+  date: string
+  type: 'congress' | 'seminar' | 'workshop'
   invited: boolean
 }
 
@@ -425,8 +392,6 @@ export type AllSanitySchemaTypes =
   | Teaching
   | School
   | Recognition
-  | Talk
-  | Conference
   | Dissemination
   | Contribution
   | Publication

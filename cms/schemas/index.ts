@@ -4,8 +4,6 @@ import experience from './experience';
 import publication from './publication';
 import contribution from './contribution';
 import dissemination from './dissemination';
-import conference from './conference';
-import talk from './talk';
 import recognition from './recognition';
 import teaching from './teaching';
 import school from './school';
@@ -18,8 +16,6 @@ export const schemaTypes = [
     publication,
     contribution,
     dissemination,
-    conference,
-    talk,
     recognition,
     teaching,
     school,

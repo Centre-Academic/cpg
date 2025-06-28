@@ -34,21 +34,21 @@ export default {
         doi,
         submitted,
     }`,
-    contributedTalks: `*[_type == 'dissemination' && invited == false]|order(start desc){
+    contributedTalks: `*[_type == 'dissemination' && invited == false]|order(date desc){
         title,
+        url,
         event,
-        'location': location[_key == $language][0].value,
         organization,
-        start,
-        end,
+        'location': location[_key == $language][0].value,
+        date,
     }`,
-    invitedTalks: `*[_type == 'dissemination' && invited == true]|order(start desc){
+    invitedTalks: `*[_type == 'dissemination' && invited == true]|order(date desc){
         title,
+        url,
+        event,
         organization,
         'location': location[_key == $language][0].value,
-        event,
-        start,
-        end,
+        date,
     }`,
     recognitions: `*[_type == 'recognition']|order(start desc){
         title,
