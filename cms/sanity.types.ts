@@ -119,34 +119,6 @@ export type Talk = {
   invited: boolean
 }
 
-export type Dissemination = {
-  _id: string
-  _type: 'dissemination'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  url?: string
-  event?: string
-  organization?: string
-  location: {
-    online: boolean
-    city: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
-    country: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
-  }
-  date: string
-  type: 'congress' | 'seminar' | 'workshop'
-  invited: boolean
-}
-
 export type Contribution = {
   _id: string
   _type: 'contribution'
@@ -429,7 +401,6 @@ export type AllSanitySchemaTypes =
   | School
   | Recognition
   | Talk
-  | Dissemination
   | Contribution
   | Publication
   | Experience

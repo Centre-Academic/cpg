@@ -34,7 +34,7 @@ export default {
         doi,
         submitted,
     }`,
-    contributedTalks: `*[_type == 'dissemination' && invited == false]|order(date desc){
+    contributedTalks: `*[_type == 'talk' && invited == false]|order(date desc){
         title,
         url,
         'event': coalesce(event, type),
@@ -46,7 +46,7 @@ export default {
         },
         date,
     }`,
-    invitedTalks: `*[_type == 'dissemination' && invited == true]|order(date desc){
+    invitedTalks: `*[_type == 'talk' && invited == true]|order(date desc){
         title,
         url,
         'event': coalesce(event, type),

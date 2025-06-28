@@ -1,10 +1,10 @@
 import sectionTitle from '../helpers/sectionTitle';
 import sectionSubtitle from '../helpers/sectionSubtitle';
 import capitalize from '../helpers/capitalize';
-import { Dissemination } from '../../../../sanity.types';
+import { Talk } from '../../../../sanity.types';
 import { Translator } from '../../types';
 
-const talkEntry = ({ title, url, event, organization, location, date }: Dissemination, T: Translator, languageId: string) => {
+const talkEntry = ({ title, url, event, organization, location, date }: Talk, T: Translator, languageId: string) => {
     const titleText = !!url ? `\\href{${url}}{\\textbf{${title}}}` : `\\textbf{${title}}`;
     const eventText = !!event ? ` \\textit{${capitalize(event)}}.` : '';
     const organizationText = !!organization ? ` \\textit{Org: ${organization}}.` : '';
@@ -15,8 +15,8 @@ const talkEntry = ({ title, url, event, organization, location, date }: Dissemin
 };
 
 export default (
-    invitedTalks: Dissemination[],
-    contributedTalks: Dissemination[],
+    invitedTalks: Talk[],
+    contributedTalks: Talk[],
     T: Translator,
     languageId: string,
 ) => `${sectionTitle(T.scientificDissemination)}

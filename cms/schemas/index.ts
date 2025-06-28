@@ -3,7 +3,6 @@ import education from './education';
 import experience from './experience';
 import publication from './publication';
 import contribution from './contribution';
-import dissemination from './dissemination';
 import talk from './talk';
 import recognition from './recognition';
 import teaching from './teaching';
@@ -16,7 +15,6 @@ export const schemaTypes = [
     experience,
     publication,
     contribution,
-    dissemination,
     talk,
     recognition,
     teaching,
