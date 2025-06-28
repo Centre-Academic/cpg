@@ -1,22 +1,17 @@
 import { defineField, defineType } from 'sanity';
-import { languages } from '../internationalizedArray';
+import { validations } from '../internationalizedArray';
 import { Value } from 'sanity-plugin-internationalized-array';
 import { Dissemination } from '../sanity.types';
 import { ValidationContext } from 'sanity';
 
-function requireInternationlizedArrayValue(field: Value[]) {
-    const setLanguages = field?.map(({ _key }) => _key);
-    const allLanguages = languages.map(({ id }) => id);
-
-    setLanguages?.forEach(language => {
-        allLanguages.splice(allLanguages.indexOf(language), 1);
-    });
-
-    return allLanguages.length === 0 || `Empty languages (${allLanguages.join(', ')}) for required field.`;
-}
-
 function checkOnline(field: Value[], { document }: ValidationContext) {
-    return (document?.location as Dissemination['location']).online || requireInternationlizedArrayValue(field);
+    return (document?.location as Dissemination['location']).online
+        || [
+            validations.required,
+            validations.greaterThan,
+        ].map(fn => fn(field))
+        .filter(res => typeof res === 'string')
+        .map(message => ({ message }));
 }
 
 export default defineType({
