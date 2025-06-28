@@ -37,7 +37,7 @@ export default {
     contributedTalks: `*[_type == 'dissemination' && invited == false]|order(date desc){
         title,
         url,
-        event,
+        'event': coalesce(event, type),
         organization,
         'location': location{
             online, 
@@ -49,7 +49,7 @@ export default {
     invitedTalks: `*[_type == 'dissemination' && invited == true]|order(date desc){
         title,
         url,
-        event,
+        'event': coalesce(event, type),
         organization,
         'location': location{
             online, 

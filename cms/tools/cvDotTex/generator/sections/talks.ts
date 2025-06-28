@@ -1,11 +1,12 @@
 import sectionTitle from '../helpers/sectionTitle';
 import sectionSubtitle from '../helpers/sectionSubtitle';
+import capitalize from '../helpers/capitalize';
 import { Dissemination } from '../../../../sanity.types';
 import { Translator } from '../../types';
 
 const talkEntry = ({ title, url, event, organization, location, date }: Dissemination, T: Translator, languageId: string) => {
     const titleText = !!url ? `\\href{${url}}{\\textbf{${title}}}` : `\\textbf{${title}}`;
-    const eventText = !!event ? ` \\textit{${event}}.` : '';
+    const eventText = !!event ? ` \\textit{${capitalize(event)}}.` : '';
     const organizationText = !!organization ? ` \\textit{Org: ${organization}}.` : '';
     const locationText = location.online ? T.online : [location.city, location.country].join(', ');
 
