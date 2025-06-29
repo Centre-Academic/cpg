@@ -3,7 +3,7 @@ import { Translator } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
 
 const teachingExperienceEntry = ({ academicYear, semester, subject, programme, school, hours }: Teaching) =>
-`${academicYear} - ${academicYear + 1} & ${semester === 1 ? 'First' : 'Second'} & ${programme}, ${school} & ${subject} & ${hours}h. \\tabularnewline`;
+`${academicYear}\\char"2009\\char"2013\\char"2029 ${academicYear + 1} & ${semester === 1 ? 'First' : 'Second'} & ${programme}, ${school} & ${subject} & ${hours}h. \\tabularnewline`;
 
 export default (teachingExperience: Teaching[], T: Translator) => `${sectionTitle(T.teachingExperience)}
 
