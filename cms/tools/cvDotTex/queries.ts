@@ -70,7 +70,6 @@ export default {
     }`,
     teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
         academicYear,
-        semester,
         'subject': subject[_key == $language][0].value,
         'programme': programme[_key == $language][0].value,
         'school': school->acronym,

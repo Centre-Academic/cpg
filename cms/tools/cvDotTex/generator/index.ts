@@ -22,6 +22,7 @@ export default (data: CvSections, language: LanguageConfig) => `\\documentclass[
 %%% PACKAGES %%%
 %%%%%%%%%%%%%%%%
 \\usepackage[${language.name}]{babel}
+\\usepackage{booktabs}
 \\usepackage{calc}
 \\usepackage[table]{xcolor}
 \\usepackage{tikz}
@@ -42,7 +43,6 @@ export default (data: CvSections, language: LanguageConfig) => `\\documentclass[
 %%% Layout %%%
 \\newlength\\cvmargin\\setlength\\cvmargin{2\\bigspace}
 \\setlength\\parindent{0pt} % no indentation
-\\setlength\\tabcolsep{0pt}
 
 %%%%%%%%%%%%%%%%%%%
 %%% PAGE LAYOUT %%%
