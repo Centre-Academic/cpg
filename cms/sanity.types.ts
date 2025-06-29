@@ -89,7 +89,6 @@ export type Talk = {
   title: string
   url?: string
   event?: string
-  organization?: string
   organiser?: {
     _ref: string
     _type: 'reference'

@@ -38,7 +38,7 @@ export default {
         title,
         url,
         'event': coalesce(event, type),
-        organization,
+        'organiser': organiser->acronym,
         'location': location{
             online, 
             'city': city[_key == $language][0].value,
@@ -50,7 +50,7 @@ export default {
         title,
         url,
         'event': coalesce(event, type),
-        organization,
+        'organiser': organiser->acronym,
         'location': location{
             online, 
             'city': city[_key == $language][0].value,

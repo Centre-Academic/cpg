@@ -442,13 +442,6 @@
         },
         "optional": true
       },
-      "organization": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
-        },
-        "optional": true
-      },
       "organiser": {
         "type": "objectAttribute",
         "value": {
