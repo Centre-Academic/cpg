@@ -16,7 +16,7 @@ const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'disseminat
 </script>
 
 <template>
-    <HomeSharedSection name="dissemination">
-        <SectionsDisseminationItemList v-if="!!talks" :talks="talks" />
+    <HomeSharedSection name="scientificDissemination">
+        <SectionsScientificDisseminationItemList v-if="!!talks" :talks="talks" />
     </HomeSharedSection>
 </template>

@@ -8,9 +8,9 @@ export default {
             name: 'technical contributions',
             title: '@.capitalize:section.technicalContributions.name',
         },
-        dissemination: {
+        scientificDissemination: {
             name: 'scientific dissemination',
-            title: '@.capitalize:section.dissemination.name',
+            title: '@.capitalize:section.scientificDissemination.name',
         },
         teaching: {
             name: 'teaching',

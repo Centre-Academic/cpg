@@ -30,7 +30,7 @@ export default defineAppConfig({
             kind: 'contributions',
         },
         {
-            name: 'dissemination',
+            name: 'scientificDissemination',
             icon: 'hugeicons:teacher',
             kind: 'talks',
         },
