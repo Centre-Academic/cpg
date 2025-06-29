@@ -68,7 +68,7 @@ export default {
         'description': description[_key == $language][0].value,
         url,
     }`,
-    teachingExperience: `*[_type == 'teaching']|order(academicYear desc){
+    teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
         academicYear,
         semester,
         'subject': subject[_key == $language][0].value,
