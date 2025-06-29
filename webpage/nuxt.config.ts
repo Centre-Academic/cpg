@@ -33,6 +33,7 @@ export default defineNuxtConfig({
     sanity: {
         projectId,
         dataset: environment,
+        perspective: 'published',
         apiVersion,
     },
     i18n: {
