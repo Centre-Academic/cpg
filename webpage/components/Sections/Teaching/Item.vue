@@ -4,7 +4,7 @@ import type { Course } from '~/app.types';
 defineProps<Course>();
 const { t, } = useI18n();
 
-const isHome = inject('isHome');
+const isHome = inject('isHome', false);
 </script>
 
 <template>
@@ -18,7 +18,9 @@ const isHome = inject('isHome');
                         {{ t('message.nthSemester', semester) }}
                     </UBadge>
                 </div>
-                <div class="text-sm">{{ degree }}, <span class="italic">{{ school.fullName }}</span></div>
+                <div class="text-sm">
+                    {{ programme }}, <span class="italic">{{ school }}</span>
+                </div>
             </div>
 
             <template #content v-if="!!description">

@@ -18,16 +18,12 @@ useSeoMeta({
     title: `${t(`section.teaching.title`)} - ${nameVariants.value.full}`,
 });
 
-const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'] | order(academicYear desc, semester asc) {
+const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'] | order(academicYear desc, hours desc) {
     academicYear,
     semester,
     'subject': subject[_key == $languageCode][0].value,
-    'degree': degree[_key == $languageCode][0].value,
-    school->{
-        name,
-        acronym,
-        'fullName': name + select(defined(acronym) => ' (' + acronym + ')', ''),
-    },
+    'programme': programme[_key == $languageCode][0].value,
+    'school': school->name + select(defined(school->acronym) => ' (' + school->acronym + ')', ''),
     'description': description[_key == $languageCode][0].value,
 }`, {
     languageCode: locale,
@@ -37,9 +33,8 @@ const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teachi
         plainText: [
             course.academicYear,
             course.subject,
-            course.degree,
-            course.school.name,
-            course.school.acronym,
+            course.programme,
+            course.school,
             course.description ? toPlainText(course.description) : '',
         ].join(' '),
     })),

@@ -65,12 +65,8 @@ export type Course = {
     academicYear: number;
     semester: 1 | 2;
     subject: string;
-    degree: string;
-    school: {
-        name: string;
-        acronym: string;
-        fullName: string;
-    },
+    programme: string;
+    school: string;
     description?: PortableTextBlock[];
     plainText?: string;
 };

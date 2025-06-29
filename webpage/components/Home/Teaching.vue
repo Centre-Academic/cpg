@@ -12,16 +12,12 @@ const { data: courses } = await useSanityQuery<Course[]>(groq`*[
     _type == 'teaching'
     && dateTime(array::join([academicYear, '-09-01T00:00:00Z'], '')) < dateTime(now())
     && dateTime(array::join([academicYear + 1, '-08-31T00:00:00Z'], '')) > dateTime(now())
-] | order(semester asc) {
+] | order(semester asc, hours desc) {
     academicYear,
     semester,
     'subject': subject[_key == $languageCode][0].value,
-    'degree': degree[_key == $languageCode][0].value,
-    school->{
-        name,
-        acronym,
-        'fullName': name + select(defined(acronym) => ' (' + acronym + ')', ''),
-    },
+    'programme': programme[_key == $languageCode][0].value,
+    'school': school->name + select(defined(school->acronym) => ' (' + school->acronym + ')', ''),
     'description': description[_key == $languageCode][0].value,
 }`, {
     languageCode: locale,
