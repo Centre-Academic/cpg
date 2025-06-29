@@ -17,8 +17,9 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
         queries,
         generateLatex,
     } = tool.options!;
-    const client = useClient({ apiVersion: '2025-05-05' });
-    
+    const client = useClient({ apiVersion: '2025-05-05' })
+        .withConfig({ perspective: 'published' });
+
     const [language, setLanguage] = useState(languages[0]);
     const [latexCode, setLatexCode] = useState('');
     const [textCopied, setTextCopied] = useState(false);
