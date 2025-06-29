@@ -22,7 +22,12 @@ export default defineType({
             title: 'Type',
             type: 'string',
             options: {
-                list: ['university'],
+                list: [
+                    'university',
+                    { title: 'Research group', value: 'researchGroup' },
+                    'society',
+                    'agency',
+                ],
                 layout: 'radio',
             },
             validation: rule => rule.required(),

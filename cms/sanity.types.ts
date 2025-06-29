@@ -118,7 +118,7 @@ export type Institution = {
   _rev: string
   name: string
   acronym: string
-  type: 'university'
+  type: 'university' | 'researchGroup' | 'society' | 'agency'
 }
 
 export type Contribution = {

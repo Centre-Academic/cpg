@@ -617,6 +617,18 @@
             {
               "type": "string",
               "value": "university"
+            },
+            {
+              "type": "string",
+              "value": "researchGroup"
+            },
+            {
+              "type": "string",
+              "value": "society"
+            },
+            {
+              "type": "string",
+              "value": "agency"
             }
           ]
         },
