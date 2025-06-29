@@ -17,25 +17,29 @@ useSeoMeta({
     title: `${t(`section.dissemination.title`)} - ${nameVariants.value.full}`,
 });
 
-const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'dissemination'] | order(start desc) {
+const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) {
     title,
-    'location': location[_key == $languageCode][0].value,
+    'location': select(
+        location.online => $online,
+        location.city[_key == $languageCode][0].value + ', ' + location.country[_key == $languageCode][0].value,
+    ),
+    date,
     event,
-    organization,
-    start,
-    end,
+    'organiser': organiser->name + ' (' + organiser->acronym + ')',
+    url,
 }`, {
     languageCode: locale,
+    online: t('message.online'),
 }, {
     transform: (input) => input.map(talk => ({
         ...talk,
         plainText: [
             talk.title,
             talk.location,
+            talk.date,
             talk.event,
-            talk.organization,
-            talk.start,
-            talk.end,
+            talk.organiser,
+            talk.url,
         ].join(' '),
     })),
 });

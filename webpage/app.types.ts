@@ -54,10 +54,10 @@ export type TechnicalContribution = {
 export type Talk = {
     title: string;
     location: string;
+    date: string;
     event?: string;
-    organization?: string;
-    start: string;
-    end: string;
+    organiser?: string;
+    url?: string;
     plainText?: string;
 };
 

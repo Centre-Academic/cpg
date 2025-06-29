@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import type { Talk } from '~/app.types';
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 
-const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'dissemination'] | order(start desc) {
+const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) [0..4] {
     title,
-    'location': location[_key == $languageCode][0].value,
+    'location': select(
+        location.online => $online,
+        location.city[_key == $languageCode][0].value + ', ' + location.country[_key == $languageCode][0].value,
+    ),
+    date,
     event,
-    organization,
-    start,
-    end,
+    'organiser': organiser->name + ' (' + organiser->acronym + ')',
+    url,
 }`, {
     languageCode: locale,
+    online: t('message.online'),
 });
 </script>
 

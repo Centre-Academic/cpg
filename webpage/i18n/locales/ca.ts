@@ -34,5 +34,7 @@ export default {
         currently: 'Actualment',
         allCourses: 'tots els cursos',
         noActiveCourses: 'No hi ha cap curs actiu en aquests moments. Pots navegar per {link} d\'altres anys.',
+        online: 'En línia',
+        officialSource: 'Web oficial',
     },
 };

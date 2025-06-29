@@ -34,5 +34,7 @@ export default {
         currently: 'Currently',
         allCourses: 'all courses',
         noActiveCourses: 'There are no active courses at the moment. You can browse {link} from other years.',
+        online: 'Online',
+        officialSource: 'Official source',
     },
 };

@@ -34,5 +34,7 @@ export default {
         currently: 'Actualmente',
         allCourses: 'todos los cursos',
         noActiveCourses: 'No hay ningún curso activo en estos momentos. Puedes navegar por {link} de otros años.',
+        online: 'En línea',
+        officialSource: 'Web oficial',
     },
 };
