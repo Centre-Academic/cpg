@@ -7,7 +7,7 @@ const commaSeparatedList = (list: string[], T: Translator) => list.join(', ').re
 const educationEntry = (
     { title, start, end, thesis, advisors, programme, department, university }: Education,
     T: Translator,
-) => `\\textbf{${title}} \\hspace*{\\fill} ${start.substring(0, 4)} - ${end ? end.substring(0, 4) : T.present} \\par`.concat(
+) => `\\textbf{${title}} \\hspace*{\\fill} ${start.substring(0, 4)}\\,--\\,${end ? end.substring(0, 4) : T.present} \\par`.concat(
     thesis ? `\n\\hspace{0.05\\textwidth}\\textsf{${T.thesis}:} ${thesis}\\par` : '',
     advisors ? `\n\\hspace{0.05\\textwidth}\\textsf{${advisors.length > 1 ? T.advisors : T.advisor}:} ${commaSeparatedList(advisors, T)}\\par` : '',
     programme ? `\n\\hspace{0.05\\textwidth}\\textsf{${T.programme}:} ${programme}\\par` : '',

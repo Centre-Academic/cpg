@@ -9,4 +9,3 @@ const recognitionEntry = ({ title, organisation, date }: Recognition) =>
 export default (recognitions: Recognition[], T: Translator) => `${sectionTitle(T.grantsHonoursAndAwards)}
 
 ${recognitions.map((recognition) => recognitionEntry(recognition)).join('\n\n')}`;
-
