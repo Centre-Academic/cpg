@@ -3,7 +3,7 @@ import { defineField, defineType } from 'sanity';
 export default defineType({
     type: 'document',
     name: 'recognition',
-    title: 'Grants, honours & awards',
+    title: 'Recognitions',
     fields: [
         defineField({
             name: 'title',
@@ -12,39 +12,27 @@ export default defineType({
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'organization',
-            title: 'Organization',
-            type: 'string',
+            name: 'organisation',
+            title: 'Organisation',
+            type: 'reference',
+            to: [{ type: 'institution' }],
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'start',
-            title: 'Start',
+            name: 'date',
+            title: 'Date',
             type: 'date',
-            options: {
-                dateFormat: 'YYYY',
-            },
             validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'end',
-            title: 'End',
-            type: 'date',
-            options: {
-                dateFormat: 'YYYY',
-            },
-            validation: rule => rule.required().min(rule.valueOfField('start')),
         }),
     ],
     preview: {
         select: {
             title: 'title',
-            start: 'start',
-            end: 'end',
+            date: 'date',
         },
-        prepare: ({ title, start, end }) => ({
+        prepare: ({ title, date }) => ({
             title,
-            subtitle: `${start.substring(0, 4)} - ${end.substring(0, 4)}`,
+            subtitle: `${date}`,
         }),
     },
 });

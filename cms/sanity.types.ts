@@ -71,9 +71,13 @@ export type Recognition = {
   _updatedAt: string
   _rev: string
   title: string
-  organization: string
-  start: string
-  end: string
+  organisation: {
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: 'institution'
+  }
+  date: string
 }
 
 export type Talk = {

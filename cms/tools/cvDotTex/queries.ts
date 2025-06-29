@@ -58,11 +58,10 @@ export default {
         },
         date,
     }`,
-    recognitions: `*[_type == 'recognition']|order(start desc){
+    recognitions: `*[_type == 'recognition']|order(date desc){
         title,
-        organization,
-        start,
-        end,
+        'organisation': organisation->name + ' (' + organisation->acronym + ')',
+        date,
     }`,
     contributions: `*[_type == 'contribution']|order(date desc){
         title,
