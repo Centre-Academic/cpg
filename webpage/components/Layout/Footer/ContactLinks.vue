@@ -22,47 +22,38 @@ const { data: contactLinks } = await useSanityQuery<AboutContact>(groq`*[_type =
 
 const obfuscatedEmail = ref('');
 
-function transformContactOption(source: string, value: string | undefined): ContactOption {
-    switch (source) {
-        case 'orcid':
-            return {
-                title: `Cristian Pachón-García - ORCID`,
-                icon: 'academicons:orcid',
-                to: `https://orcid.org/${value}`,
-                class: 'order-1',
-            };
-        case 'scholar':
-            return {
-                title: `Cristian Pachón-García - Google Scholar`,
-                icon: 'academicons:google-scholar',
-                to: value as string,
-                class: 'order-2',
-            };
-        case 'github':
-            return {
-                title: `${value} (Cristian Pachón García) · GitHub`,
-                icon: 'grommet-icons:github',
-                to: `https://github.com/${value}`,
-                class: 'order-3',
-            };
-        case 'twitter':
-            return {
-                title: `Cristian Pachón García (@${value}) / X`,
-                icon: 'entypo-social:twitter',
-                to: `https://x.com/${value}`,
-                class: 'order-4',
-            };
-        case 'email':
-            return {
-                title: 'Email me!',
-                icon: 'lucide:mail',
-                to: `mailto:${obfuscatedEmail.value}`,
-                class: 'order-5',
-            };
-    }
-
-    throw Error(`Source ${source} not implemented.`);
-}
+const contactLinksConfig = {
+    orcid: (value: string): ContactOption => ({
+        title: `Cristian Pachón-García - ORCID`,
+        icon: 'academicons:orcid',
+        to: `https://orcid.org/${value}`,
+        class: 'order-1',
+    }),
+    scholar: (value: string): ContactOption => ({
+        title: `Cristian Pachón-García - Google Scholar`,
+        icon: 'academicons:google-scholar',
+        to: value,
+        class: 'order-2',
+    }),
+    github: (value: string): ContactOption => ({
+        title: `${value} (Cristian Pachón García) · GitHub`,
+        icon: 'grommet-icons:github',
+        to: `https://github.com/${value}`,
+        class: 'order-3',
+    }),
+    twitter: (value: string): ContactOption => ({
+        title: `Cristian Pachón García (@${value}) / X`,
+        icon: 'entypo-social:twitter',
+        to: `https://x.com/${value}`,
+        class: 'order-4',
+    }),
+    email: (): ContactOption => ({
+        title: 'Email me!',
+        icon: 'lucide:mail',
+        to: `mailto:${obfuscatedEmail.value}`,
+        class: 'order-5',
+    }),
+};
 
 onMounted(() => {
     const {
@@ -80,11 +71,10 @@ onMounted(() => {
         <UButton
             v-for="(value, source, index) in contactLinks"
             :key="index"
-            v-bind="transformContactOption(source, typeof value === 'string' ? value : undefined)"
+            v-bind="contactLinksConfig[source](typeof value === 'string' ? value : '')"
             size="xl"
             variant="link"
-            color="primary"
-            class="cursor-pointer text-xl sm:text-3xl"
+            class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400"
             target="_blank"
         />
     </div>
