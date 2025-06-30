@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import type { Publication } from '~/app.types';
+import type { NameVariants, Publication } from '~/app.types';
 
 defineProps<Publication>();
 
 const dayjs = useDayjs();
 const { t } = useI18n();
+
+const nameVariants = useState<NameVariants>('nameVariants');
 
 const icons: Record<string, string> = {
     journal: 'lucide:book-open',
@@ -33,7 +35,10 @@ const icons: Record<string, string> = {
                         :key="index"
                     >
                         <UIcon v-if="index !== 0" name="ep:minus" />
-                        <span class="italic">{{ author }}</span>
+                        <span
+                            class="italic"
+                            :class="Object.values(nameVariants).includes(author) && 'underline'"
+                        >{{ author }}</span>
                     </template>
                 </div>
             </div>
