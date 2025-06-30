@@ -2,7 +2,7 @@
 import { breakpointsTailwind } from '@vueuse/core';
 
 const localePath = useLocalePath();
-const { md } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.md });
+const { lg } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.lg });
 const { t } = useI18n();
 
 const { sections }  = useAppConfig();
@@ -10,18 +10,18 @@ const { sections }  = useAppConfig();
 </script>
 
 <template>
-    <nav class="flex flex-col md:flex-row gap-3">
+    <nav class="flex flex-col lg:flex-row gap-1">
         <ULink
             v-for="(section, index) in sections" :key="index"
             exact
             raw
-            class="w-5/6 md:w-fit py-5 lg:py-7 px-5 text-md md:text-lg rounded-none rounded-r-lg md:rounded-none md:rounded-b-lg self-start font-stretch-semi-condensed font-semibold md:font-medium hover:md:shadow-[0_5px_3px_-5px] flex flex-row gap-3 items-center"
-            inactive-class="text-primary-300 md:text-primary-500 hover:bg-primary-500 hover:md:bg-primary-100 md:shadow-primary-400"
-            active-class="bg-primary-500 text-primary-300 md:shadow-primary-900"
+            class="w-full lg:w-fit py-5 lg:py-7 lg:pt-10 lg:pb-3 px-5 lg:px-3 text-md lg:text-lg rounded-none lg:rounded-none lg:rounded-b-lg self-start font-stretch-semi-condensed font-semibold lg:font-medium hover:lg:shadow-[0_5px_3px_-5px] flex flex-row gap-3 items-center"
+            inactive-class="text-primary-300 lg:text-primary-500 hover:bg-primary-500 hover:lg:bg-primary-400 hover:lg:text-primary-300 lg:shadow-primary-400"
+            active-class="bg-primary-500 lg:bg-primary-600 text-primary-300 lg:shadow-primary-900"
             :to="localePath(section.name)"
             @click="$emit('closeDialog')"
         >
-            <UIcon :name="section.icon" v-if="!md" />
+            <UIcon :name="section.icon" v-if="!lg" />
             {{ t(`section.${section.name}.title`) }}
         </ULink>
     </nav>

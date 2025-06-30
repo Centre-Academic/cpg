@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import type { NameVariants } from '@/app.types';
+
 const localePath = useLocalePath();
+const nameVariants = useState<NameVariants>('nameVariants');
 
 const openedDialog = ref(false);
 </script>
@@ -8,8 +11,8 @@ const openedDialog = ref(false);
     <USlideover
         :ui="{
             content: 'w-xs bg-primary-600 shadow-[0px_0px_10px_1px] sm:shadow-[0px_0px_10px_1px] shadow-primary-700 sm:ring-0',
-            header: 'border-0',
-            body: 'p-0 sm:p-0'
+            header: 'border-0 mb-5',
+            body: 'p-0 sm:p-0',
         }"
         :close="{ size: 'xl', color: 'primary', class: 'cursor-pointer' }"
         v-model:open="openedDialog"
@@ -21,8 +24,8 @@ const openedDialog = ref(false);
         />
 
         <template #title>
-            <ULink :to="localePath('/')" class="text-primary-400">
-                Cristian Pachón-García
+            <ULink :to="localePath('/')" class="text-primary-300 hover:text-secondary-300">
+                {{ nameVariants.doctor }}
             </ULink>
         </template>
 
