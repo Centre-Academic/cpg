@@ -11,17 +11,17 @@ const { t } = useI18n();
 
 <template>
     <div
-        class="w-full md:w-[70%] flex flex-col gap-3"
+        class="w-full lg:w-3/4 transition-[width] duration-300 flex flex-col gap-3"
         v-motion
         :initial="{
             opacity: 0,
             y: 10,
         }"
-        :visible="{
+        :visible-once="{
             opacity: 1,
             transition: {
                 delay: 200,
-            }
+            },
         }"
     >
         <SharedHeading :title="t(`section.${name}.title`)" />

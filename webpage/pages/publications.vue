@@ -49,9 +49,7 @@ const filteredPublications = computed(() => {
 </script>
 
 <template>
-    <UContainer class="flex flex-col gap-4 sm:w-[90%] lg:w-[70%]">
-        <UInput v-model="filter" class="self-center md:self-end w-full md:w-50" :placeholder="t('message.filter')" />
-
+    <SharedSection v-model="filter">
         <div class="flex flex-col gap-4">
             <SectionsPublicationsItem
                 v-for="(publication, index) in filteredPublications"
@@ -59,5 +57,5 @@ const filteredPublications = computed(() => {
                 v-bind="publication"
             />
         </div>
-    </UContainer>
+    </SharedSection>
 </template>

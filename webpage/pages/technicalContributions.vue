@@ -44,9 +44,7 @@ const filteredTechnicalContributions = computed(() => {
 </script>
 
 <template>
-    <UContainer class="flex flex-col gap-4 sm:w-[90%] md:w-[70%]">
-        <UInput v-model="filter" class="self-center sm:self-end w-full max-w-90 sm:w-50" :placeholder="t('message.filter')" />
-        
+    <SharedSection v-model="filter">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 justify-items-center">
             <SectionsTechnicalContributionsItem
                 v-for="(technicalContribution, index) in filteredTechnicalContributions"
@@ -54,5 +52,5 @@ const filteredTechnicalContributions = computed(() => {
                 v-bind="technicalContribution"
             />
         </div>
-    </UContainer>
+    </SharedSection>
 </template>
