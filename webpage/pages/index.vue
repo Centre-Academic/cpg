@@ -24,7 +24,7 @@ provide('isHome', true);
 
         <HomeTechnicalContributions />
 
-        <HomeDissemination />
+        <HomeScientificDissemination />
 
         <HomeTeaching />
     </UContainer>
