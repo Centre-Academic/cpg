@@ -12,11 +12,9 @@ import getResearchInterests from './sections/researchInterests';
 import getExperience from './sections/experience';
 import getLanguages from './sections/languages';
 
-export default (data: CvSections, language: LanguageConfig) => `\\documentclass[a4paper,10pt]{article}
+export default (data: CvSections, language: LanguageConfig) => `%!LW recipe=latexmk (lualatex)
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%   LUALATEX   %%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\\documentclass[a4paper,10pt]{article}
 
 %%%%%%%%%%%%%%%%
 %%% PACKAGES %%%
