@@ -11,4 +11,3 @@ const { t } = useI18n();
         <slot />
     </UContainer>
 </template>
-

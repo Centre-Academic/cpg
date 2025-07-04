@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import type { NameVariants } from '~/app.types';
 
+defineI18nRoute({
+    paths: {
+        en: '/',
+        ca: '/',
+        // es: '/',
+    },
+});
+
 definePageMeta({
     layout: 'home',
 });

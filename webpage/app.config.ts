@@ -18,26 +18,28 @@ export default defineAppConfig({
             white: 'white',
         },
     },
-    sections: [
-        {
-            name: 'publications',
-            icon: 'lucide:book',
-            kind: 'publications',
-        },
-        {
-            name: 'technicalContributions',
-            icon: 'hugeicons:code',
-            kind: 'contributions',
-        },
-        {
-            name: 'scientificDissemination',
-            icon: 'hugeicons:teacher',
-            kind: 'talks',
-        },
-        {
-            name: 'teaching',
-            icon: 'lineicons:school-bench',
-            kind: 'courses',
-        },
-    ],
+    root: {
+        sections: [
+            {
+                name: 'publications',
+                icon: 'lucide:book',
+                kind: 'publications',
+            },
+            {
+                name: 'technicalContributions',
+                icon: 'hugeicons:code',
+                kind: 'contributions',
+            },
+            {
+                name: 'scientificDissemination',
+                icon: 'hugeicons:teacher',
+                kind: 'talks',
+            },
+            {
+                name: 'teaching',
+                icon: 'lineicons:school-bench',
+                kind: 'courses',
+            },
+        ],
+    },
 });

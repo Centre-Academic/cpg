@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { Tenant } from '~/app.types';
 const { name: sectionName } = defineProps<{
     name: string;
 }>();
+const tenant = useState<Tenant>('tenant');
 
-const kind = useAppConfig().sections.find(({ name }) => name === sectionName)?.kind;
+const kind = useAppConfig().root.sections.find(({ name }) => name === sectionName)?.kind;
 
 const localePath = useLocalePath();
 const { t } = useI18n();
@@ -24,16 +26,16 @@ const { t } = useI18n();
             },
         }"
     >
-        <SharedHeading :title="t(`section.${name}.title`)" />
+        <SharedHeading :title="t(`section.${sectionName}.title`)" />
 
-        <slot></slot>
+        <slot />
 
         <UButton
             :label="t('message.viewAll', { elements: t(`message.${kind}`) })"
             trailing-icon="lucide:chevrons-right"
             variant="link"
             class="place-self-end"
-            :to="localePath(name)"
+            :to="localePath(`${tenant}-${sectionName}`)"
         />
     </div>
 </template>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { NameVariants, Talk } from '~/app.types';
+import type { Section, NameVariants, Talk } from '~/app.types';
+
+const SECTION: Section = 'scientificDissemination';
 
 defineI18nRoute({
     paths: {
@@ -12,9 +14,14 @@ defineI18nRoute({
 const { t, locale } = useI18n();
 
 const nameVariants = useState<NameVariants>('nameVariants');
+const section = useState<Section>('section');
+
+onMounted(() => {
+    section.value = SECTION;
+});
 
 useSeoMeta({
-    title: `${t(`section.dissemination.title`)} - ${nameVariants.value.full}`,
+    title: `${t(`section.${SECTION}.title`)} - ${nameVariants.value.full}`,
 });
 
 const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) {

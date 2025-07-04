@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import type { NameVariants, Course, AcademicYears } from '~/app.types';
+import type { Section, NameVariants, Course, AcademicYears } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
+
+const SECTION: Section = 'teaching';
 
 defineI18nRoute({
     paths: {
@@ -13,9 +15,14 @@ defineI18nRoute({
 const { t, locale } = useI18n();
 
 const nameVariants = useState<NameVariants>('nameVariants');
+const section = useState<Section>('section');
+
+onMounted(() => {
+    section.value = SECTION;
+});
 
 useSeoMeta({
-    title: `${t(`section.teaching.title`)} - ${nameVariants.value.full}`,
+    title: `${t(`section.${SECTION}.title`)} - ${nameVariants.value.full}`,
 });
 
 const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'] | order(academicYear desc, hours desc) {
