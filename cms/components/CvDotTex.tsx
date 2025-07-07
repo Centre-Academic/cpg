@@ -1,14 +1,14 @@
 import type { CvSections, LanguageConfig } from '../tools/cvDotTex/types';
 
 import { Tool, useClient } from 'sanity';
-import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Button } from '@sanity/ui';
+import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Button, Text, Checkbox } from '@sanity/ui';
 import { CopyIcon, ThumbsUpIcon } from '@sanity/icons';
 import { useEffect, useState } from 'react';
 
 interface CvDotTexToolOptions {
     languages: LanguageConfig[];
     queries: { [key: string]: string }[];
-    generateLatex: (data: CvSections, language: LanguageConfig) => string;
+    generateLatex: (data: CvSections, language: LanguageConfig, hideSensitiveData: boolean) => string;
 }
 
 export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) {
@@ -23,6 +23,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
     const [language, setLanguage] = useState(languages[0]);
     const [latexCode, setLatexCode] = useState('');
     const [textCopied, setTextCopied] = useState(false);
+    const [hideSensitiveData, setHideSensitiveData] = useState(false);
 
     useEffect(() => {
         (async function () {
@@ -34,10 +35,10 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
             );
 
             setLatexCode(
-                generateLatex(data, language),
+                generateLatex(data, language, hideSensitiveData),
             );
         })();
-    }, [language]);
+    }, [language, hideSensitiveData]);
 
     async function copyText() {
         await navigator.clipboard.writeText(latexCode)
@@ -49,7 +50,15 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
 
     return (
         <Container width={3} paddingY={5}>
-            <Flex justify='flex-end'>
+            <Flex justify='flex-end' align='center' gap={3}>
+                <Checkbox
+                    id='hideSensitiveData'
+                    checked={hideSensitiveData}
+                    onChange={() => setHideSensitiveData(!hideSensitiveData)}
+                />
+                <Text>
+                    <label htmlFor="hideSensitiveData">Hide sensitive data</label>
+                </Text>
                 <Button
                     text={textCopied ? 'Copied!' : 'Copy text'}
                     icon={textCopied ? ThumbsUpIcon : CopyIcon}

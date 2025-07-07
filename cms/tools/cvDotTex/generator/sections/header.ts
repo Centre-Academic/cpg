@@ -1,10 +1,10 @@
 import { CAbout } from '../../types';
 
-export default (about: CAbout) => `\\begin{center}
+export default (about: CAbout, hideSensitiveData: boolean = false) => `\\begin{center}
     {\\color{primary}\\huge\\textsc{${about.name} ${about.surname}}} \\\\
     \\vspace{\\tinyspace}
     {\\large ${about.title}} \\\\
-    \\vspace{\\tinyspace}
+    ${hideSensitiveData ? '' : `\\vspace{\\tinyspace}
     · · · \\\\
     \\vspace{\\tinyspace}
     {\\footnotesize
@@ -21,5 +21,5 @@ export default (about: CAbout) => `\\begin{center}
         \\href{${about.scholar}}{{\\color{primary}\\aiGoogleScholar} Cristian Pachón-García}
         \\hspace{\\smallspace}
         \\href{https://github.com/${about.github}}{{\\color{primary}\\faGithub} ${about.github}}
-    }
+    }`}
 \\end{center}`;

@@ -12,7 +12,11 @@ import getResearchInterests from './sections/researchInterests';
 import getExperience from './sections/experience';
 import getLanguages from './sections/languages';
 
-export default (data: CvSections, language: LanguageConfig) => `%!LW recipe=latexmk (lualatex)
+export default (
+    data: CvSections,
+    language: LanguageConfig,
+    hideSensitiveData: boolean = false,
+) => `%!LW recipe=latexmk (lualatex)
 
 \\documentclass[a4paper,10pt]{article}
 
@@ -62,7 +66,7 @@ export default (data: CvSections, language: LanguageConfig) => `%!LW recipe=late
 
 \\begin{document}
 
-${getHeader(data.about)}
+${getHeader(data.about, hideSensitiveData)}
 
 ${getAboutMe(data.about, language.i18n)}
 
