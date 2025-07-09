@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import type { NameVariants } from '@/app.types';
-
 const localePath = useLocalePath();
-const nameVariants = useState<NameVariants>('nameVariants');
+const { doctorName } = useNameVariants();
 
 const openedDialog = ref(false);
 </script>
@@ -25,7 +23,7 @@ const openedDialog = ref(false);
 
         <template #title>
             <ULink :to="localePath('/')" class="text-primary-300 hover:text-secondary-300">
-                {{ nameVariants.doctor }}
+                {{ doctorName }}
             </ULink>
         </template>
 

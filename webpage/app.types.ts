@@ -3,11 +3,11 @@ import type { PortableTextBlock } from '@portabletext/types';
 export type Tenant = 'root' | 'about';
 
 export type NameVariants = {
-    first: string;
-    last: string;
-    full: string;
-    doctor: string;
-    doctorReverse: string;
+    firstName: string;
+    lastName: string;
+    fullName: string;
+    doctorName: string;
+    doctorReverseName: string;
 };
 
 export type AboutPersonal = {

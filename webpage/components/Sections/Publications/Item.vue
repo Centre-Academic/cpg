@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { NameVariants, Publication } from '~/app.types';
+import type { Publication } from '~/app.types';
 
 defineProps<Publication>();
 
 const dayjs = useDayjs();
 const { t } = useI18n();
 
-const nameVariants = useState<NameVariants>('nameVariants');
+const nameVariants = useNameVariants();
 
 const icons: Record<string, string> = {
     journal: 'lucide:book-open',

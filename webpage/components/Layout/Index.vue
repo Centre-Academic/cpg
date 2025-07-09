@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { NameVariants } from '@/app.types';
 import { en, ca } from '@nuxt/ui/locale';
 
 const { locale, t } = useI18n();
@@ -9,23 +8,10 @@ defineProps<{
     isHome?: boolean;
 }>();
 
-const { data, status } = await useSanityQuery<NameVariants>(groq`*[_type == 'about'][0]{
-    'first': name,
-    'last': surname,
-    'full': name + ' ' + surname,
-    'doctor': name + ' ' + array::join(string::split(surname, ' '), '-'),
-    'doctorReverse': array::join(string::split(surname, ' '), '-') + ', ' + string::split(name, '')[0] + '.',
-}`);
-const nameVariants = useState<NameVariants>('nameVariants');
-
-watchEffect(() => {
-    if (status.value === 'success' && !!data.value) {
-        nameVariants.value = data.value;
-    }
-});
+const { fullName } = useNameVariants();
 
 const head = useLocaleHead();
-const title = computed(() => t(`page.${meta.section}.title`, { name: nameVariants.value.full }));
+const title = computed(() => t(`page.${meta.section}.title`, { name: fullName }));
 const description = computed(() => t(`page.${meta.section}.description`));
 
 useHead(head);
