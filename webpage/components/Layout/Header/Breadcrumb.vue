@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import type { Section } from '@/app.types';
-
 const localePath = useLocalePath();
 const { t } = useI18n();
-const section = useState<Section>('section');
+
+const { meta } = useRoute();
 </script>
 
 <template>
@@ -17,7 +16,7 @@ const section = useState<Section>('section');
         />
         <UIcon name="lucide:chevron-right" class="text-lg lg:text-2xl" />
         <span class="text-lg lg:text-2xl">
-            {{ t(`section.${section}.title`) }}
+            {{ t(`section.${meta.section}.title`) }}
         </span>
     </div>
 </template>

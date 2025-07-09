@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import type { Section, NameVariants, Publication } from '~/app.types';
+import type { NameVariants, Publication } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
-
-const SECTION: Section = 'publications';
 
 defineI18nRoute({
     paths: {
@@ -15,14 +13,13 @@ defineI18nRoute({
 const { t } = useI18n();
 
 const nameVariants = useState<NameVariants>('nameVariants');
-const section = useState<Section>('section');
-
-onMounted(() => {
-    section.value = SECTION;
-});
 
 useSeoMeta({
-    title: `${t(`section.${SECTION}.title`)} - ${nameVariants.value.full}`,
+    title: `${t(`section.publications.title`)} - ${nameVariants.value.full}`,
+});
+
+definePageMeta({
+    section: 'publications',
 });
 
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {

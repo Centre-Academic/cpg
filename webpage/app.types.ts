@@ -2,8 +2,6 @@ import type { PortableTextBlock } from '@portabletext/types';
 
 export type Tenant = 'root' | 'about';
 
-export type Section = 'publications' | 'technicalContributions' | 'scientificDissemination' | 'teaching';
-
 export type NameVariants = {
     first: string;
     last: string;
