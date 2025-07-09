@@ -5,7 +5,6 @@ defineI18nRoute({
     paths: {
         en: '/scientific-dissemination',
         ca: '/divulgacio-cientifica',
-        // es: '/divulgacion-cientifica',
     },
 });
 

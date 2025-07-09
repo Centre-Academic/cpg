@@ -6,7 +6,6 @@ defineI18nRoute({
     paths: {
         en: '/publications',
         ca: '/publicacions',
-        // es: '/publicaciones',
     },
 });
 

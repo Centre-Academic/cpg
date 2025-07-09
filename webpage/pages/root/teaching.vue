@@ -6,7 +6,6 @@ defineI18nRoute({
     paths: {
         en: '/teaching',
         ca: '/docencia',
-        // es: '/docencia',
     },
 });
 

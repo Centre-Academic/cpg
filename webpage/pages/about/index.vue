@@ -4,7 +4,6 @@ defineI18nRoute({
     paths: {
         en: '/',
         ca: '/',
-        // es: '/',
     },
 });
 

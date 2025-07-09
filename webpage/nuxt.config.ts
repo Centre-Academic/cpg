@@ -42,7 +42,6 @@ export default defineNuxtConfig({
         locales: [
             { code: 'en', name: 'English', file: 'en.ts' },
             { code: 'ca', name: 'Català', file: 'ca.ts' },
-            // { code: 'es', name: 'Castellano', file: 'es.ts' },
         ],
         bundle: {
             optimizeTranslationDirective: false, // https://github.com/nuxt-modules/i18n/issues/3238#issuecomment-2672492536

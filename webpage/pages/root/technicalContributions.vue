@@ -6,7 +6,6 @@ defineI18nRoute({
     paths: {
         en: '/technical-contributions',
         ca: '/contribucions-tecniques',
-        // es: '/contribuciones-tecnicas',
     },
 });
 const { t, locale } = useI18n();
