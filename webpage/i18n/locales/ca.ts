@@ -1,5 +1,9 @@
 export default {
     section: {
+        home: {
+            name: 'inici',
+            title: '@.capitalize:section.home.name',
+        },
         publications: {
             name: 'publicacions',
             title: '@.capitalize:section.publications.name',
@@ -23,7 +27,6 @@ export default {
         contributions: 'contribucions',
         talks: 'ponències',
         courses: 'cursos',
-        home: 'Inici',
         filter: 'Filtrar...',
         abstract: 'Resum',
         viewSource: 'Ves al codi',
@@ -36,5 +39,22 @@ export default {
         noActiveCourses: 'No hi ha cap curs actiu en aquests moments. Pots navegar per {link} d\'altres anys.',
         online: 'En línia',
         officialSource: 'Web oficial',
+    },
+    page: {
+        home: {
+            description: '',
+        },
+        publications: {
+            description: '',
+        },
+        technicalContributions: {
+            description: '',
+        },
+        scientificDissemination: {
+            description: '',
+        },
+        teaching: {
+            description: '',
+        },
     },
 };

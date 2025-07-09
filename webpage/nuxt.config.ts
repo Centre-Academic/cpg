@@ -1,4 +1,4 @@
-import { projectId, apiVersion, environment, token } from './env';
+import { projectId, apiVersion, environment, token, domain } from './env';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -39,10 +39,18 @@ export default defineNuxtConfig({
     i18n: {
         strategy: 'prefix_except_default',
         defaultLocale: 'en',
-        locales: [
-            { code: 'en', name: 'English', file: 'en.ts' },
-            { code: 'ca', name: 'Català', file: 'ca.ts' },
-        ],
+        locales: [{
+            code: 'en',
+            language: 'en-GB',
+            name: 'English',
+            files: ['shared.ts', 'en.ts'],
+        }, {
+            code: 'ca',
+            language: 'ca-ES',
+            name: 'Català',
+            files: ['shared.ts', 'ca.ts'],
+        }],
+        baseUrl: `https://${domain}`,
         bundle: {
             optimizeTranslationDirective: false, // https://github.com/nuxt-modules/i18n/issues/3238#issuecomment-2672492536
         },

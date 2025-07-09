@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NameVariants, TechnicalContribution } from '~/app.types';
+import type { TechnicalContribution } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
@@ -8,13 +8,7 @@ defineI18nRoute({
         ca: '/contribucions-tecniques',
     },
 });
-const { t, locale } = useI18n();
-
-const nameVariants = useState<NameVariants>('nameVariants');
-
-useSeoMeta({
-    title: `${t(`section.technicalContributions.title`)} - ${nameVariants.value.full}`,
-});
+const { locale } = useI18n();
 
 definePageMeta({
     section: 'technicalContributions',

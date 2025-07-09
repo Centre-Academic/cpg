@@ -1,5 +1,9 @@
 export default {
     section: {
+        home: {
+            name: 'home',
+            title: '@.capitalize:section.home.name',
+        },
         publications: {
             name: 'publications',
             title: '@.capitalize:section.publications.name',
@@ -23,7 +27,6 @@ export default {
         contributions: 'contributions',
         talks: 'talks',
         courses: 'courses',
-        home: 'Home @:{section}',
         filter: 'Filter...',
         abstract: 'Abstract',
         viewSource: 'View source',
@@ -36,5 +39,22 @@ export default {
         noActiveCourses: 'There are no active courses at the moment. You can browse {link} from other years.',
         online: 'Online',
         officialSource: 'Official source',
+    },
+    page: {
+        home: {
+            description: '',
+        },
+        publications: {
+            description: '',
+        },
+        technicalContributions: {
+            description: '',
+        },
+        scientificDissemination: {
+            description: '',
+        },
+        teaching: {
+            description: '',
+        },
     },
 };

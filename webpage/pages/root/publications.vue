@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NameVariants, Publication } from '~/app.types';
+import type { Publication } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 defineI18nRoute({
@@ -7,14 +7,6 @@ defineI18nRoute({
         en: '/publications',
         ca: '/publicacions',
     },
-});
-
-const { t } = useI18n();
-
-const nameVariants = useState<NameVariants>('nameVariants');
-
-useSeoMeta({
-    title: `${t(`section.publications.title`)} - ${nameVariants.value.full}`,
 });
 
 definePageMeta({

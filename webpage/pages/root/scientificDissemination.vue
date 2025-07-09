@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NameVariants, Talk } from '~/app.types';
+import type { Talk } from '~/app.types';
 
 defineI18nRoute({
     paths: {
@@ -9,12 +9,6 @@ defineI18nRoute({
 });
 
 const { t, locale } = useI18n();
-
-const nameVariants = useState<NameVariants>('nameVariants');
-
-useSeoMeta({
-    title: `${t(`section.scientificDissemination.title`)} - ${nameVariants.value.full}`,
-});
 
 definePageMeta({
     section: 'scientificDissemination',
