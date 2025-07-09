@@ -9,12 +9,6 @@ defineI18nRoute({
 });
 
 useState<Section>('section').value = 'home';
-
-definePageMeta({
-    layout: 'home',
-});
-
-provide('isHome', true);
 </script>
 
 <template>

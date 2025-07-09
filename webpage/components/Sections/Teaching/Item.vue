@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { Course } from '~/app.types';
+import type { Course, Section } from '~/app.types';
 
 defineProps<Course>();
 const { t, } = useI18n();
 
-const isHome = inject('isHome', false);
+const section = useState<Section>('section');
 </script>
 
 <template>
@@ -14,7 +14,7 @@ const isHome = inject('isHome', false);
                 <div class="flex justify-between">
                     <div class="font-semibold">{{ subject }}</div>
 
-                    <UBadge size="md" variant="soft" class="rounded-full" :class="!isHome && 'hidden'">
+                    <UBadge size="md" variant="soft" class="rounded-full" :class="section !== 'home' && 'hidden'">
                         {{ t('message.nthSemester', semester) }}
                     </UBadge>
                 </div>

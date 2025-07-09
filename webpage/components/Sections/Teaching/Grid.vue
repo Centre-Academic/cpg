@@ -4,7 +4,6 @@ import isBetween from 'dayjs/plugin/isBetween';
 
 defineProps<{
     courses: AcademicYears;
-    isHome?: boolean;
 }>();
 
 const dayjs = useDayjs();
@@ -29,7 +28,7 @@ const isCurrentAcademicYear = (academicYear: number): boolean => dayjs().isBetwe
             :key="index"
             class="flex flex-col gap-2"
         >
-            <div class="border-b border-b-primary-400 text-primary-500 font-stretch-expanded font-medium text-lg" :class="isHome && 'hidden'">
+            <div class="border-b border-b-primary-400 text-primary-500 font-stretch-expanded font-medium text-lg">
                 {{
                     isCurrentAcademicYear(academicYear)
                         ? t('message.currently')
