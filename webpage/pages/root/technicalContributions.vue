@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import type { TechnicalContribution } from '~/app.types';
+import type { Section, TechnicalContribution } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
+
+useState<Section>('section').value = 'technicalContributions';
 
 defineI18nRoute({
     paths: {
@@ -9,10 +11,6 @@ defineI18nRoute({
     },
 });
 const { locale } = useI18n();
-
-definePageMeta({
-    section: 'technicalContributions',
-});
 
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
     title,

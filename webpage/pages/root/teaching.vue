@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import type { Course, AcademicYears } from '~/app.types';
+import type { Section, Course, AcademicYears } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
+
+useState<Section>('section').value = 'teaching';
 
 defineI18nRoute({
     paths: {
@@ -10,10 +12,6 @@ defineI18nRoute({
 });
 
 const { locale } = useI18n();
-
-definePageMeta({
-    section: 'teaching',
-});
 
 const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'] | order(academicYear desc, hours desc) {
     academicYear,

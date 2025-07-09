@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { Talk } from '~/app.types';
+import type { Section, Talk } from '~/app.types';
+
+useState<Section>('section').value = 'scientificDissemination';
 
 defineI18nRoute({
     paths: {
@@ -9,10 +11,6 @@ defineI18nRoute({
 });
 
 const { t, locale } = useI18n();
-
-definePageMeta({
-    section: 'scientificDissemination',
-});
 
 const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) {
     title,

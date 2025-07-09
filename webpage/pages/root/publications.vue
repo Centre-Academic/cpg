@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import type { Publication } from '~/app.types';
+import type { Section, Publication } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
+
+useState<Section>('section').value = 'publications';
 
 defineI18nRoute({
     paths: {
         en: '/publications',
         ca: '/publicacions',
     },
-});
-
-definePageMeta({
-    section: 'publications',
 });
 
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {

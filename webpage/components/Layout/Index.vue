@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Section } from '@/app.types';
 import { en, ca } from '@nuxt/ui/locale';
 
 const { locale, t } = useI18n();
-const { meta } = useRoute();
+const section = useState<Section>('section');
 
 defineProps<{
     isHome?: boolean;
@@ -11,8 +12,8 @@ defineProps<{
 const { fullName } = useNameVariants();
 
 const head = useLocaleHead();
-const title = computed(() => t(`page.${meta.section}.title`, { name: fullName }));
-const description = computed(() => t(`page.${meta.section}.description`));
+const title = computed(() => t(`page.${section.value}.title`, { name: fullName }));
+const description = computed(() => t(`page.${section.value}.description`));
 
 useHead(head);
 useSeoMeta({

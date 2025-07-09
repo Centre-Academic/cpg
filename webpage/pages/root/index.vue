@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Section } from '~/app.types';
+
 defineI18nRoute({
     paths: {
         en: '/',
@@ -6,9 +8,10 @@ defineI18nRoute({
     },
 });
 
+useState<Section>('section').value = 'home';
+
 definePageMeta({
     layout: 'home',
-    section: 'home',
 });
 
 provide('isHome', true);
