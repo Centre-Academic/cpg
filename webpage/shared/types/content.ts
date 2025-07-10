@@ -87,3 +87,11 @@ type Semesters = {
 type AcademicYear = [number, Semesters];
 
 export type AcademicYears = AcademicYear[];
+
+
+
+export type EmailState = {
+    from: string;
+    subject: string;
+    content: string;
+};

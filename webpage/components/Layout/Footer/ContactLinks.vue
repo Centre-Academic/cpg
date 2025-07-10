@@ -6,21 +6,14 @@ type ContactOption = {
     class: string;
 };
 
-const { data: contactLinks } = await useSanityQuery<Contact>(groq`*[_type == 'personalInformation'][0]{
+const { icons } = useAppConfig();
+
+const { data: contactLinks } = await useSanityQuery<Social>(groq`*[_type == 'about'][0]{
     orcid,
     scholar,
     github,
     twitter,
-    'email': {
-        'username': string::split(email, '@')[0],
-        'server': string::split(string::split(email, '@')[1], '.')[0],
-        'domain': string::split(string::split(email, '@')[1], '.')[1],
-    }
 }`);
-
-const obfuscatedEmail = ref('');
-
-const { icons } = useAppConfig();
 
 const contactLinksConfig = {
     orcid: (value: string): ContactOption => ({
@@ -47,22 +40,12 @@ const contactLinksConfig = {
         to: `https://x.com/${value}`,
         class: 'order-4',
     }),
-    email: (): ContactOption => ({
-        title: 'Email me!',
-        icon: icons.envelope,
-        to: `mailto:${obfuscatedEmail.value}`,
-        class: 'order-5',
-    }),
 };
 
-onMounted(() => {
-    const {
-        username,
-        server,
-        domain,
-    } = contactLinks.value?.email!;
-
-    obfuscatedEmail.value = `${username}@${server}.${domain}`;
+const emailState = ref<EmailState>({
+    from: 'onboarding@resend.dev',
+    subject: 'subject',
+    content: 'content',
 });
 </script>
 
@@ -71,11 +54,33 @@ onMounted(() => {
         <UButton
             v-for="(value, source, index) in contactLinks"
             :key="index"
-            v-bind="contactLinksConfig[source](typeof value === 'string' ? value : '')"
+            v-bind="contactLinksConfig[source](value)"
             size="xl"
             variant="link"
             class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400"
             target="_blank"
         />
+        <UPopover
+            :content="{
+                side: 'top',
+                align: 'end',
+            }"
+            class="order-5"
+            :ui="{
+                content: 'w-lg',
+            }"
+        >
+            <UButton
+                title="Email me"
+                :icon="icons.envelope"
+                size="xl"
+                variant="link"
+                class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400 order-5"
+            />
+
+            <template #content>
+                <LayoutFooterContactForm v-model="emailState" />
+            </template>
+        </UPopover>
     </div>
 </template>
