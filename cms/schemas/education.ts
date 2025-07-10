@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 
-export default defineType({
+export const education = defineType({
     type: 'document',
     name: 'education',
     title: 'Education',

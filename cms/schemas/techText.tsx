@@ -1,6 +1,6 @@
 import { defineType } from 'sanity';
 
-export default defineType({
+export const techText = defineType({
     type: 'array',
     name: 'techText',
     of: [{

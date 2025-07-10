@@ -2,8 +2,7 @@ import { defineField, defineType } from 'sanity';
 import type { Publication } from '../sanity.types';
 import { BookIcon, ArchiveIcon } from '@sanity/icons';
 
-
-export default defineType({
+export const publication = defineType({
     type: 'document',
     name: 'publication',
     title: 'Publications',

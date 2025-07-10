@@ -14,7 +14,7 @@ function checkOnline(field: Value[], { document }: ValidationContext) {
         .map(message => ({ message }));
 }
 
-export default defineType({
+export const talk = defineType({
     type: 'document',
     name: 'talk',
     title: 'Scientific dissemination',

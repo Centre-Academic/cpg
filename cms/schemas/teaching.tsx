@@ -1,7 +1,7 @@
 import { defineField, defineType } from 'sanity';
 import { Card, Text } from '@sanity/ui';
 
-export default defineType({
+export const teaching = defineType({
     type: 'document',
     name: 'teaching',
     title: 'Teaching experience',
