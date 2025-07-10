@@ -1,5 +1,7 @@
 import { defineField, defineType } from 'sanity';
 import linkList from './linkList';
+import { nameVariants } from '../../project.config';
+import { SupervisedThesis } from '../sanity.types';
 
 export const supervisedThesisLinkList = linkList('supervisedThesis');
 
@@ -118,6 +120,17 @@ export const supervisedThesis = defineType({
             validation: rule => rule.required(),
         }),
     ],
+    validation: rule => rule.custom((document: SupervisedThesis | undefined) => {
+        if (!document) return true;
+
+        const {
+            supervisors,
+            cosupervisors = [],
+        } = document;
+
+        return [...supervisors, ...cosupervisors].some(supervisor => supervisor === nameVariants.doctorName)
+            || 'Required Cristian\'s doctor name as either supervisor or co-supervisor.';
+    }),
     preview: {
         select: {
             title: 'title',
