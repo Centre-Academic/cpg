@@ -7,6 +7,7 @@ import type {
     Contribution,
     Teaching,
     Experience,
+    SupervisedThesis,
 } from '../../sanity.types';
 
 import type { PortableTextBlock } from '@portabletext/types';
@@ -25,9 +26,10 @@ export type CvSections = {
     publications: Publication[];
     contributedTalks: Talk[];
     invitedTalks: Talk[];
-    recognitions: Recognition[];
     contributions: CContribution[];
+    supervisedTheses: SupervisedThesis[];
     teachingExperience: Teaching[];
+    recognitions: Recognition[];
     experience: Experience[];
 }
 
