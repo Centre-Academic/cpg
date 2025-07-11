@@ -1,0 +1,76 @@
+<script setup lang="ts">
+import type { SupervisedThesis } from '~/app.types';
+
+defineProps<SupervisedThesis>();
+
+const dayjs = useDayjs();
+const { t, locale } = useI18n();
+
+dayjsLocale(locale.value);
+
+const icons: Record<string, string> = {
+    manuscript: 'lucide:book-open',
+    code: 'hugeicons:source-code',
+};
+
+async function dayjsLocale(locale: string) {
+    switch (locale) {
+        case 'en':
+            await import('dayjs/locale/en');
+            break;
+        case 'ca':
+            await import('dayjs/locale/ca');
+            break;
+    }
+
+    dayjs.locale(locale);
+}
+
+function commaSeparatedList(list: string[]) {
+    return list.join(', ').replace('/, ([^,]*$)/', ` ${t('message.and')} `);
+}
+</script>
+
+<template>
+    <UCard
+        :ui="{
+            body: 'gap-3',
+        }"
+    >
+        <UCollapsible
+            :ui="{
+                content: 'flex flex-col gap-1',
+            }"
+        >
+            <div class="cursor-pointer">
+                <div>
+                    <span class="font-semibold">{{ title }}</span> ({{ dayjs(defenseDate).format('MMMM YYYY') }})
+                </div>
+                <div class="text-sm">
+                    {{ t('message.cosupervisedWith', { supervisors: commaSeparatedList(allSupervisrosWithoutMe) }) }}, <span class="italic">{{ university }}</span>
+                </div>
+            </div>
+
+            <template #content>
+                <div class="font-semibold">{{ t('message.abstract') }}</div>
+                <USeparator />
+                <SharedPortableText :text-block="abstract" />
+            </template>
+        </UCollapsible>
+
+        <div class="flex flex-row justify-end gap-2">
+            <UButton
+                v-for="({ source, url }, index) in links"
+                :key="index"
+                :icon="icons[source]"
+                size="xl"
+                variant="soft"
+                class="p-1.5 rounded-full"
+                :class="`order-${Object.keys(icons).indexOf(source) + 1}`"
+                :to="url"
+                target="_blank"
+            />
+            <UBadge size="md" variant="soft" class="rounded-full order-last">{{ t(`message.${type}Thesis`) }}</UBadge>
+        </div>
+    </UCard>
+</template>

@@ -27,17 +27,22 @@ export default defineAppConfig({
             },
             {
                 name: 'technicalContributions',
-                icon: 'hugeicons:code',
+                icon: 'lucide:braces',
                 kind: 'contributions',
             },
             {
                 name: 'scientificDissemination',
-                icon: 'hugeicons:teacher',
+                icon: 'lucide:speech',
                 kind: 'talks',
             },
             {
+                name: 'supervisedTheses',
+                icon: 'lucide:glasses',
+                kind: 'theses',
+            },
+            {
                 name: 'teaching',
-                icon: 'lineicons:school-bench',
+                icon: 'lucide:pencil',
                 kind: 'courses',
             },
         ],

@@ -16,6 +16,10 @@ export default {
             name: 'scientific dissemination',
             title: '@.capitalize:section.scientificDissemination.name',
         },
+        supervisedTheses: {
+            name: 'supervised theses',
+            title: '@.capitalize:section.supervisedTheses.name',
+        },
         teaching: {
             name: 'teaching',
             title: '@.capitalize:section.teaching.name',
@@ -39,6 +43,12 @@ export default {
         noActiveCourses: 'There are no active courses at the moment. You can browse {link} from other years.',
         online: 'Online',
         officialSource: 'Official source',
+        theses: 'theses',
+        cosupervisedWith: 'Co-supervised with {supervisors}',
+        and: 'and',
+        phdThesis: 'PhD thesis',
+        mscThesis: 'Master thesis',
+        bscThesis: 'Bachelor thesis',
     },
     page: {
         home: {
@@ -51,6 +61,9 @@ export default {
             description: '',
         },
         scientificDissemination: {
+            description: '',
+        },
+        supervisedTheses: {
             description: '',
         },
         teaching: {
