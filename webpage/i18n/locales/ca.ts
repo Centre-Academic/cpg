@@ -16,6 +16,10 @@ export default {
             name: 'divulgació científica',
             title: '@.capitalize:section.scientificDissemination.name',
         },
+        supervisedTheses: {
+            name: 'tesis supervisades',
+            title: '@.capitalize:section.supervisedTheses.name',
+        },
         teaching: {
             name: 'docència',
             title: '@.capitalize:section.teaching.name',
@@ -39,6 +43,12 @@ export default {
         noActiveCourses: 'No hi ha cap curs actiu en aquests moments. Pots navegar per {link} d\'altres anys.',
         online: 'En línia',
         officialSource: 'Web oficial',
+        theses: 'tesis',
+        cosupervisedWith: 'Co-supervisat amb {supervisors}',
+        and: 'i',
+        phdThesis: 'Tesi doctoral',
+        mscThesis: 'Treball final de màster',
+        bscThesis: 'Treball final de grau',
     },
     page: {
         home: {
@@ -51,6 +61,9 @@ export default {
             description: '',
         },
         scientificDissemination: {
+            description: '',
+        },
+        supervisedTheses: {
             description: '',
         },
         teaching: {

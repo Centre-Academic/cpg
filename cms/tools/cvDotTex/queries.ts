@@ -68,6 +68,15 @@ export default {
         'description': description[_key == $language][0].value,
         url,
     }`,
+    supervisedTheses: `*[_type == 'supervisedThesis']|order(defenseDate desc){
+        title,
+        student,
+        defenseDate,
+        supervisors,
+        cosupervisors,
+        type,
+        'university': university->name + ' (' + university->acronym + ')',
+    }`,
     teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
         academicYear,
         'subject': subject[_key == $language][0].value,

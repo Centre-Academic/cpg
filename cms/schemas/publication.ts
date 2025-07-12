@@ -1,6 +1,7 @@
 import { defineField, defineType } from 'sanity';
-import type { Publication } from '../sanity.types';
-import { BookIcon, ArchiveIcon } from '@sanity/icons';
+import linkList from './linkList';
+
+export const publicationLinkList = linkList('publication');
 
 export const publication = defineType({
     type: 'document',
@@ -73,61 +74,7 @@ export const publication = defineType({
         defineField({
             name: 'links',
             title: 'Links',
-            type: 'array',
-            of: [{
-                name: 'link',
-                title: 'Link',
-                type: 'object',
-                fields: [
-                    defineField({
-                        name: 'source',
-                        title: 'Source',
-                        type: 'string',
-                        options: {
-                            list: [{
-                                title: 'Journal',
-                                value: 'journal',
-                            }, {
-                                title: 'arXiv',
-                                value: 'arxiv',
-                            }],
-                        },
-                        validation: rule => rule.required(),
-                    }),
-                    defineField({
-                        name: 'url',
-                        title: 'Url',
-                        type: 'url',
-                        validation: rule => rule.required(),
-                    }),
-                ],
-                preview: {
-                    select: {
-                        source: 'source',
-                        url: 'url',
-                    },
-                    prepare: ({ source, url }) => ({
-                        title: source,
-                        subtitle: url,
-                        icon: {
-                            journal: BookIcon,
-                            arxiv: ArchiveIcon,
-                        }[source as string],
-                    }),
-                },
-            }],
-            validation: rule => rule.custom((links: Publication['links']) => {
-                if (!links) return true;
-
-                const sources = links.map(({ source }) => source);
-                const uniqueSources = [...new Set(sources)];
-
-                if (sources.length === uniqueSources.length) return true;
-
-                uniqueSources.forEach((source) => sources.splice(sources.indexOf(source)!, 1));
-
-                return `Sources must be unique. Repeated: ${[...new Set(sources)].join(', ')}`;
-            }),
+            type: 'publicationLinkList',
         }),
     ],
     preview: {

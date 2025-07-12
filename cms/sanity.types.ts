@@ -113,6 +113,43 @@ export type Talk = {
   invited: boolean
 }
 
+export type SupervisedThesisLinkList = Array<{
+  source: 'manuscript' | 'code'
+  url: string
+  _type: 'link'
+  _key: string
+}>
+
+export type SupervisedThesis = {
+  _id: string
+  _type: 'supervisedThesis'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title: string
+  abstract: Array<
+    {
+      _key: string
+    } & InternationalizedArrayTechTextValue
+  >
+  student: string
+  programme?: string
+  supervisors: Array<string>
+  cosupervisors?: Array<string>
+  committee: Array<string>
+  defenseDate: string
+  score: number
+  cumlaude: boolean
+  links?: SupervisedThesisLinkList
+  university: {
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: 'institution'
+  }
+  type: 'phd' | 'msc' | 'bsc'
+}
+
 export type Institution = {
   _id: string
   _type: 'institution'
@@ -140,6 +177,13 @@ export type Contribution = {
   date: string
 }
 
+export type PublicationLinkList = Array<{
+  source: 'journal' | 'arxiv'
+  url: string
+  _type: 'link'
+  _key: string
+}>
+
 export type Publication = {
   _id: string
   _type: 'publication'
@@ -155,12 +199,7 @@ export type Publication = {
   doi: string
   type: 'article' | 'inproceedings' | 'preprint'
   submitted?: boolean
-  links?: Array<{
-    source: 'journal' | 'arxiv'
-    url: string
-    _type: 'link'
-    _key: string
-  }>
+  links?: PublicationLinkList
 }
 
 export type Experience = {
@@ -405,8 +444,11 @@ export type AllSanitySchemaTypes =
   | Teaching
   | Recognition
   | Talk
+  | SupervisedThesisLinkList
+  | SupervisedThesis
   | Institution
   | Contribution
+  | PublicationLinkList
   | Publication
   | Experience
   | Education

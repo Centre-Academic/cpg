@@ -2,7 +2,7 @@ import type { PortableTextBlock } from '@portabletext/types';
 
 export type Tenant = 'root' | 'about';
 
-export type Section = 'home' | 'publications' | 'technicalContributions' | 'scientificDissemination' | 'teaching';
+export type Section = 'home' | 'publications' | 'technicalContributions' | 'scientificDissemination' | 'supervisedTheses' | 'teaching';
 
 export type NameVariants = {
     firstName: string;
@@ -75,7 +75,22 @@ export type Course = {
     plainText?: string;
 };
 
-
+export type SupervisedThesis = {
+    title: string;
+    abstract: PortableTextBlock[];
+    student: string;
+    supervisors: string[];
+    cosupervisors?: string[];
+    allSupervisrosWithoutMe: string[];
+    defenseDate: string;
+    type: 'phd'| 'msc'| 'bsc';
+    university: string;
+    links?: {
+        source: string;
+        url: string;
+    }[];
+    plainText?: string;
+};
 
 
 

@@ -21,6 +21,8 @@ useState<Section>('section').value = 'home';
 
         <HomeScientificDissemination />
 
+        <HomeSupervisedTheses />
+
         <HomeTeaching />
     </UContainer>
 </template>
