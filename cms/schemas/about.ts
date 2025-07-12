@@ -137,7 +137,7 @@ export const about = defineType({
         defineField({
             name: 'researchInterests',
             title: 'Research interests',
-            type: 'internationalizedArrayText',
+            type: 'internationalizedArrayStringArray',
             fieldset: 'personal',
             group: 'cv',
             validation: rule => rule.required().custom<About['researchInterests']>(validations.required),

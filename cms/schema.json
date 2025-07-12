@@ -1580,7 +1580,7 @@
             },
             "rest": {
               "type": "inline",
-              "name": "internationalizedArrayTextValue"
+              "name": "internationalizedArrayStringArrayValue"
             }
           }
         },
@@ -1622,6 +1622,32 @@
           }
         },
         "optional": false
+      }
+    }
+  },
+  {
+    "name": "internationalizedArrayStringArrayValue",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "internationalizedArrayStringArrayValue"
+          }
+        },
+        "value": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "array",
+            "of": {
+              "type": "string"
+            }
+          },
+          "optional": true
+        }
       }
     }
   },
@@ -1691,6 +1717,28 @@
             "type": "string"
           },
           "optional": true
+        }
+      }
+    }
+  },
+  {
+    "name": "internationalizedArrayStringArray",
+    "type": "type",
+    "value": {
+      "type": "array",
+      "of": {
+        "type": "object",
+        "attributes": {
+          "_key": {
+            "type": "objectAttribute",
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "rest": {
+          "type": "inline",
+          "name": "internationalizedArrayStringArrayValue"
         }
       }
     }

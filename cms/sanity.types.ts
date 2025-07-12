@@ -284,13 +284,18 @@ export type About = {
   researchInterests: Array<
     {
       _key: string
-    } & InternationalizedArrayTextValue
+    } & InternationalizedArrayStringArrayValue
   >
   languagesLevel: Array<{
     language: string
     level: string
     _key: string
   }>
+}
+
+export type InternationalizedArrayStringArrayValue = {
+  _type: 'internationalizedArrayStringArrayValue'
+  value?: Array<string>
 }
 
 export type InternationalizedArrayTechTextValue = {
@@ -307,6 +312,12 @@ export type InternationalizedArrayStringValue = {
   _type: 'internationalizedArrayStringValue'
   value?: string
 }
+
+export type InternationalizedArrayStringArray = Array<
+  {
+    _key: string
+  } & InternationalizedArrayStringArrayValue
+>
 
 export type InternationalizedArrayTechText = Array<
   {
@@ -458,9 +469,11 @@ export type AllSanitySchemaTypes =
   | Experience
   | Education
   | About
+  | InternationalizedArrayStringArrayValue
   | InternationalizedArrayTechTextValue
   | InternationalizedArrayTextValue
   | InternationalizedArrayStringValue
+  | InternationalizedArrayStringArray
   | InternationalizedArrayTechText
   | InternationalizedArrayText
   | InternationalizedArrayString
