@@ -19,7 +19,7 @@ export const cvDotTex = {
             },
             {
                 code: 'ca',
-                name: 'català',
+                name: 'catalan',
                 i18n: i18n['ca'],
             },
         ],
