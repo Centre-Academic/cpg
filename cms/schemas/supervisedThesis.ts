@@ -2,6 +2,7 @@ import { defineField, defineType } from 'sanity';
 import linkList from './linkList';
 import { nameVariants } from '../../project.config';
 import { SupervisedThesis } from '../sanity.types';
+import { validations } from '../internationalizedArray';
 
 export const supervisedThesisLinkList = linkList('supervisedThesis');
 
@@ -26,7 +27,7 @@ export const supervisedThesis = defineType({
             name: 'abstract',
             title: 'Abstract',
             type: 'internationalizedArrayTechText',
-            validation: rule => rule.required(),
+            validation: rule => rule.custom<SupervisedThesis['abstract']>(validations.required),
         }),
         defineField({
             name: 'student',
