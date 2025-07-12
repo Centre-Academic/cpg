@@ -1,182 +1,64 @@
 import { defineField, defineType } from 'sanity';
-import { About } from '../sanity.types';
-import { validations } from '../internationalizedArray';
+import { languages } from '../internationalizedArray';
 
 export const about = defineType({
     type: 'document',
     name: 'about',
     title: 'About',
-    fieldsets: [
-        { name: 'personal', title: 'Personal' },
-        { name: 'contact', title: 'Contact' },
-        { name: 'social', title: 'Social' },
-    ],
     groups: [
         { name: 'web' },
         { name: 'cv' },
     ],
     fields: [
         defineField({
-            name: 'name',
-            title: 'Name',
-            type: 'string',
-            fieldset: 'personal',
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'surname',
-            title: 'Surname',
-            type: 'string',
-            fieldset: 'personal',
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
             name: 'title',
             title: 'Title',
-            type: 'internationalizedArrayString',
-            fieldset: 'personal',
+            type: 'string',
             group: 'cv',
-            validation: rule => rule.required().custom<About['title']>(validations.required),
-        }),
-        defineField({
-            name: 'birthYear',
-            title: 'Birth year',
-            type: 'string',
-            fieldset: 'personal',
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'location',
-            title: 'Location',
-            type: 'object',
-            fieldset: 'contact',
-            fields: [
-                defineField({
-                    name: 'title',
-                    title: 'Title',
-                    type: 'string',
-                    validation: rule => rule.required(),
-                }),
-                defineField({
-                    name: 'mapsPointer',
-                    title: 'Maps Pointer',
-                    type: 'url',
-                    validation: rule => rule.required(),
-                }),
-            ],
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'phoneNumber',
-            title: 'Phone number',
-            type: 'string',
-            fieldset: 'contact',
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'email',
-            title: 'Email',
-            type: 'string',
-            fieldset: 'contact',
-            group: 'cv',
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'orcid',
-            title: 'Orcid',
-            type: 'string',
-            fieldset: 'social',
-            group: ['web', 'cv'],
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'scholar',
-            title: 'Scholar',
-            type: 'url',
-            fieldset: 'social',
-            group: ['web', 'cv'],
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'github',
-            title: 'Github',
-            type: 'string',
-            fieldset: 'social',
-            group: ['web', 'cv'],
-            validation: rule => rule.required(),
-        }),
-        defineField({
-            name: 'twitter',
-            title: 'Twitter',
-            type: 'string',
-            fieldset: 'social',
-            group: ['web', 'cv'],
             validation: rule => rule.required(),
         }),
         defineField({
             name: 'presentation',
             title: 'Presentation',
-            type: 'internationalizedArrayTechText',
-            fieldset: 'personal',
+            type: 'techText',
             group: 'cv',
-            validation: rule => rule.required().custom<About['presentation']>(validations.required),
+            validation: rule => rule.required(),
         }),
         defineField({
             name: 'overview',
             title: 'Overview',
-            type: 'internationalizedArrayTechText',
-            fieldset: 'personal',
+            type: 'techText',
             group: 'web',
-            validation: rule => rule.required().custom<About['presentation']>(validations.required),
+            validation: rule => rule.required(),
         }),
         defineField({
             name: 'researchInterests',
             title: 'Research interests',
-            type: 'internationalizedArrayStringArray',
-            fieldset: 'personal',
-            group: 'cv',
-            validation: rule => rule.required().custom<About['researchInterests']>(validations.required),
-        }),
-        defineField({
-            name: 'languagesLevel',
-            title: 'Languages level',
             type: 'array',
-            of: [{
-                type: 'object',
-                fields: [
-                    defineField({
-                        name: 'language',
-                        title: 'Language',
-                        type: 'string',
-                        validation: rule => rule.required(),
-                    }),
-                    defineField({
-                        name: 'level',
-                        title: 'Level',
-                        type: 'string',
-                        validation: rule => rule.required(),
-                    }),
-                ],
-                preview: {
-                    select: {
-                        title: 'language',
-                        subtitle: 'level',
-                    },
-                },
-            }],
-            fieldset: 'personal',
+            of: [{ type: 'string' }],
+            options: {
+                layout: 'tags',
+            },
             group: 'cv',
             validation: rule => rule.required(),
+        }),
+        defineField({
+            name: 'languageCode',
+            title: 'Language code',
+            type: 'string',
+            options: {
+                list: languages.map(l => ({
+                    title: l.id,
+                    value: l.id,
+                })),
+            },
+            validation: rule => rule.required(),
+            readOnly: true,
         }),
     ],
     preview: {
         select: {
-            title: 'name',
+            title: 'languageCode',
         },
     },
 });

@@ -1,3 +1,4 @@
+import { personalInformation } from './personalInformation';
 import { about } from './about';
 import { education } from './education';
 import { experience } from './experience';
@@ -11,6 +12,7 @@ import { institution } from './institution';
 import { techText } from './techText';
 
 export const schemaTypes = [
+    personalInformation,
     about,
     education,
     experience,
