@@ -6,7 +6,7 @@ const { locale } = useI18n();
 const { firstName, lastName } = useNameVariants();
 
 const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'about'][0]{
-    'presentation': presentation[_key == $languageCode][0].value,
+    'overview': overview[_key == $languageCode][0].value,
 }`, {
     languageCode: locale,
 });
@@ -69,7 +69,7 @@ const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'ab
                     },
                 }"
             >
-                <SharedPortableText :v-if="status === 'success' && !!data" :text-block="data!.presentation" />
+                <SharedPortableText v-if="status === 'success' && !!data" :text-block="data.overview" />
             </div>
         </div>
     </div>

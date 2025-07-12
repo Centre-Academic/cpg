@@ -27,7 +27,9 @@ export const supervisedThesis = defineType({
             name: 'abstract',
             title: 'Abstract',
             type: 'internationalizedArrayTechText',
-            validation: rule => rule.custom<SupervisedThesis['abstract']>(validations.required),
+            validation: rule => rule
+                .required()
+                .custom<SupervisedThesis['abstract']>(validations.required),
         }),
         defineField({
             name: 'student',

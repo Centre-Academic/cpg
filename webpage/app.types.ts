@@ -13,9 +13,7 @@ export type NameVariants = {
 };
 
 export type AboutPersonal = {
-    name: string;
-    surname: string;
-    presentation: PortableTextBlock[];
+    overview: PortableTextBlock[];
 };
 
 export type AboutSocial = {

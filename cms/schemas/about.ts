@@ -1,4 +1,6 @@
 import { defineField, defineType } from 'sanity';
+import { About } from '../sanity.types';
+import { validations } from '../internationalizedArray';
 
 export const about = defineType({
     type: 'document',
@@ -9,12 +11,17 @@ export const about = defineType({
         { name: 'contact', title: 'Contact' },
         { name: 'social', title: 'Social' },
     ],
+    groups: [
+        { name: 'web' },
+        { name: 'cv' },
+    ],
     fields: [
         defineField({
             name: 'name',
             title: 'Name',
             type: 'string',
             fieldset: 'personal',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -22,6 +29,7 @@ export const about = defineType({
             title: 'Surname',
             type: 'string',
             fieldset: 'personal',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -29,13 +37,15 @@ export const about = defineType({
             title: 'Title',
             type: 'internationalizedArrayString',
             fieldset: 'personal',
-            validation: rule => rule.required(),
+            group: 'cv',
+            validation: rule => rule.required().custom<About['title']>(validations.required),
         }),
         defineField({
             name: 'birthYear',
             title: 'Birth year',
             type: 'string',
             fieldset: 'personal',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -57,6 +67,7 @@ export const about = defineType({
                     validation: rule => rule.required(),
                 }),
             ],
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -64,6 +75,7 @@ export const about = defineType({
             title: 'Phone number',
             type: 'string',
             fieldset: 'contact',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -71,6 +83,7 @@ export const about = defineType({
             title: 'Email',
             type: 'string',
             fieldset: 'contact',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
         defineField({
@@ -78,6 +91,7 @@ export const about = defineType({
             title: 'Orcid',
             type: 'string',
             fieldset: 'social',
+            group: ['web', 'cv'],
             validation: rule => rule.required(),
         }),
         defineField({
@@ -85,6 +99,7 @@ export const about = defineType({
             title: 'Scholar',
             type: 'url',
             fieldset: 'social',
+            group: ['web', 'cv'],
             validation: rule => rule.required(),
         }),
         defineField({
@@ -92,6 +107,7 @@ export const about = defineType({
             title: 'Github',
             type: 'string',
             fieldset: 'social',
+            group: ['web', 'cv'],
             validation: rule => rule.required(),
         }),
         defineField({
@@ -99,6 +115,7 @@ export const about = defineType({
             title: 'Twitter',
             type: 'string',
             fieldset: 'social',
+            group: ['web', 'cv'],
             validation: rule => rule.required(),
         }),
         defineField({
@@ -106,14 +123,24 @@ export const about = defineType({
             title: 'Presentation',
             type: 'internationalizedArrayTechText',
             fieldset: 'personal',
-            validation: rule => rule.required(),
+            group: 'cv',
+            validation: rule => rule.required().custom<About['presentation']>(validations.required),
+        }),
+        defineField({
+            name: 'overview',
+            title: 'Overview',
+            type: 'internationalizedArrayTechText',
+            fieldset: 'personal',
+            group: 'web',
+            validation: rule => rule.required().custom<About['presentation']>(validations.required),
         }),
         defineField({
             name: 'researchInterests',
             title: 'Research interests',
             type: 'internationalizedArrayText',
             fieldset: 'personal',
-            validation: rule => rule.required(),
+            group: 'cv',
+            validation: rule => rule.required().custom<About['researchInterests']>(validations.required),
         }),
         defineField({
             name: 'languagesLevel',
@@ -143,6 +170,7 @@ export const about = defineType({
                 },
             }],
             fieldset: 'personal',
+            group: 'cv',
             validation: rule => rule.required(),
         }),
     ],

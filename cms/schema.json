@@ -1542,6 +1542,28 @@
         },
         "optional": false
       },
+      "overview": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "internationalizedArrayTechTextValue"
+            }
+          }
+        },
+        "optional": false
+      },
       "researchInterests": {
         "type": "objectAttribute",
         "value": {

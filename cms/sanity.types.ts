@@ -276,6 +276,11 @@ export type About = {
       _key: string
     } & InternationalizedArrayTechTextValue
   >
+  overview: Array<
+    {
+      _key: string
+    } & InternationalizedArrayTechTextValue
+  >
   researchInterests: Array<
     {
       _key: string
