@@ -3,7 +3,7 @@ import { about } from './about';
 import { education } from './education';
 import { experience } from './experience';
 import { publication, publicationLinkList } from './publication';
-import { contribution } from './contribution';
+import { technicalContribution } from './technicalContribution';
 import { supervisedThesis, supervisedThesisLinkList } from './supervisedThesis';
 import { talk } from './talk';
 import { recognition } from './recognition';
@@ -18,7 +18,7 @@ export const schemaTypes = [
     experience,
     publication,
     publicationLinkList,
-    contribution,
+    technicalContribution,
     supervisedThesis,
     supervisedThesisLinkList,
     talk,

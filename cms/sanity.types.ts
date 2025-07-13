@@ -161,9 +161,9 @@ export type Institution = {
   type: 'university' | 'researchGroup' | 'society' | 'agency'
 }
 
-export type Contribution = {
+export type TechnicalContribution = {
   _id: string
-  _type: 'contribution'
+  _type: 'technicalContribution'
   _createdAt: string
   _updatedAt: string
   _rev: string
@@ -445,7 +445,7 @@ export type AllSanitySchemaTypes =
   | SupervisedThesisLinkList
   | SupervisedThesis
   | Institution
-  | Contribution
+  | TechnicalContribution
   | PublicationLinkList
   | Publication
   | Experience

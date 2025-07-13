@@ -890,7 +890,7 @@
     }
   },
   {
-    "name": "contribution",
+    "name": "technicalContribution",
     "type": "document",
     "attributes": {
       "_id": {
@@ -903,7 +903,7 @@
         "type": "objectAttribute",
         "value": {
           "type": "string",
-          "value": "contribution"
+          "value": "technicalContribution"
         }
       },
       "_createdAt": {

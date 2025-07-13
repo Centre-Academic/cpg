@@ -4,7 +4,7 @@ import type {
     Publication,
     Talk,
     Recognition,
-    Contribution,
+    TechnicalContribution,
     Teaching,
     Experience,
     SupervisedThesis,
@@ -16,7 +16,7 @@ export type CAbout = Omit<About, 'presentation'> & {
     presentation: PortableTextBlock[];
 }
 
-export type CContribution = Omit<Contribution, 'description'> & {
+export type CTechnicalContribution = Omit<TechnicalContribution, 'description'> & {
     description: PortableTextBlock[];
 }
 
@@ -26,7 +26,7 @@ export type CvSections = {
     publications: Publication[];
     contributedTalks: Talk[];
     invitedTalks: Talk[];
-    contributions: CContribution[];
+    technicalContributions: CTechnicalContribution[];
     supervisedTheses: SupervisedThesis[];
     teachingExperience: Teaching[];
     recognitions: Recognition[];

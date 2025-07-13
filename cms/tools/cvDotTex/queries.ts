@@ -66,7 +66,7 @@ export default {
         'organisation': organisation->name + ' (' + organisation->acronym + ')',
         date,
     }`,
-    contributions: `*[_type == 'contribution']|order(date desc){
+    technicalContributions: `*[_type == 'technicalContribution']|order(date desc){
         title,
         'description': description[_key == $language][0].value,
         url,

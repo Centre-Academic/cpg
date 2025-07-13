@@ -1,8 +1,8 @@
 import { defineField, defineType } from 'sanity';
 
-export const contribution = defineType({
+export const technicalContribution = defineType({
     type: 'document',
-    name: 'contribution',
+    name: 'technicalContribution',
     title: 'Technical contributions',
     fields: [
         defineField({

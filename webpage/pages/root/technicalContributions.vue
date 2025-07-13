@@ -12,7 +12,7 @@ defineI18nRoute({
 });
 const { locale } = useI18n();
 
-const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'contribution'] | order(date desc) {
+const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc) {
     title,
     'description': description[_key == $languageCode][0].value,
     url,
