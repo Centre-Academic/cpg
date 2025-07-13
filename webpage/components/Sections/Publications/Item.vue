@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Publication } from '~/app.types';
+import type { Publication } from '@/shared/types/content';
 
 defineProps<Publication>();
 

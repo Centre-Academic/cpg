@@ -1,10 +1,10 @@
-import { domain } from '~/env';
+import { domain } from '@/env';
 
 export default defineEventHandler((event) => {
     const hostname = getRequestURL(event).hostname;
 
-    const subdomainRegex = new RegExp(`(.*?)\.?${domain}`);
-    const [_, subdomain] = hostname.match(subdomainRegex) || [, ''];
+    const subdomainRegex = new RegExp(`(?<subdomain>.*?)\.?${domain}`);
+    const { groups } = hostname.match(subdomainRegex)!;
 
-    event.context.subdomain = subdomain;
+    event.context.subdomain = groups!.subdomain;
 });

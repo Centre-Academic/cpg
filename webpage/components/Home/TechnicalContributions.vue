@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { TechnicalContribution } from '~/app.types';
-
 const { locale } = useI18n();
 
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc) {

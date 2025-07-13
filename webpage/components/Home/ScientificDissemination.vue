@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Talk } from '~/app.types';
-
 const { locale, t } = useI18n();
 
 const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) [0..4] {

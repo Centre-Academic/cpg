@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Talk } from '~/app.types';
-
 defineProps<{ talks?: Talk[] }>();
 
 const dayjs = useDayjs();

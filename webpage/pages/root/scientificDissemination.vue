@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Section, Talk } from '~/app.types';
-
 useState<Section>('section').value = 'scientificDissemination';
 
 defineI18nRoute({

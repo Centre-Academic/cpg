@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Section } from '@/app.types';
 import { en, ca } from '@nuxt/ui/locale';
 
 const { locale, t } = useI18n();

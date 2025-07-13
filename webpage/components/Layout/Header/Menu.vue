@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Tenant } from '~/app.types';
 import { breakpointsTailwind } from '@vueuse/core';
 
 const tenant = useState<Tenant>('tenant');

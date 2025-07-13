@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { About } from '~/app.types';
-
 const { locale } = useI18n();
 
 const { firstName, lastName } = useNameVariants();

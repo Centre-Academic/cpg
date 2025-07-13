@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Section, SupervisedThesis } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 const { locale } = useI18n();

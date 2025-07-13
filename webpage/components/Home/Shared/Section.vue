@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Tenant } from '~/app.types';
 const { name: sectionName } = defineProps<{
     name: string;
 }>();

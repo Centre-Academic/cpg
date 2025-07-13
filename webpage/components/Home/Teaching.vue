@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Course } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
 const { locale } = useI18n();

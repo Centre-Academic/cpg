@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Publication } from '~/app.types';
-
 const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) [0..2] {
     title,
     abstract,

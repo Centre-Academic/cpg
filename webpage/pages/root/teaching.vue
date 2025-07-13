@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Section, Course, AcademicYears } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 useState<Section>('section').value = 'teaching';

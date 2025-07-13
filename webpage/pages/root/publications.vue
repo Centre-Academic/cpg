@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Section, Publication } from '~/app.types';
 import { toPlainText } from '@portabletext/vue';
 
 useState<Section>('section').value = 'publications';

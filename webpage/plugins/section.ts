@@ -1,5 +1,3 @@
-import type { Section } from '@/app.types';
-
 export default defineNuxtPlugin(() => {
     const section = useState<Section>('section');
 

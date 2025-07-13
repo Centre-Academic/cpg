@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { SupervisedThesis } from '~/app.types';
-
 const { locale } = useI18n();
 const nameVariants = useNameVariants();
 

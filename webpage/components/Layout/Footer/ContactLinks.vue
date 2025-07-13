@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Contact } from '~/app.types';
-
 type ContactOption = {
     title: string;
     icon: string;

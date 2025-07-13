@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Section } from '@/app.types';
-
 const localePath = useLocalePath();
 const { t } = useI18n();
 

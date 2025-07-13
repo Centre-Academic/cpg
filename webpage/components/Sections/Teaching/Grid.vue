@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { AcademicYears } from '~/app.types';
 import isBetween from 'dayjs/plugin/isBetween';
 
 defineProps<{
