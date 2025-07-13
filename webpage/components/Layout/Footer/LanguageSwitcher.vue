@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { locales, setLocale, locale: currentLocale } = useI18n();
+const { icons } = useAppConfig();
 </script>
 
 <template>
@@ -11,7 +12,7 @@ const { locales, setLocale, locale: currentLocale } = useI18n();
             }"
         >
             <UButton
-                icon="clarity:language-solid"
+                :icon="icons.languageSwitcher"
                 variant="link"
                 class="cursor-pointer text-xl sm:text-3xl"
             />

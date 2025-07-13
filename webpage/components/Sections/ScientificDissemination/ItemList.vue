@@ -3,6 +3,7 @@ defineProps<{ talks?: Talk[] }>();
 
 const dayjs = useDayjs();
 const { t } = useI18n();
+const { icons } = useAppConfig();
 </script>
 
 <template>
@@ -28,15 +29,15 @@ const { t } = useI18n();
 
             <template #content="{ item }">
                 <div v-if="!!item.event" class="flex gap-2 items-center">
-                    <UIcon name="material-symbols:badge-outline" class="text-primary-500/70" />
+                    <UIcon :name="icons.badge" class="text-primary-500/70" />
                     {{ item.event }}
                 </div>
                 <div v-if="!!item.organiser" class="flex gap-2 items-center">
-                    <UIcon name="codicon:organization" class="text-primary-500/70" />
+                    <UIcon :name="icons.crew" class="text-primary-500/70" />
                     {{ item.organiser }}
                 </div>
                 <div v-if="!!item.url" class="flex gap-2 items-center">
-                    <UIcon name="ic:outline-link" class="text-primary-500/70" />
+                    <UIcon :name="icons.link" class="text-primary-500/70" />
                     <ULink :to="item.url" target="_blank">
                         {{ t('message.officialSource') }}
                     </ULink> 

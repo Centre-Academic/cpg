@@ -5,12 +5,13 @@ defineProps<Publication>();
 
 const dayjs = useDayjs();
 const { t } = useI18n();
+const { icons } = useAppConfig();
 
 const nameVariants = useNameVariants();
 
-const icons: Record<string, string> = {
-    journal: 'lucide:book-open',
-    arxiv: 'academicons:arxiv',
+const publicationIcons: Record<string, string> = {
+    journal: icons.bookOpen,
+    arxiv: icons.brandArxiv,
 };
 </script>
 
@@ -34,7 +35,7 @@ const icons: Record<string, string> = {
                         v-for="(author, index) in authors"
                         :key="index"
                     >
-                        <UIcon v-if="index !== 0" name="ep:minus" />
+                        <span v-if="index !== 0" >&#x2013</span>
                         <span
                             class="italic"
                             :class="Object.values(nameVariants).includes(author) && 'underline'"
@@ -54,11 +55,11 @@ const icons: Record<string, string> = {
             <UButton
                 v-for="({ source, url }, index) in links"
                 :key="index"
-                :icon="icons[source]"
+                :icon="publicationIcons[source]"
                 size="xl"
                 variant="soft"
                 class="p-1.5 rounded-full"
-                :class="`order-${Object.keys(icons).indexOf(source) + 1}`"
+                :class="`order-${Object.keys(publicationIcons).indexOf(source) + 1}`"
                 :to="url"
                 target="_blank"
             />

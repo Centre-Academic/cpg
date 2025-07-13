@@ -20,34 +20,36 @@ const { data: contactLinks } = await useSanityQuery<Contact>(groq`*[_type == 'pe
 
 const obfuscatedEmail = ref('');
 
+const { icons } = useAppConfig();
+
 const contactLinksConfig = {
     orcid: (value: string): ContactOption => ({
         title: `Cristian Pachón-García - ORCID`,
-        icon: 'academicons:orcid',
+        icon: icons.brandOrchid,
         to: `https://orcid.org/${value}`,
         class: 'order-1',
     }),
     scholar: (value: string): ContactOption => ({
         title: `Cristian Pachón-García - Google Scholar`,
-        icon: 'academicons:google-scholar',
+        icon: icons.brandGoogleScholar,
         to: value,
         class: 'order-2',
     }),
     github: (value: string): ContactOption => ({
         title: `${value} (Cristian Pachón García) · GitHub`,
-        icon: 'grommet-icons:github',
+        icon: icons.brandGithub,
         to: `https://github.com/${value}`,
         class: 'order-3',
     }),
     twitter: (value: string): ContactOption => ({
         title: `Cristian Pachón García (@${value}) / X`,
-        icon: 'entypo-social:twitter',
+        icon: icons.brandTwitter,
         to: `https://x.com/${value}`,
         class: 'order-4',
     }),
     email: (): ContactOption => ({
         title: 'Email me!',
-        icon: 'lucide:mail',
+        icon: icons.envelope,
         to: `mailto:${obfuscatedEmail.value}`,
         class: 'order-5',
     }),

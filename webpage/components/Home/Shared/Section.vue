@@ -4,7 +4,8 @@ const { name: sectionName } = defineProps<{
 }>();
 const tenant = useState<Tenant>('tenant');
 
-const kind = useAppConfig().root.sections.find(({ name }) => name === sectionName)?.kind;
+const { root, icons } = useAppConfig();
+const kind = root.sections.find(({ name }) => name === sectionName)?.kind;
 
 const localePath = useLocalePath();
 const { t } = useI18n();
@@ -31,7 +32,7 @@ const { t } = useI18n();
 
         <UButton
             :label="t('message.viewAll', { elements: t(`message.${kind}`) })"
-            trailing-icon="lucide:chevrons-right"
+            :trailing-icon="icons.chevronsRight"
             variant="link"
             class="place-self-end"
             :to="localePath(`${tenant}-${sectionName}`)"

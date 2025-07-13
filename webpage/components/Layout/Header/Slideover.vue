@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const { icons } = useAppConfig();
 const { doctorName } = useNameVariants();
 
 const openedDialog = ref(false);
@@ -16,7 +17,7 @@ const openedDialog = ref(false);
         v-model:open="openedDialog"
     >
         <UButton
-            icon="lucide:menu"
+            :icon="icons.menu"
             variant="ghost"
             class="my-3 cursor-pointer text-3xl"
         />

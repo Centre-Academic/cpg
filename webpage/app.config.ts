@@ -1,3 +1,29 @@
+const icons = {
+    badge: 'material-symbols:badge-outline',
+    book: 'lucide:book',
+    bookOpen: 'lucide:book-open',
+    braces: 'lucide:braces',
+    brandArxiv: 'academicons:arxiv',
+    brandGithub: 'grommet-icons:github',
+    brandGoogleScholar: 'academicons:google-scholar',
+    brandOrchid: 'academicons:orcid',
+    brandTwitter: 'entypo-social:twitter',
+    chevronRight: 'lucide:chevron-right',
+    chevronsRight: 'lucide:chevrons-right',
+    code: 'hugeicons:source-code',
+    crew: 'codicon:organization',
+    envelope: 'lucide:mail',
+    glasses: 'lucide:glasses',
+    home: 'lucide:house',
+    languageSwitcher: 'clarity:language-solid',
+    link: 'ic:outline-link',
+    logoPython: 'logos:python',
+    logoR: 'logos:r-lang',
+    menu: 'lucide:menu',
+    pencil: 'lucide:pencil',
+    speech: 'lucide:speech',
+};
+
 export default defineAppConfig({
     ui: {
         card: {
@@ -22,29 +48,30 @@ export default defineAppConfig({
         sections: [
             {
                 name: 'publications',
-                icon: 'lucide:book',
+                icon: icons.book,
                 kind: 'publications',
             },
             {
                 name: 'technicalContributions',
-                icon: 'lucide:braces',
+                icon: icons.braces,
                 kind: 'contributions',
             },
             {
                 name: 'scientificDissemination',
-                icon: 'lucide:speech',
+                icon: icons.speech,
                 kind: 'talks',
             },
             {
                 name: 'supervisedTheses',
-                icon: 'lucide:glasses',
+                icon: icons.glasses,
                 kind: 'theses',
             },
             {
                 name: 'teaching',
-                icon: 'lucide:pencil',
+                icon: icons.pencil,
                 kind: 'courses',
             },
         ],
     },
+    icons,
 });

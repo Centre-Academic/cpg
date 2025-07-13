@@ -4,10 +4,11 @@ import type { TechnicalContribution } from '@/shared/types/content';
 defineProps<TechnicalContribution>();
 
 const { t } = useI18n();
+const { icons } = useAppConfig();
 
-const icons: Record<string, string> = {
-    python: 'logos:python',
-    r: 'logos:r-lang',
+const technicalContributionIcons: Record<string, string> = {
+    python: icons.logoPython,
+    r: icons.logoR,
 };
 </script>
 
@@ -29,7 +30,7 @@ const icons: Record<string, string> = {
 
         <UButton
             :title="t('message.viewSource', { language: capitalize(language) })"
-            :icon="icons[language]"
+            :icon="technicalContributionIcons[language]"
             variant="link"
             size="xl"
             :to="url"

@@ -5,12 +5,13 @@ defineProps<SupervisedThesis>();
 
 const dayjs = useDayjs();
 const { t, locale } = useI18n();
+const { icons } = useAppConfig();
 
 dayjsLocale(locale.value);
 
-const icons: Record<string, string> = {
-    manuscript: 'lucide:book-open',
-    code: 'hugeicons:source-code',
+const supervisedThesisIcons: Record<string, string> = {
+    manuscript: icons.bookOpen,
+    code: icons.code,
 };
 
 async function dayjsLocale(locale: string) {
@@ -62,11 +63,11 @@ function commaSeparatedList(list: string[]) {
             <UButton
                 v-for="({ source, url }, index) in links"
                 :key="index"
-                :icon="icons[source]"
+                :icon="supervisedThesisIcons[source]"
                 size="xl"
                 variant="soft"
                 class="p-1.5 rounded-full"
-                :class="`order-${Object.keys(icons).indexOf(source) + 1}`"
+                :class="`order-${Object.keys(supervisedThesisIcons).indexOf(source) + 1}`"
                 :to="url"
                 target="_blank"
             />
