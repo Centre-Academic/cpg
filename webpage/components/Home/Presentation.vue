@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { AboutPersonal } from '~/app.types';
+import type { About } from '~/app.types';
 
 const { locale } = useI18n();
 
 const { firstName, lastName } = useNameVariants();
 
-const { data, status } = await useSanityQuery<AboutPersonal>(groq`*[_type == 'about'][0]{
-    'overview': overview[_key == $languageCode][0].value,
+const { data, status } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
+    overview,
 }`, {
     languageCode: locale,
 });

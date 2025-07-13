@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AboutContact } from '~/app.types';
+import type { Contact } from '~/app.types';
 
 type ContactOption = {
     title: string;
@@ -8,7 +8,7 @@ type ContactOption = {
     class: string;
 };
 
-const { data: contactLinks } = await useSanityQuery<AboutContact>(groq`*[_type == 'about'][0]{
+const { data: contactLinks } = await useSanityQuery<Contact>(groq`*[_type == 'personalInformation'][0]{
     orcid,
     scholar,
     github,

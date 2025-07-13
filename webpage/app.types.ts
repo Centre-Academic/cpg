@@ -12,26 +12,24 @@ export type NameVariants = {
     doctorReverseName: string;
 };
 
-export type AboutPersonal = {
+export type About = {
     overview: PortableTextBlock[];
 };
 
-export type AboutSocial = {
+export type Social = {
     github: string;
     orcid: string;
     scholar: string;
     twitter: string;
 };
 
-export type AboutContact = AboutSocial & {
+export type Contact = Social & {
     email: {
         username: string;
         server: string;
         domain: string;
     };
 };
-
-export type About = AboutPersonal & AboutContact;
 
 export type Publication = {
     title: string;

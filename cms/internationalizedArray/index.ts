@@ -15,15 +15,6 @@ export const fieldTypes = [
         name: 'techText',
         type: 'techText',
     }),
-    defineField({
-        name: 'stringArray',
-        type: 'array',
-        of: [{ type: 'string' }],
-        options: {
-            sortable: false,
-            layout: 'tags',
-        },
-    }),
 ];
 
 export const validations = {

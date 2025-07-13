@@ -1,8 +1,11 @@
 export default {
-    about: `*[_type == 'about'][0]{
+    about: `{
+        ...*[_type == 'personalInformation'][0],
+        ...*[_type == 'about' && languageCode == $language][0],
+    }{
         name,
         surname,
-        'title': title[_key == $language][0].value,
+        title,
         birthYear,
         phoneNumber,
         email,
@@ -10,8 +13,8 @@ export default {
         orcid,
         scholar,
         github,
-        'presentation': presentation[_key == $language][0].value,
-        'researchInterests': researchInterests[_key == $language][0].value,
+        presentation,
+        researchInterests,
         languagesLevel,
     }`,
     education: `*[_type == 'education']|order(start desc){

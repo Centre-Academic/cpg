@@ -253,13 +253,21 @@ export type About = {
   _createdAt: string
   _updatedAt: string
   _rev: string
+  title: string
+  presentation: TechText
+  overview: TechText
+  researchInterests: Array<string>
+  languageCode: 'en' | 'ca'
+}
+
+export type PersonalInformation = {
+  _id: string
+  _type: 'personalInformation'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
   name: string
   surname: string
-  title: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
   birthYear: string
   location: {
     title: string
@@ -271,31 +279,11 @@ export type About = {
   scholar: string
   github: string
   twitter: string
-  presentation: Array<
-    {
-      _key: string
-    } & InternationalizedArrayTechTextValue
-  >
-  overview: Array<
-    {
-      _key: string
-    } & InternationalizedArrayTechTextValue
-  >
-  researchInterests: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringArrayValue
-  >
   languagesLevel: Array<{
     language: string
     level: string
     _key: string
   }>
-}
-
-export type InternationalizedArrayStringArrayValue = {
-  _type: 'internationalizedArrayStringArrayValue'
-  value?: Array<string>
 }
 
 export type InternationalizedArrayTechTextValue = {
@@ -312,12 +300,6 @@ export type InternationalizedArrayStringValue = {
   _type: 'internationalizedArrayStringValue'
   value?: string
 }
-
-export type InternationalizedArrayStringArray = Array<
-  {
-    _key: string
-  } & InternationalizedArrayStringArrayValue
->
 
 export type InternationalizedArrayTechText = Array<
   {
@@ -469,11 +451,10 @@ export type AllSanitySchemaTypes =
   | Experience
   | Education
   | About
-  | InternationalizedArrayStringArrayValue
+  | PersonalInformation
   | InternationalizedArrayTechTextValue
   | InternationalizedArrayTextValue
   | InternationalizedArrayStringValue
-  | InternationalizedArrayStringArray
   | InternationalizedArrayTechText
   | InternationalizedArrayText
   | InternationalizedArrayString
