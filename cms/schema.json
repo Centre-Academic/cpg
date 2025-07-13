@@ -931,6 +931,23 @@
         },
         "optional": false
       },
+      "language": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "type": "string",
+              "value": "r"
+            }
+          ]
+        },
+        "optional": false
+      },
       "description": {
         "type": "objectAttribute",
         "value": {

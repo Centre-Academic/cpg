@@ -168,6 +168,7 @@ export type TechnicalContribution = {
   _updatedAt: string
   _rev: string
   title: string
+  language: 'python' | 'r'
   description: Array<
     {
       _key: string

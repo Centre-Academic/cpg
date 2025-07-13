@@ -4,6 +4,11 @@ import type { TechnicalContribution } from '~/app.types';
 defineProps<TechnicalContribution>();
 
 const { t } = useI18n();
+
+const icons: Record<string, string> = {
+    python: 'logos:python',
+    r: 'logos:r-lang',
+};
 </script>
 
 <template>
@@ -23,8 +28,8 @@ const { t } = useI18n();
         </div>
 
         <UButton
-            :title="t('message.viewSource')"
-            icon="hugeicons:source-code"
+            :title="t('message.viewSource', { language: capitalize(language) })"
+            :icon="icons[language]"
             variant="link"
             size="xl"
             :to="url"

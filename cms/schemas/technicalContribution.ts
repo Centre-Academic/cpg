@@ -12,6 +12,17 @@ export const technicalContribution = defineType({
             validation: rule => rule.required(),
         }),
         defineField({
+            name: 'language',
+            title: 'Language',
+            type: 'string',
+            options: {
+                list: ['python', 'r'],
+                layout: 'radio',
+                direction: 'horizontal',
+            },
+            validation: rule => rule.required(),
+        }),
+        defineField({
             name: 'description',
             title: 'Description',
             type: 'internationalizedArrayTechText',

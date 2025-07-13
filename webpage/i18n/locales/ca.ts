@@ -33,7 +33,7 @@ export default {
         courses: 'cursos',
         filter: 'Filtrar...',
         abstract: 'Resum',
-        viewSource: 'Ves al codi',
+        viewSource: 'Ves al codi ({language})',
         first: 'primer',
         second: 'segon',
         semester: 'semestre',

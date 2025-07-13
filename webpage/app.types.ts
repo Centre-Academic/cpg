@@ -46,6 +46,7 @@ export type Publication = {
 
 export type TechnicalContribution = {
     title: string;
+    language: string;
     description: PortableTextBlock[];
     url: string;
     plainText?: string;

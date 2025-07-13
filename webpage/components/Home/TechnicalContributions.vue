@@ -5,6 +5,7 @@ const { locale } = useI18n();
 
 const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc) {
     title,
+    language,
     'description': description[_key == $languageCode][0].value,
     url,
 }`, {

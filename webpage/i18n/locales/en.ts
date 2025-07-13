@@ -33,7 +33,7 @@ export default {
         courses: 'courses',
         filter: 'Filter...',
         abstract: 'Abstract',
-        viewSource: 'View source',
+        viewSource: 'View source ({language})',
         first: 'first',
         second: 'second',
         semester: 'semester',
