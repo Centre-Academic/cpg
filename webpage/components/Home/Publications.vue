@@ -1,19 +1,15 @@
 <script setup lang="ts">
-const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) [0..2] {
-    title,
-    abstract,
-    authors,
-    date,
-    type,
-    links,
-}`);
+const n = 3;
+const store = usePublicationsStore();
+await callOnce('homePublications', () => store.fetchPublications(n));
+const { publications } = storeToRefs(store);
 </script>
 
 <template>
     <HomeSharedSection name="publications">
         <div class="flex flex-col gap-4">
             <SectionsPublicationsItem
-                v-for="(publication, index) in publications"
+                v-for="(publication, index) in publications?.slice(0, n)"
                 :key="index"
                 v-bind="publication"
             />
