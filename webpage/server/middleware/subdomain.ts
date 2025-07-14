@@ -4,7 +4,7 @@ export default defineEventHandler((event) => {
     const hostname = getRequestURL(event).hostname;
 
     const subdomainRegex = new RegExp(`(?<subdomain>.*?)\.?${domain}`);
-    const { groups } = hostname.match(subdomainRegex)!;
+    const { groups } = hostname.match(subdomainRegex) || { groups: { subdomain: '' } };
 
     event.context.subdomain = groups!.subdomain;
 });
