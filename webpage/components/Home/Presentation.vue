@@ -3,10 +3,18 @@ const { locale } = useI18n();
 
 const { firstName, lastName } = useNameVariants();
 
-const { data, status } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
-    overview,
-}`, {
-    languageCode: locale,
+const about = useState<About>('about');
+
+await callOnce('about', async () => {
+    const { data } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
+        overview,
+    }`, {
+        languageCode: locale,
+    });
+
+    if (!data.value) throw Error();
+
+    about.value = data.value;
 });
 </script>
 
@@ -67,7 +75,7 @@ const { data, status } = await useSanityQuery<About>(groq`*[_type == 'about' && 
                     },
                 }"
             >
-                <SharedPortableText v-if="status === 'success' && !!data" :text-block="data.overview" />
+                <SharedPortableText :text-block="about.overview" />
             </div>
         </div>
     </div>
