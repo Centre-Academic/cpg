@@ -1,39 +1,15 @@
 <script setup lang="ts">
-const { locale } = useI18n();
-const nameVariants = useNameVariants();
-
-const { data: supervisedTheses } = await useSanityQuery<SupervisedThesis[]>(groq`*[_type == 'supervisedThesis'] | order(defenseDate desc) [0..2] {
-    title,
-    student,
-    'abstract': abstract[_key == $languageCode][0].value,
-    defenseDate,
-    supervisors,
-    cosupervisors,
-    'university': university->name + ' (' + university->acronym + ')',
-    type,
-    links,
-}`, {
-    languageCode: locale,
-}, {
-    transform: (supervisedTheses) => supervisedTheses.map(({
-        supervisors,
-        cosupervisors = [],
-        ...rest
-    }) => ({
-        ...rest,
-        supervisors,
-        allSupervisrosWithoutMe: [...supervisors, ...cosupervisors].filter(
-            supervisor => supervisor !== nameVariants.doctorName,
-        ),
-    })),
-});
+const n = 3;
+const store = useSupervisedThesesStore();
+await callOnce('homeSupervisedTheses', () => store.fetchSupervisedTheses(n));
+const { supervisedTheses } = storeToRefs(store);
 </script>
 
 <template>
     <HomeSharedSection name="supervisedTheses">
         <div class="flex flex-col gap-4">
             <SectionsSupervisedThesesItem
-                v-for="(supervisedThesis, index) in supervisedTheses"
+                v-for="(supervisedThesis, index) in supervisedTheses?.slice(0, n)"
                 :key="index"
                 v-bind="supervisedThesis"
             />
