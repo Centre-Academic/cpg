@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { toPlainText } from '@portabletext/vue';
-
 useState<Section>('section').value = 'technicalContributions';
 
 defineI18nRoute({
@@ -9,24 +7,10 @@ defineI18nRoute({
         ca: '/contribucions-tecniques',
     },
 });
-const { locale } = useI18n();
 
-const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc) {
-    title,
-    language,
-    'description': description[_key == $languageCode][0].value,
-    url,
-}`, {
-    languageCode: locale,
-}, {
-    transform: (input) => input.map(tc => ({
-        ...tc,
-        plainText: [
-            tc.title,
-            toPlainText(tc.description),
-        ].join(' '),
-    })),
-});
+const store = useTechnicalContributionsStore();
+await callOnce('technicalContributions', () => store.fetchTechnicalContributions());
+const { technicalContributions } = storeToRefs(store);
 
 const filter = ref('');
 const filteredTechnicalContributions = computed(() => {

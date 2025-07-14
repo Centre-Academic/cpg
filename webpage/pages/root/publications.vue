@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { toPlainText } from '@portabletext/vue';
-
 useState<Section>('section').value = 'publications';
 
 defineI18nRoute({
@@ -10,25 +8,9 @@ defineI18nRoute({
     },
 });
 
-const { data: publications } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc) {
-    title,
-    abstract,
-    authors,
-    date,
-    type,
-    links,
-}`, {}, {
-    transform: (input) => input.map(publication => ({
-        ...publication,
-        plainText: [
-            publication.title,
-            toPlainText(publication.abstract),
-            publication.authors.join(' '),
-            publication.date,
-            publication.type,
-        ].join(' '),
-    })),
-});
+const store = usePublicationsStore();
+await callOnce('publications', () => store.fetchPublications());
+const { publications } = storeToRefs(store);
 
 const filter = ref('');
 const filteredPublications = computed(() => {

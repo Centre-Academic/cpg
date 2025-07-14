@@ -1,37 +1,15 @@
 <script setup lang="ts">
-import { toPlainText } from '@portabletext/vue';
-
 useState<Section>('section').value = 'teaching';
+
+const store = useCoursesStore();
+await callOnce('courses', () => store.fetchCourses());
+const { courses } = storeToRefs(store);
 
 defineI18nRoute({
     paths: {
         en: '/teaching',
         ca: '/docencia',
     },
-});
-
-const { locale } = useI18n();
-
-const { data: courses } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'] | order(academicYear desc, hours desc) {
-    academicYear,
-    semester,
-    'subject': subject[_key == $languageCode][0].value,
-    'programme': programme[_key == $languageCode][0].value,
-    'school': school->name + select(defined(school->acronym) => ' (' + school->acronym + ')', ''),
-    'description': description[_key == $languageCode][0].value,
-}`, {
-    languageCode: locale,
-}, {
-    transform: (input) => input.map(course => ({
-        ...course,
-        plainText: [
-            course.academicYear,
-            course.subject,
-            course.programme,
-            course.school,
-            course.description ? toPlainText(course.description) : '',
-        ].join(' '),
-    })),
 });
 
 const filter = ref('');

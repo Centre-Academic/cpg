@@ -1,21 +1,15 @@
 <script setup lang="ts">
-const { locale } = useI18n();
-
-const { data: technicalContributions } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc) {
-    title,
-    language,
-    'description': description[_key == $languageCode][0].value,
-    url,
-}`, {
-    languageCode: locale,
-});
+const n = 3;
+const store = useTechnicalContributionsStore();
+await callOnce('homeTechnicalContributions', () => store.fetchTechnicalContributions(n));
+const { technicalContributions } = storeToRefs(store);
 </script>
 
 <template>
     <HomeSharedSection name="technicalContributions">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 justify-items-center">
             <SectionsTechnicalContributionsItem
-                v-for="(technicalContribution, index) in technicalContributions"
+                v-for="(technicalContribution, index) in technicalContributions?.slice(0, n)"
                 :key="index"
                 v-bind="technicalContribution"
             />

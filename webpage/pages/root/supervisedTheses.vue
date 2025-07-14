@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import { toPlainText } from '@portabletext/vue';
-
-const { locale } = useI18n();
-const nameVariants = useNameVariants();
 useState<Section>('section').value = 'supervisedTheses';
 
 defineI18nRoute({
@@ -12,42 +8,9 @@ defineI18nRoute({
     },
 });
 
-const { data: supervisedTheses } = await useSanityQuery<SupervisedThesis[]>(groq`*[_type == 'supervisedThesis'] | order(defenseDate desc) {
-    title,
-    student,
-    'abstract': abstract[_key == $languageCode][0].value,
-    defenseDate,
-    supervisors,
-    cosupervisors,
-    'university': university->name + ' (' + university->acronym + ')',
-    type,
-    links,
-}`, {
-    languageCode: locale,
-}, {
-    transform: (input) => input.map(({
-        supervisors,
-        cosupervisors = [],
-        ...rest
-    }) => ({
-        ...rest,
-        supervisors,
-        cosupervisors,
-        allSupervisrosWithoutMe: [...supervisors, ...cosupervisors].filter(
-            supervisor => supervisor !== nameVariants.doctorName,
-        ),
-        plainText: [
-            rest.title,
-            rest.student,
-            toPlainText(rest.abstract),
-            rest.defenseDate,
-            supervisors.join(' '),
-            cosupervisors?.join(' '),
-            rest.university,
-            rest.type,
-        ].join(' '),
-    })),
-});
+const store = useSupervisedThesesStore();
+await callOnce('supervisedTheses', () => store.fetchSupervisedTheses());
+const { supervisedTheses } = storeToRefs(store);
 
 const filter = ref('');
 const filteredSupervisedTheses = computed(() => {

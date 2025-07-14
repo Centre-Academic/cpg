@@ -27,6 +27,7 @@ export default defineNuxtConfig({
         'dayjs-nuxt',
         '@nuxtjs/i18n',
         '@nuxt/test-utils/module',
+        '@pinia/nuxt',
     ],
     runtimeConfig: {
         sanity: {

@@ -8,34 +8,9 @@ defineI18nRoute({
     },
 });
 
-const { t, locale } = useI18n();
-
-const { data: talks } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc) {
-    title,
-    'location': select(
-        location.online => $online,
-        location.city[_key == $languageCode][0].value + ', ' + location.country[_key == $languageCode][0].value,
-    ),
-    date,
-    event,
-    'organiser': organiser->name + ' (' + organiser->acronym + ')',
-    url,
-}`, {
-    languageCode: locale,
-    online: t('message.online'),
-}, {
-    transform: (input) => input.map(talk => ({
-        ...talk,
-        plainText: [
-            talk.title,
-            talk.location,
-            talk.date,
-            talk.event,
-            talk.organiser,
-            talk.url,
-        ].join(' '),
-    })),
-});
+const store = useTalksStore();
+await callOnce('talks', () => store.fetchTalks());
+const { talks } = storeToRefs(store);
 
 const filter = ref('');
 const filteredTalks = computed(() => {
