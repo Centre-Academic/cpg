@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { CreateEmailResponse } from 'resend';
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { object, string } from 'yup';
 
@@ -7,6 +6,7 @@ const { t } = useI18n();
 
 const success = ref(false);
 const state = defineModel<EmailState>({ required: true });
+const mail = useMail();
 
 const schema = object({
     from: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
@@ -14,29 +14,23 @@ const schema = object({
     body: string().required(t('form.requiredField')),
 });
 
-async function sendEmail(data: EmailState) {
-    const response = await $fetch<Promise<CreateEmailResponse>>('/api/send', {
-        method: 'POST',
-        body: data,
-    });
-
-    return response.error;
-}
-
 async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
-    const error = await sendEmail(event.data);
+    try {
+        await mail.send({
+            from: event.data.from,
+            subject: event.data.subject,
+            text: event.data.body,
+        });
 
-    if (error) {
+        success.value = true;
+        state.value = {
+            from: '',
+            subject: '',
+            body: '',
+        };
+    } catch (e) {
         // manage error
-        return;
     }
-
-    success.value = true;
-    state.value = {
-        from: '',
-        subject: '',
-        body: '',
-    };
 }
 </script>
 

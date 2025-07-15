@@ -45,9 +45,9 @@ const contactLinksConfig = {
 };
 
 const emailState = ref<EmailState>({
-    from: 'onboarding@resend.dev',
-    subject: 'subject',
-    body: 'content',
+    from: '',
+    subject: '',
+    body: '',
 });
 </script>
 
