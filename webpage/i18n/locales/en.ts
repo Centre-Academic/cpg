@@ -45,6 +45,15 @@ export default {
         phdThesis: 'PhD thesis',
         mscThesis: 'Master thesis',
         bscThesis: 'Bachelor thesis',
+        labelEmail: 'Email me',
+    },
+    form: {
+        from: 'From',
+        subject: 'Subject',
+        body: 'Body',
+        invalidEmail: 'Invalid email',
+        requiredField: 'Required field',
+        submit: 'Submit',
     },
     page: {
         home: {

@@ -1,5 +1,5 @@
 import { CreateEmailResponse, Resend } from 'resend';
-import { resendApiKey } from '~/env';
+import { resendApiKey, emailRecipient } from '~/env';
 
 const resend = new Resend(resendApiKey);
 
@@ -7,13 +7,13 @@ export default defineEventHandler(async (event): Promise<CreateEmailResponse> =>
     const {
         from,
         subject,
-        content,
-    } = await readBody(event);
+        body,
+    } = await readBody<EmailState>(event);
 
     return await resend.emails.send({
         from,
-        to: ['natalia.cavi@gmail.com'],
+        to: [emailRecipient],
         subject,
-        html: content,
+        html: body,
     });
 });

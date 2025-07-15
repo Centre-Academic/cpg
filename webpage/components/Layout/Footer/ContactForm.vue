@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { EmailState } from '~/app.types';
 import type { CreateEmailResponse } from 'resend';
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { object, string } from 'yup';
@@ -12,7 +11,7 @@ const state = defineModel<EmailState>({ required: true });
 const schema = object({
     from: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
     subject: string().required(t('form.requiredField')),
-    content: string().required(t('form.requiredField')),
+    body: string().required(t('form.requiredField')),
 });
 
 async function sendEmail(data: EmailState) {
@@ -36,7 +35,7 @@ async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
     state.value = {
         from: '',
         subject: '',
-        content: '',
+        body: '',
     };
 }
 </script>
@@ -60,12 +59,12 @@ success
             <UInput v-model="state.subject" type="text" class="w-full" />
         </UFormField>
 
-        <UFormField :label="t('form.content')" name="content" required>
-            <UTextarea v-model="state.content" class="w-full" />
+        <UFormField :label="t('form.body')" name="body" required>
+            <UTextarea v-model="state.body" class="w-full" />
         </UFormField>
 
         <UButton type="submit" class="self-end">
-            Submit
+            {{ t('form.submit') }}
         </UButton>
     </UForm>
 </template>

@@ -45,6 +45,15 @@ export default {
         phdThesis: 'Tesi doctoral',
         mscThesis: 'Treball final de màster',
         bscThesis: 'Treball final de grau',
+        labelEmail: 'Contacta\'m',
+    },
+    form: {
+        from: 'De',
+        subject: 'Assumpte',
+        body: 'Missatge',
+        invalidEmail: 'Email no vàlid',
+        requiredField: 'Camp obligatori',
+        submit: 'Envia',
     },
     page: {
         home: {

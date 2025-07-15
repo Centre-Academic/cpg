@@ -12,3 +12,4 @@ export const token = process.env.SANITY_STUDIO_ACCESS_TOKEN || '';
 export const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '';
 
 export const resendApiKey = process.env.RESEND_API_KEY;
+export const emailRecipient = process.env.EMAIL_RECIPIENT || '';

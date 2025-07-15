@@ -93,5 +93,5 @@ export type AcademicYears = AcademicYear[];
 export type EmailState = {
     from: string;
     subject: string;
-    content: string;
+    body: string;
 };

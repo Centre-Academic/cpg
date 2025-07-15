@@ -7,8 +7,10 @@ type ContactOption = {
 };
 
 const { icons } = useAppConfig();
+const { t } = useI18n();
+const { fullName, doctorName } = useNameVariants();
 
-const { data: contactLinks } = await useSanityQuery<Social>(groq`*[_type == 'about'][0]{
+const { data: contactLinks } = await useSanityQuery<Social>(groq`*[_type == 'personalInformation'][0]{
     orcid,
     scholar,
     github,
@@ -17,25 +19,25 @@ const { data: contactLinks } = await useSanityQuery<Social>(groq`*[_type == 'abo
 
 const contactLinksConfig = {
     orcid: (value: string): ContactOption => ({
-        title: `Cristian Pachón-García - ORCID`,
+        title: `${doctorName} - ORCID`,
         icon: icons.brandOrchid,
         to: `https://orcid.org/${value}`,
         class: 'order-1',
     }),
     scholar: (value: string): ContactOption => ({
-        title: `Cristian Pachón-García - Google Scholar`,
+        title: `${doctorName} - Google Scholar`,
         icon: icons.brandGoogleScholar,
         to: value,
         class: 'order-2',
     }),
     github: (value: string): ContactOption => ({
-        title: `${value} (Cristian Pachón García) · GitHub`,
+        title: `${value} (${fullName}) · GitHub`,
         icon: icons.brandGithub,
         to: `https://github.com/${value}`,
         class: 'order-3',
     }),
     twitter: (value: string): ContactOption => ({
-        title: `Cristian Pachón García (@${value}) / X`,
+        title: `${fullName} (@${value}) / X`,
         icon: icons.brandTwitter,
         to: `https://x.com/${value}`,
         class: 'order-4',
@@ -45,7 +47,7 @@ const contactLinksConfig = {
 const emailState = ref<EmailState>({
     from: 'onboarding@resend.dev',
     subject: 'subject',
-    content: 'content',
+    body: 'content',
 });
 </script>
 
@@ -71,7 +73,7 @@ const emailState = ref<EmailState>({
             }"
         >
             <UButton
-                title="Email me"
+                :title="t('message.labelEmail')"
                 :icon="icons.envelope"
                 size="xl"
                 variant="link"
