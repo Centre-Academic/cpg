@@ -5,8 +5,6 @@ defineI18nRoute({
         ca: '/',
     },
 });
-
-useState<Section>('section').value = 'home';
 </script>
 
 <template>

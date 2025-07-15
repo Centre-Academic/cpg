@@ -1,8 +1,5 @@
 export default {
     page: {
-        home: {
-            title: '@:section.home.title - {name}',
-        },
         publications: {
             title: '@:section.publications.title - {name}',
         },

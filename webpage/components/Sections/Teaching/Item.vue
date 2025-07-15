@@ -14,7 +14,7 @@ const section = useState<Section>('section');
                 <div class="flex justify-between">
                     <div class="font-semibold">{{ subject }}</div>
 
-                    <UBadge size="md" variant="soft" class="rounded-full" :class="section !== 'home' && 'hidden'">
+                    <UBadge size="md" variant="soft" class="rounded-full" :class="!!section && 'hidden'">
                         {{ t('message.nthSemester', semester) }}
                     </UBadge>
                 </div>

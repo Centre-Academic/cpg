@@ -1,9 +1,5 @@
 export default {
     section: {
-        home: {
-            name: 'home',
-            title: '@.capitalize:section.home.name',
-        },
         publications: {
             name: 'publications',
             title: '@.capitalize:section.publications.name',
@@ -52,6 +48,7 @@ export default {
     },
     page: {
         home: {
+            title: 'Home - {name}',
             description: '',
         },
         publications: {

@@ -1,9 +1,5 @@
 export default {
     section: {
-        home: {
-            name: 'inici',
-            title: '@.capitalize:section.home.name',
-        },
         publications: {
             name: 'publicacions',
             title: '@.capitalize:section.publications.name',
@@ -52,6 +48,7 @@ export default {
     },
     page: {
         home: {
+            title: 'Inici - {name}',
             description: '',
         },
         publications: {
