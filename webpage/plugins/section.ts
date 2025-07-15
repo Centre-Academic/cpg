@@ -1,9 +1,16 @@
 export default defineNuxtPlugin(() => {
     const section = useState<Section>('section');
+    const { root } = useAppConfig();
+    const { name } = useRoute();
 
-    const sectionNames = useAppConfig().root.sections.map(s => s.name);
+    if (!name) return;
+
+    const sectionNames = root.sections.map(s => s.name);
     const regex = new RegExp(`^root-?(?<section>${sectionNames.join('|')})?___([a-z]{2})$`);
-    const { groups } = (useRoute().name as string).match(regex)!;
 
-    section.value = groups!.section as Section || 'home';
+    const matches = (name as string).match(regex);
+
+    if (matches?.groups) {
+        section.value = matches.groups.section as Section;
+    }
 });
