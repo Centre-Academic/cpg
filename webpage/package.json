@@ -28,6 +28,13 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
+    "@iconify-json/academicons": "^1.2.2",
+    "@iconify-json/clarity": "^1.2.2",
+    "@iconify-json/entypo-social": "^1.2.2",
+    "@iconify-json/grommet-icons": "^1.2.1",
+    "@iconify-json/hugeicons": "^1.2.6",
+    "@iconify-json/logos": "^1.2.4",
+    "@iconify-json/lucide": "^1.2.57",
     "@nuxt/test-utils": "^3.19.1",
     "@vue/test-utils": "^2.4.6",
     "happy-dom": "^17.6.3",
