@@ -51,7 +51,7 @@ function close() {
             </div>
 
             <LayoutFooterContactForm v-if="emailState.error === undefined" v-model="emailState" />
-            <div v-else>{{ emailState.error }}</div>
+            <LayoutFooterContactSubmitted v-else :error="emailState.error" @close="close" />
         </template>
     </UPopover>
 </template>

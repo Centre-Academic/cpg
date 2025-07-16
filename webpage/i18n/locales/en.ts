@@ -46,6 +46,11 @@ export default {
         mscThesis: 'Master thesis',
         bscThesis: 'Bachelor thesis',
         labelEmail: 'Email me',
+        contactEmailOkHeading: 'Success!',
+        contactEmailOkText: 'I will contact you as soon as possible.',
+        contactEmailKoHeading: 'Error...',
+        contactEmailKoText: 'The platform is experiencing some issues. We will fix it as soon as possible.',
+        close: 'Close',
     },
     form: {
         title: 'Contact form',

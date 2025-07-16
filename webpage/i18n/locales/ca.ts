@@ -46,6 +46,11 @@ export default {
         mscThesis: 'Treball final de màster',
         bscThesis: 'Treball final de grau',
         labelEmail: 'Contacta\'m',
+        contactEmailOkHeading: 'Enviat!',
+        contactEmailOkText: 'Em posaré en contacte amb tu el més aviat possible.',
+        contactEmailKoHeading: 'Error...',
+        contactEmailKoText: 'La plataforma està sofrint algun problema. L\'arreglarem el més aviat possible.',
+        close: 'Tanca',
     },
     form: {
         title: 'Formulari de contacte',
