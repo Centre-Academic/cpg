@@ -4,7 +4,7 @@ const { t } = useI18n();
 const openedEmailForm = ref(false);
 
 const emailState = ref<EmailState>({
-    from: '',
+    address: '',
     subject: '',
     body: '',
 });
@@ -43,7 +43,7 @@ function close() {
                 <h3 class="font-medium text-xl">{{ t('form.title') }}</h3>
                 <UButton
                     variant="link"
-                    icon="i-lucide-x"
+                    :icon="icons.close"
                     size="xl"
                     @click="close"
                     class="p-0 cursor-pointer"

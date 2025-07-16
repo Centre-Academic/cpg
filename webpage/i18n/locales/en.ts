@@ -54,7 +54,7 @@ export default {
     },
     form: {
         title: 'Contact form',
-        from: 'From',
+        address: 'Email',
         subject: 'Subject',
         body: 'Body',
         invalidEmail: 'Invalid email',

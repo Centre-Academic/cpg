@@ -8,7 +8,7 @@ const state = defineModel<EmailState>({ required: true });
 const mail = useMail();
 
 const schema = object({
-    from: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
+    address: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
     subject: string().required(t('form.requiredField')),
     body: string().required(t('form.requiredField')),
 });
@@ -16,13 +16,13 @@ const schema = object({
 async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
     try {
         await mail.send({
-            from: event.data.from,
+            replyTo: event.data.address,
             subject: event.data.subject,
             text: event.data.body,
         });
 
         state.value = {
-            from: '',
+            address: '',
             subject: '',
             body: '',
             error: false,
@@ -41,8 +41,8 @@ async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
         @submit="manageEmailSending"
         class="flex flex-col gap-4"
     >
-        <UFormField :label="t('form.from')" name="email" required>
-            <UInput v-model="state.from" class="w-full" />
+        <UFormField :label="t('form.address')" name="address" required>
+            <UInput v-model="state.address" class="w-full" />
         </UFormField>
 
         <UFormField :label="t('form.subject')" name="subject" required>

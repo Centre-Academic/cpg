@@ -54,7 +54,7 @@ export default {
     },
     form: {
         title: 'Formulari de contacte',
-        from: 'De',
+        address: 'Correu electrònic',
         subject: 'Assumpte',
         body: 'Missatge',
         invalidEmail: 'Email no vàlid',
