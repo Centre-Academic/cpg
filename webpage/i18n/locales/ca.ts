@@ -23,6 +23,7 @@ export default {
     },
     message: {
         viewAll: 'Veure totes les {elements} | Veure tots els {elements}',
+        home: 'Inici',
         publications: 'publicacions',
         contributions: 'contribucions',
         talks: 'ponències',
@@ -48,7 +49,6 @@ export default {
     },
     page: {
         home: {
-            title: 'Inici - {name}',
             description: '',
         },
         publications: {
