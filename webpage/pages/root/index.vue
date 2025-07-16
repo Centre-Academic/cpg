@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useState<Section>('section').value = void 0;
+
 defineI18nRoute({
     paths: {
         en: '/',
