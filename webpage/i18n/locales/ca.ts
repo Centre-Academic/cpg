@@ -48,6 +48,7 @@ export default {
         labelEmail: 'Contacta\'m',
     },
     form: {
+        title: 'Formulari de contacte',
         from: 'De',
         subject: 'Assumpte',
         body: 'Missatge',

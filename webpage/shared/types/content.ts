@@ -94,4 +94,5 @@ export type EmailState = {
     from: string;
     subject: string;
     body: string;
+    error?: boolean;
 };

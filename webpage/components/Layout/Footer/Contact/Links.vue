@@ -7,7 +7,6 @@ type ContactOption = {
 };
 
 const { icons } = useAppConfig();
-const { t } = useI18n();
 const { fullName, doctorName } = useNameVariants();
 
 const { data: contactLinks } = await useSanityQuery<Social>(groq`*[_type == 'personalInformation'][0]{
@@ -43,46 +42,16 @@ const contactLinksConfig = {
         class: 'order-4',
     }),
 };
-
-const emailState = ref<EmailState>({
-    from: '',
-    subject: '',
-    body: '',
-});
 </script>
 
 <template>
-    <div class="flex flex-row sm:gap-1">
-        <UButton
-            v-for="(value, source, index) in contactLinks"
-            :key="index"
-            v-bind="contactLinksConfig[source](value)"
-            size="xl"
-            variant="link"
-            class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400"
-            target="_blank"
-        />
-        <UPopover
-            :content="{
-                side: 'top',
-                align: 'end',
-            }"
-            class="order-5"
-            :ui="{
-                content: 'w-lg',
-            }"
-        >
-            <UButton
-                :title="t('message.labelEmail')"
-                :icon="icons.envelope"
-                size="xl"
-                variant="link"
-                class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400 order-5"
-            />
-
-            <template #content>
-                <LayoutFooterContactForm v-model="emailState" />
-            </template>
-        </UPopover>
-    </div>
+    <UButton
+        v-for="(value, source, index) in contactLinks"
+        :key="index"
+        v-bind="contactLinksConfig[source](value)"
+        size="xl"
+        variant="link"
+        class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400"
+        target="_blank"
+    />
 </template>

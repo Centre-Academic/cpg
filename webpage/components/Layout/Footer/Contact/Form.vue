@@ -4,7 +4,6 @@ import { object, string } from 'yup';
 
 const { t } = useI18n();
 
-const success = ref(false);
 const state = defineModel<EmailState>({ required: true });
 const mail = useMail();
 
@@ -22,28 +21,25 @@ async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
             text: event.data.body,
         });
 
-        success.value = true;
         state.value = {
             from: '',
             subject: '',
             body: '',
+            error: false,
         };
     } catch (e) {
         // manage error
+        state.value.error = true;
     }
 }
 </script>
 
 <template>
-    <div v-if="success">
-success
-    </div>
     <UForm
-        v-else
         :schema="schema"
         :state="state"
         @submit="manageEmailSending"
-        class="flex flex-col gap-4 p-4 bg-primary-50 rounded-md"
+        class="flex flex-col gap-4"
     >
         <UFormField :label="t('form.from')" name="email" required>
             <UInput v-model="state.from" class="w-full" />

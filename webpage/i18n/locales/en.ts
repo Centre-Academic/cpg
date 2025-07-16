@@ -48,6 +48,7 @@ export default {
         labelEmail: 'Email me',
     },
     form: {
+        title: 'Contact form',
         from: 'From',
         subject: 'Subject',
         body: 'Body',
