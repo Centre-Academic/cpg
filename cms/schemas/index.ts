@@ -4,7 +4,7 @@ import { education } from './education';
 import { experience } from './experience';
 import { publication, publicationLinkList } from './publication';
 import { technicalContribution } from './technicalContribution';
-import { supervisedThesis, supervisedThesisLinkList } from './supervisedThesis';
+import { thesis, thesisLinkList } from './thesis';
 import { talk } from './talk';
 import { recognition } from './recognition';
 import { teaching } from './teaching';
@@ -19,8 +19,8 @@ export const schemaTypes = [
     publication,
     publicationLinkList,
     technicalContribution,
-    supervisedThesis,
-    supervisedThesisLinkList,
+    thesis,
+    thesisLinkList,
     talk,
     recognition,
     teaching,
