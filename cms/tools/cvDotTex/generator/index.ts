@@ -6,7 +6,7 @@ import getEducation from './sections/education';
 import getPublications from './sections/publications';
 import getTalks from './sections/talks';
 import getContributions from './sections/technicalContributions';
-import getSupervisedTheses from './sections/supervisedTheses';
+import getTheses from './sections/theses';
 import getTeachingExperience from './sections/teachingExperience';
 import getRecognitions from './sections/recognitions';
 import getResearchInterests from './sections/researchInterests';
@@ -79,7 +79,7 @@ ${getTalks(data.invitedTalks, data.contributedTalks, language.i18n, language.cod
 
 ${getContributions(data.technicalContributions, language.i18n)}
 
-${getSupervisedTheses(data.supervisedTheses, language.i18n, language.code + (language.region ? `-${language.region}` : ''))}
+${getTheses(data.theses, language.i18n, language.code + (language.region ? `-${language.region}` : ''))}
 
 ${getTeachingExperience(data.teachingExperience, language.i18n)}
 
