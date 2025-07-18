@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import type { SupervisedThesis } from '@/shared/types/content';
 
-defineProps<SupervisedThesis>();
+const { supervisors } = defineProps<SupervisedThesis>();
 
 const dayjs = useDayjs();
 const { t, locale } = useI18n();
-const { icons } = useAppConfig();
-
 dayjsLocale(locale.value);
+const { icons } = useAppConfig();
+const { doctorName } = useNameVariants();
+
+const supervisorsWithoutMe = computed(() => supervisors.filter(s => s !== doctorName));
+const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join(', ').replace('/, ([^,]*$)/', ` ${t('message.and')} `));
 
 const supervisedThesisIcons: Record<string, string> = {
     manuscript: icons.bookOpen,
@@ -25,10 +28,6 @@ async function dayjsLocale(locale: string) {
     }
 
     dayjs.locale(locale);
-}
-
-function commaSeparatedList(list: string[]) {
-    return list.join(', ').replace('/, ([^,]*$)/', ` ${t('message.and')} `);
 }
 </script>
 
@@ -48,7 +47,10 @@ function commaSeparatedList(list: string[]) {
                     <span class="font-semibold">{{ title }}</span> ({{ dayjs(defenseDate).format('MMMM YYYY') }})
                 </div>
                 <div class="text-sm">
-                    {{ t('message.cosupervisedWith', { supervisors: commaSeparatedList(allSupervisrosWithoutMe) }) }}, <span class="italic">{{ university }}</span>
+                    <template v-if="supervisorsWithoutMe.length > 0">
+                        {{ t('message.cosupervisedWith', { supervisors: commaSeparatedSupervisors }) }},
+                    </template>
+                    <span class="italic">{{ university }}</span>
                 </div>
             </div>
 
