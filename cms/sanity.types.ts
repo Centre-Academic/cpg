@@ -32,17 +32,6 @@ export type TechText = Array<{
   _key: string
 }>
 
-export type Person = {
-  _id: string
-  _type: 'person'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  firstName: string
-  lastName: string
-  website?: string
-}
-
 export type Teaching = {
   _id: string
   _type: 'teaching'
@@ -145,8 +134,19 @@ export type Thesis = {
   >
   type: Array<string>
   programme?: string
-  supervisors: Array<string>
-  student?: string
+  supervisors: Array<{
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    _key: string
+    [internalGroqTypeReferenceTo]?: 'person'
+  }>
+  student?: {
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: 'person'
+  }
   university?: {
     _ref: string
     _type: 'reference'
@@ -156,7 +156,13 @@ export type Thesis = {
   links?: ThesisLinkList
   defense: {
     date?: string
-    committee?: Array<string>
+    committee?: Array<{
+      _ref: string
+      _type: 'reference'
+      _weak?: boolean
+      _key: string
+      [internalGroqTypeReferenceTo]?: 'person'
+    }>
     score?: number
     cumlaude?: boolean
   }
@@ -171,6 +177,17 @@ export type Institution = {
   name: string
   acronym: string
   type: 'university' | 'researchGroup' | 'society' | 'agency'
+}
+
+export type Person = {
+  _id: string
+  _type: 'person'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  firstName: string
+  lastName: string
+  website?: string
 }
 
 export type TechnicalContribution = {
@@ -206,7 +223,13 @@ export type Publication = {
   title: string
   abstract: TechText
   date: string
-  authors: Array<string>
+  authors: Array<{
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    _key: string
+    [internalGroqTypeReferenceTo]?: 'person'
+  }>
   journal: string
   location: string
   doi: string
@@ -250,7 +273,13 @@ export type Education = {
   start: string
   end?: string
   thesis?: string
-  advisors?: Array<string>
+  advisors?: Array<{
+    _ref: string
+    _type: 'reference'
+    _weak?: boolean
+    _key: string
+    [internalGroqTypeReferenceTo]?: 'person'
+  }>
   programme?: string
   department?: Array<
     {
@@ -452,13 +481,13 @@ export type SanityAssetSourceData = {
 
 export type AllSanitySchemaTypes =
   | TechText
-  | Person
   | Teaching
   | Recognition
   | Talk
   | ThesisLinkList
   | Thesis
   | Institution
+  | Person
   | TechnicalContribution
   | PublicationLinkList
   | Publication

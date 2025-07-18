@@ -1,8 +1,9 @@
-import { CustomValidator, defineField, defineType } from 'sanity';
+import { CustomValidator, defineField, defineType, Reference } from 'sanity';
 import linkList from './linkList';
 import { nameVariants } from '../../project.config';
 import { Thesis } from '../sanity.types';
 import { validations } from '../internationalizedArray';
+import { apiVersion } from '../env';
 
 const defenseDateDependant: CustomValidator = (
     value,
@@ -56,13 +57,27 @@ export const thesis = defineType({
         defineField({
             name: 'supervisors',
             type: 'array',
-            of: [{ type: 'string' }],
-            initialValue: [nameVariants.doctorName],
-            validation: rule => rule.required(),
+            of: [{
+                type: 'reference',
+                to: [{ type: 'person' }],
+            }],
+            validation: rule => rule.required().custom<Reference[]>(async (value, context) => {
+                const ids = value?.map(s => s._ref);
+                const names = await context.getClient({ apiVersion }).fetch<string[]>(
+                    `*[_type == 'person' && _id in $ids]{
+                        'name': firstName + ' ' + lastName,
+                    }.name`,
+                    { ids },
+                );
+
+                return names.some(name => name === nameVariants.doctorName)
+                    || 'Required Cristian as supervisor.';
+            }),
         }),
         defineField({
             name: 'student',
-            type: 'string',
+            type: 'reference',
+            to: [{ type: 'person' }],
         }),
         defineField({
             name: 'university',
@@ -93,7 +108,10 @@ export const thesis = defineType({
                 defineField({
                     name: 'committee',
                     type: 'array',
-                    of: [{ type: 'string' }],
+                    of: [{
+                        type: 'reference',
+                        to: [{ type: 'person' }],
+                    }],
                     validation: rule => rule.custom(defenseDateDependant),
                     hidden: ({ parent }) => parent?.date === undefined,
                 }),
@@ -123,12 +141,6 @@ export const thesis = defineType({
             },
         }),
     ],
-    validation: rule => rule.custom((document: Thesis | undefined) => {
-        if (!document) return true;
-
-        return document.supervisors.some(supervisor => supervisor === nameVariants.doctorName)
-            || 'Required Cristian\'s doctor name as either supervisor or co-supervisor.';
-    }),
     preview: {
         select: {
             title: 'title',

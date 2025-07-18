@@ -38,11 +38,10 @@ export const education = defineType({
             name: 'advisors',
             title: 'Advisors',
             type: 'array',
-            of: [{ type: 'string' }],
-            options: {
-                sortable: false,
-                layout: 'tags',
-            },
+            of: [{
+                type: 'reference',
+                to: [{ type: 'person' }],
+            }],
         }),
         defineField({
             name: 'programme',
