@@ -1,15 +1,15 @@
 import { defineField, defineType } from 'sanity';
-import type { PublicationLinkList, SupervisedThesisLinkList } from '../sanity.types';
+import type { PublicationLinkList, ThesisLinkList } from '../sanity.types';
 import { BookIcon, ArchiveIcon, CodeIcon } from '@sanity/icons';
 
-type LinkList = PublicationLinkList | SupervisedThesisLinkList;
+type LinkList = PublicationLinkList | ThesisLinkList;
 
 const sourceOptionsList = {
     publication: [
         { title: 'Journal', value: 'journal' },
         { title: 'arXiv', value: 'arxiv' },
     ],
-    supervisedThesis: [
+    thesis: [
         { title: 'Manuscript', value: 'manuscript' },
         { title: 'Code', value: 'code' },
     ],

@@ -7,7 +7,7 @@ import type {
     TechnicalContribution,
     Teaching,
     Experience,
-    SupervisedThesis,
+    Thesis,
 } from '../../sanity.types';
 
 import type { PortableTextBlock } from '@portabletext/types';
@@ -20,6 +20,11 @@ export type CTechnicalContribution = Omit<TechnicalContribution, 'description'> 
     description: PortableTextBlock[];
 }
 
+export type CThesis = Thesis & {
+    defenseDate: string;
+    type: string;
+}
+
 export type CvSections = {
     about: CAbout;
     education: Education[];
@@ -27,7 +32,7 @@ export type CvSections = {
     contributedTalks: Talk[];
     invitedTalks: Talk[];
     technicalContributions: CTechnicalContribution[];
-    supervisedTheses: SupervisedThesis[];
+    theses: CThesis[];
     teachingExperience: Teaching[];
     recognitions: Recognition[];
     experience: Experience[];

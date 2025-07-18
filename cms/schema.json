@@ -570,7 +570,7 @@
     }
   },
   {
-    "name": "supervisedThesisLinkList",
+    "name": "thesisLinkList",
     "type": "type",
     "value": {
       "type": "array",
@@ -624,7 +624,7 @@
     }
   },
   {
-    "name": "supervisedThesis",
+    "name": "thesis",
     "type": "document",
     "attributes": {
       "_id": {
@@ -637,7 +637,7 @@
         "type": "objectAttribute",
         "value": {
           "type": "string",
-          "value": "supervisedThesis"
+          "value": "thesis"
         }
       },
       "_createdAt": {
@@ -687,10 +687,13 @@
         },
         "optional": false
       },
-      "student": {
+      "type": {
         "type": "objectAttribute",
         "value": {
-          "type": "string"
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
         },
         "optional": false
       },
@@ -711,52 +714,10 @@
         },
         "optional": false
       },
-      "cosupervisors": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "array",
-          "of": {
-            "type": "string"
-          }
-        },
-        "optional": true
-      },
-      "committee": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "array",
-          "of": {
-            "type": "string"
-          }
-        },
-        "optional": false
-      },
-      "defenseDate": {
+      "student": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
-        },
-        "optional": false
-      },
-      "score": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "number"
-        },
-        "optional": false
-      },
-      "cumlaude": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "boolean"
-        },
-        "optional": false
-      },
-      "links": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "inline",
-          "name": "supervisedThesisLinkList"
         },
         "optional": true
       },
@@ -788,26 +749,53 @@
           },
           "dereferencesTo": "institution"
         },
-        "optional": false
+        "optional": true
       },
-      "type": {
+      "links": {
         "type": "objectAttribute",
         "value": {
-          "type": "union",
-          "of": [
-            {
-              "type": "string",
-              "value": "phd"
+          "type": "inline",
+          "name": "thesisLinkList"
+        },
+        "optional": true
+      },
+      "defense": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "date": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
             },
-            {
-              "type": "string",
-              "value": "msc"
+            "committee": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "string"
+                }
+              },
+              "optional": true
             },
-            {
-              "type": "string",
-              "value": "bsc"
+            "score": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "cumlaude": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "boolean"
+              },
+              "optional": true
             }
-          ]
+          }
         },
         "optional": false
       }

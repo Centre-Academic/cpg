@@ -71,13 +71,12 @@ export default {
         'description': description[_key == $language][0].value,
         url,
     }`,
-    supervisedTheses: `*[_type == 'supervisedThesis']|order(defenseDate desc){
+    theses: `*[_type == 'thesis' && defined(defense.date)]|order(defense.date desc){
         title,
         student,
-        defenseDate,
+        'defenseDate': defense.date,
         supervisors,
-        cosupervisors,
-        type,
+        'type': type[0],
         'university': university->name + ' (' + university->acronym + ')',
     }`,
     teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
