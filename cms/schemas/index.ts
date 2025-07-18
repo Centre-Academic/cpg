@@ -9,6 +9,7 @@ import { talk } from './talk';
 import { recognition } from './recognition';
 import { teaching } from './teaching';
 import { institution } from './institution';
+import { person } from './person';
 import { techText } from './techText';
 
 export const schemaTypes = [
@@ -25,5 +26,6 @@ export const schemaTypes = [
     recognition,
     teaching,
     institution,
+    person,
     techText,
 ];

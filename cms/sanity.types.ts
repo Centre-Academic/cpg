@@ -32,6 +32,17 @@ export type TechText = Array<{
   _key: string
 }>
 
+export type Person = {
+  _id: string
+  _type: 'person'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  firstName: string
+  lastName: string
+  website?: string
+}
+
 export type Teaching = {
   _id: string
   _type: 'teaching'
@@ -441,6 +452,7 @@ export type SanityAssetSourceData = {
 
 export type AllSanitySchemaTypes =
   | TechText
+  | Person
   | Teaching
   | Recognition
   | Talk
