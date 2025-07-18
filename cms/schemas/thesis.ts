@@ -4,10 +4,15 @@ import { nameVariants } from '../../project.config';
 import { Thesis } from '../sanity.types';
 import { validations } from '../internationalizedArray';
 
-const defenseRequiredField: CustomValidator = (
+const defenseDateDependant: CustomValidator = (
     value,
     { parent },
 ) => value !== undefined || !(parent as Thesis['defense']).date || 'Required field';
+
+const studentDependant: CustomValidator = (
+    value,
+    { document },
+) => value !== undefined || !document?.student || 'Required field';
 
 export const thesisLinkList = linkList('thesis');
 
@@ -63,10 +68,8 @@ export const thesis = defineType({
             name: 'university',
             type: 'reference',
             to: [{ type: 'institution' }],
-            validation: rule => rule.custom(
-                (value, { document }) => !!value || !document?.student || 'Required field',
-            ),
-            hidden: ({ document }) => !document?.student,
+            validation: rule => rule.custom(studentDependant),
+            hidden: ({ document }) => document?.student === undefined,
         }),
         defineField({
             name: 'links',
@@ -91,26 +94,27 @@ export const thesis = defineType({
                     name: 'committee',
                     type: 'array',
                     of: [{ type: 'string' }],
-                    validation: rule => rule.custom(defenseRequiredField),
-                    hidden: ({ parent }) => !parent?.date,
+                    validation: rule => rule.custom(defenseDateDependant),
+                    hidden: ({ parent }) => parent?.date === undefined,
                 }),
                 defineField({
                     name: 'score',
                     type: 'number',
-                    validation: rule => rule.custom(defenseRequiredField).precision(2).min(0).max(10),
-                    hidden: ({ parent }) => !parent?.date,
+                    validation: rule => rule.custom(defenseDateDependant).precision(2).min(0).max(10),
+                    hidden: ({ parent }) => parent?.date === undefined,
                     fieldset: 'score',
                 }),
                 defineField({
                     name: 'cumlaude',
                     title: 'Cum Laude',
                     type: 'boolean',
-                    validation: rule => rule.custom(defenseRequiredField),
-                    hidden: ({ parent }) => !parent?.date,
+                    validation: rule => rule.custom(defenseDateDependant),
+                    hidden: ({ parent }) => parent?.date === undefined,
                     fieldset: 'score',
                 }),
             ],
             validation: rule => rule.required(),
+            hidden: ({ document }) => document?.student === undefined,
             preview: {
                 select: {
                     title: 'date',
