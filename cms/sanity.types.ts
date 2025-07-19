@@ -138,6 +138,7 @@ export type Thesis = {
       _key: string
     } & InternationalizedArrayStringValue
   >
+  studentProfile: string
   supervisors: Array<{
     _ref: string
     _type: 'reference'

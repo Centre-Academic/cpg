@@ -51,6 +51,12 @@ export const thesis = defineType({
             ),
         }),
         defineField({
+            name: 'studentProfile',
+            title: 'Student profile',
+            type: 'string',
+            validation: rule => rule.required(),
+        }),
+        defineField({
             name: 'programme',
             type: 'internationalizedArrayString',
         }),

@@ -697,6 +697,13 @@
         },
         "optional": false
       },
+      "studentProfile": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
       "programme": {
         "type": "objectAttribute",
         "value": {
