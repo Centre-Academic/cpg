@@ -28,7 +28,9 @@ export const useSupervisedThesesStore = defineStore('supervisedTheses', () => {
             student,
             'abstract': abstract[_key == $languageCode][0].value,
             'defenseDate': defense.date,
-            supervisors,
+            'supervisors': supervisors[]->{
+                'name': firstName + ' ' + lastName,
+            }.name,
             'university': university->name + ' (' + university->acronym + ')',
             'type': type[0],
             links,
