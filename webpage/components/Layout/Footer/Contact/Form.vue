@@ -1,0 +1,61 @@
+<script setup lang="ts">
+import type { FormSubmitEvent } from '@nuxt/ui';
+import { object, string } from 'yup';
+
+const { t } = useI18n();
+
+const state = defineModel<EmailState>({ required: true });
+const mail = useMail();
+
+const schema = object({
+    address: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
+    subject: string().required(t('form.requiredField')),
+    body: string().required(t('form.requiredField')),
+});
+
+async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
+    try {
+        await mail.send({
+            replyTo: event.data.address,
+            subject: event.data.subject,
+            text: event.data.body,
+        });
+
+        state.value = {
+            address: '',
+            subject: '',
+            body: '',
+            error: false,
+        };
+    } catch (e) {
+        // manage error
+        state.value.error = true;
+    }
+}
+</script>
+
+<template>
+    <UForm
+        :schema="schema"
+        :state="state"
+        @submit="manageEmailSending"
+        class="flex flex-col gap-4"
+    >
+        <UFormField :label="t('form.address')" name="address" required>
+            <UInput v-model="state.address" class="w-full" />
+        </UFormField>
+
+        <UFormField :label="t('form.subject')" name="subject" required>
+            <UInput v-model="state.subject" type="text" class="w-full" />
+        </UFormField>
+
+        <UFormField :label="t('form.body')" name="body" required>
+            <UTextarea v-model="state.body" class="w-full" />
+        </UFormField>
+
+        <UButton type="submit" class="self-end">
+            {{ t('form.submit') }}
+        </UButton>
+    </UForm>
+</template>
+
