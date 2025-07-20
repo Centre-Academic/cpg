@@ -158,7 +158,7 @@ export type Thesis = {
     [internalGroqTypeReferenceTo]?: 'institution'
   }
   links?: ThesisLinkList
-  defense: {
+  defense?: {
     date?: string
     committee?: Array<{
       _ref: string

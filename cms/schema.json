@@ -903,7 +903,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       }
     }
   },
