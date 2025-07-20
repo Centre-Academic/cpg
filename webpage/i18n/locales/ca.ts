@@ -12,6 +12,10 @@ export default {
             name: 'divulgació científica',
             title: '@.capitalize:section.scientificDissemination.name',
         },
+        thesisOffer: {
+            name: 'oferta de tesis',
+            title: '@.capitalize:section.thesisOffer.name',
+        },
         supervisedTheses: {
             name: 'tesis supervisades',
             title: '@.capitalize:section.supervisedTheses.name',
@@ -46,6 +50,8 @@ export default {
         phdThesis: 'Tesi doctoral',
         mscThesis: 'Treball final de màster',
         bscThesis: 'Treball final de grau',
+        aimedAt: 'Dirida a',
+        noThesisOffer: '',
     },
     page: {
         home: {
@@ -58,6 +64,9 @@ export default {
             description: '',
         },
         scientificDissemination: {
+            description: '',
+        },
+        thesisOffer: {
             description: '',
         },
         supervisedTheses: {

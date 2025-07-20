@@ -13,6 +13,7 @@ const icons = {
     code: 'hugeicons:source-code',
     crew: 'codicon:organization',
     envelope: 'lucide:mail',
+    folder: 'lucide:folder-open',
     glasses: 'lucide:glasses',
     home: 'lucide:house',
     languageSwitcher: 'clarity:language-solid',
@@ -60,6 +61,11 @@ export default defineAppConfig({
                 name: 'scientificDissemination',
                 icon: icons.speech,
                 kind: 'talks',
+            },
+            {
+                name: 'thesisOffer',
+                icon: icons.folder,
+                kind: 'theses',
             },
             {
                 name: 'supervisedTheses',

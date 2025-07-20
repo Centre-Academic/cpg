@@ -12,6 +12,10 @@ export default {
             name: 'scientific dissemination',
             title: '@.capitalize:section.scientificDissemination.name',
         },
+        thesisOffer: {
+            name: 'thesis offer',
+            title: '@.capitalize:section.thesisOffer.name',
+        },
         supervisedTheses: {
             name: 'supervised theses',
             title: '@.capitalize:section.supervisedTheses.name',
@@ -46,6 +50,8 @@ export default {
         phdThesis: 'PhD thesis',
         mscThesis: 'Master thesis',
         bscThesis: 'Bachelor thesis',
+        aimedAt: 'Aimed at',
+        noThesisOffer: '',
     },
     page: {
         home: {
@@ -58,6 +64,9 @@ export default {
             description: '',
         },
         scientificDissemination: {
+            description: '',
+        },
+        thesisOffer: {
             description: '',
         },
         supervisedTheses: {

@@ -60,14 +60,14 @@ export type Course = {
     plainText?: string;
 };
 
-export type SupervisedThesis = {
+export type Thesis = {
     title: string;
     abstract: PortableTextBlock[];
+    studentProfile: string;
     student: string;
     supervisors: string[];
-    cosupervisors?: string[];
     defenseDate: string;
-    type: 'phd'| 'msc'| 'bsc';
+    type: ('phd' | 'msc' | 'bsc')[];
     university: string;
     links?: {
         source: string;
@@ -75,6 +75,12 @@ export type SupervisedThesis = {
     }[];
     plainText?: string;
 };
+
+export type SupervisedThesis = Thesis & {
+    type: 'phd' | 'msc' | 'bsc';
+};
+
+export type ThesisOffer = Thesis;
 
 type Semester = Course[];
 
