@@ -1,7 +1,7 @@
 
 export type Tenant = 'root' | 'about';
 
-export type Section = 'publications' | 'technicalContributions' | 'scientificDissemination' | 'supervisedTheses' | 'teaching';
+export type Section = 'publications' | 'technicalContributions' | 'scientificDissemination' | 'supervisedTheses' | 'teaching' | undefined;
 
 export type NameVariants = {
     firstName: string;

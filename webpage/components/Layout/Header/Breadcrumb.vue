@@ -9,7 +9,7 @@ const section = useState<Section>('section');
 <template>
     <div class="flex flex-row gap-1 items-center font-semibold text-primary-500">
         <UButton
-            :title="t('section.home.title')"
+            :title="t('message.home')"
             :icon="icons.home"
             variant="ghost"
             :to="localePath('/')"

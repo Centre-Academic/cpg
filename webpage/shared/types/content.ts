@@ -66,7 +66,6 @@ export type SupervisedThesis = {
     student: string;
     supervisors: string[];
     cosupervisors?: string[];
-    allSupervisrosWithoutMe: string[];
     defenseDate: string;
     type: 'phd'| 'msc'| 'bsc';
     university: string;

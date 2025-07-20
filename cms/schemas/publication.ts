@@ -1,5 +1,7 @@
-import { defineField, defineType } from 'sanity';
+import { defineField, defineType, Reference } from 'sanity';
 import linkList from './linkList';
+import { apiVersion } from '../env';
+import { nameVariants } from '../../project.config';
 
 export const publicationLinkList = linkList('publication');
 
@@ -30,12 +32,22 @@ export const publication = defineType({
             name: 'authors',
             title: 'Authors',
             type: 'array',
-            of: [{ type: 'string' }],
-            options: {
-                sortable: false,
-                layout: 'tags',
-            },
-            validation: rule => rule.required(),
+            of: [{
+                type: 'reference',
+                to: [{ type: 'person' }],
+            }],
+            validation: rule => rule.required().custom<Reference[]>(async (value, context) => {
+                const ids = value?.map(s => s._ref);
+                const names = await context.getClient({ apiVersion }).fetch<string[]>(
+                    `*[_type == 'person' && _id in $ids]{
+                        'name': firstName + ' ' + lastName,
+                    }.name`,
+                    { ids },
+                );
+
+                return names.some(name => name === nameVariants.doctorName)
+                    || 'Required Cristian as supervisor.';
+            }),
         }),
         defineField({
             name: 'journal',

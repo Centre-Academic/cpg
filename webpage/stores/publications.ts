@@ -24,7 +24,9 @@ export const usePublicationsStore = defineStore('publications', () => {
         const { data } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc)${partial} {
             title,
             abstract,
-            authors,
+            'authors': authors[]->{
+                'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
+            }.name,
             date,
             type,
             links,

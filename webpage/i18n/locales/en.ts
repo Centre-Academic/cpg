@@ -23,6 +23,7 @@ export default {
     },
     message: {
         viewAll: 'View all {elements}',
+        home: 'Home',
         publications: 'publications',
         contributions: 'contributions',
         talks: 'talks',
@@ -63,7 +64,6 @@ export default {
     },
     page: {
         home: {
-            title: 'Home - {name}',
             description: '',
         },
         publications: {

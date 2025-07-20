@@ -22,14 +22,18 @@ export default {
         start,
         end,
         thesis,
-        advisors,
+        'advisors': advisors[]->{
+            'name': firstName + ' ' + lastName,
+        }.name,
         programme,
         'department': department[_key == $language][0].value,
         university,
     }`,
     publications: `*[_type == 'publication']|order(date desc){
         type,
-        authors,
+        'authors': authors[]->{
+            'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
+        }.name,
         date,
         title,
         journal,
@@ -71,13 +75,14 @@ export default {
         'description': description[_key == $language][0].value,
         url,
     }`,
-    supervisedTheses: `*[_type == 'supervisedThesis']|order(defenseDate desc){
+    theses: `*[_type == 'thesis' && defined(defense.date)]|order(defense.date desc){
         title,
-        student,
-        defenseDate,
-        supervisors,
-        cosupervisors,
-        type,
+        'student': student->firstName + ' ' + student->lastName,
+        'defenseDate': defense.date,
+        'supervisors': supervisors[]->{
+            'name': firstName + ' ' + lastName,
+        }.name,
+        'type': type[0],
         'university': university->name + ' (' + university->acronym + ')',
     }`,
     teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
