@@ -52,7 +52,7 @@ export const thesis = defineType({
         }),
         defineField({
             name: 'programme',
-            type: 'string',
+            type: 'internationalizedArrayString',
         }),
         defineField({
             name: 'supervisors',
