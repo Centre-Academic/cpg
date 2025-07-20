@@ -63,12 +63,11 @@ export type Course = {
 export type Thesis = {
     title: string;
     abstract: PortableTextBlock[];
-    studentProfile: string;
-    student: string;
+    studentProfile?: string;
     supervisors: string[];
-    defenseDate: string;
+    defenseDate?: string;
     type: ('phd' | 'msc' | 'bsc')[];
-    university: string;
+    university?: string;
     links?: {
         source: string;
         url: string;

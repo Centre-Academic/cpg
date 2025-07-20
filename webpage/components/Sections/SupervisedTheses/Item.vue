@@ -50,7 +50,7 @@ async function dayjsLocale(locale: string) {
                     <template v-if="supervisorsWithoutMe.length > 0">
                         {{ t('message.cosupervisedWith', { supervisors: commaSeparatedSupervisors }) }}
                     </template>
-                    <template v-if="supervisorsWithoutMe.length > 0 && !!university">,</template>
+                    <template v-if="supervisorsWithoutMe.length > 0 && !!university">, </template>
                     <span class="italic">{{ university }}</span>
                 </div>
             </div>
