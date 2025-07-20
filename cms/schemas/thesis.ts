@@ -62,7 +62,7 @@ export const thesis = defineType({
                 to: [{ type: 'person' }],
             }],
             validation: rule => rule.required().custom<Reference[]>(async (value, context) => {
-                const ids = value?.map(s => s._ref);
+                const ids = value?.map(s => s._ref) || [];
                 const names = await context.getClient({ apiVersion }).fetch<string[]>(
                     `*[_type == 'person' && _id in $ids]{
                         'name': firstName + ' ' + lastName,
