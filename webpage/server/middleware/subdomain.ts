@@ -1,4 +1,4 @@
-import { domain } from '@/env';
+import { domain } from '../../env';
 
 export default defineEventHandler((event) => {
     const hostname = getRequestURL(event).hostname;

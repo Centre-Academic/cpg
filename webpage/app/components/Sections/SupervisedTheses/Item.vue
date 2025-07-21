@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SupervisedThesis } from '@/shared/types/content';
+import type { SupervisedThesis } from '#shared/types/content';
 
 const { supervisors } = defineProps<SupervisedThesis>();
 
