@@ -137,7 +137,6 @@ export const thesis = defineType({
                     fieldset: 'score',
                 }),
             ],
-            validation: rule => rule.custom(studentDependant),
             hidden: ({ document }) => document?.student === undefined,
             preview: {
                 select: {
