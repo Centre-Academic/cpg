@@ -28,10 +28,24 @@ export default defineNuxtConfig({
         '@nuxtjs/i18n',
         '@nuxt/test-utils/module',
         '@pinia/nuxt',
+        'nuxt-mail',
     ],
     runtimeConfig: {
         sanity: {
             token,
+        },
+        mail: {
+            message: {
+                to: process.env.NUXT_MAIL_MESSAGE_TO,
+            },
+            smtp: {
+                host: 'smtp.gmail.com',
+                port: 587,
+                auth: {
+                    user: process.env.NUXT_MAIL_SMTP_AUTH_USER,
+                    pass: process.env.NUXT_MAIL_SMTP_AUTH_PASS,
+                },
+            },
         },
     },
     sanity: {

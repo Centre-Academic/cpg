@@ -56,6 +56,21 @@ export default {
         aimedAt: 'Dirida a estudiants de',
         apply: 'M\'interessa',
         noThesisOffer: '',
+        labelEmail: 'Contacta\'m',
+        contactEmailOkHeading: 'Enviat!',
+        contactEmailOkText: 'Em posaré en contacte amb tu el més aviat possible.',
+        contactEmailKoHeading: 'Error...',
+        contactEmailKoText: 'La plataforma està sofrint algun problema. L\'arreglarem el més aviat possible.',
+        close: 'Tanca',
+    },
+    form: {
+        title: 'Formulari de contacte',
+        address: 'Correu electrònic',
+        subject: 'Assumpte',
+        body: 'Missatge',
+        invalidEmail: 'Email no vàlid',
+        requiredField: 'Camp obligatori',
+        submit: 'Envia',
     },
     page: {
         home: {

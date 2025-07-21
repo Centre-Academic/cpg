@@ -56,6 +56,21 @@ export default {
         aimedAt: 'Target students',
         apply: 'Apply',
         noThesisOffer: '',
+        labelEmail: 'Email me',
+        contactEmailOkHeading: 'Success!',
+        contactEmailOkText: 'I will contact you as soon as possible.',
+        contactEmailKoHeading: 'Error...',
+        contactEmailKoText: 'The platform is experiencing some issues. We will fix it as soon as possible.',
+        close: 'Close',
+    },
+    form: {
+        title: 'Contact form',
+        address: 'Email',
+        subject: 'Subject',
+        body: 'Body',
+        invalidEmail: 'Invalid email',
+        requiredField: 'Required field',
+        submit: 'Submit',
     },
     page: {
         home: {

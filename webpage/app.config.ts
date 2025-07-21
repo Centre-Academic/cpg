@@ -10,6 +10,7 @@ const icons = {
     brandTwitter: 'entypo-social:twitter',
     chevronRight: 'lucide:chevron-right',
     chevronsRight: 'lucide:chevrons-right',
+    close: 'i-lucide-x',
     code: 'hugeicons:source-code',
     crew: 'codicon:organization',
     envelope: 'lucide:mail',
