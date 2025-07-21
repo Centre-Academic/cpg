@@ -50,7 +50,11 @@ export default {
         phdThesis: 'Tesi doctoral',
         mscThesis: 'Treball final de màster',
         bscThesis: 'Treball final de grau',
-        aimedAt: 'Dirida a',
+        phd: 'doctorat',
+        msc: 'màster',
+        bsc: 'grau',
+        aimedAt: 'Dirida a estudiants de',
+        apply: 'M\'interessa',
         noThesisOffer: '',
     },
     page: {

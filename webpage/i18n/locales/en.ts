@@ -50,7 +50,11 @@ export default {
         phdThesis: 'PhD thesis',
         mscThesis: 'Master thesis',
         bscThesis: 'Bachelor thesis',
-        aimedAt: 'Aimed at',
+        phd: 'PhD',
+        msc: 'MSc',
+        bsc: 'BSc',
+        aimedAt: 'Target students',
+        apply: 'Apply',
         noThesisOffer: '',
     },
     page: {

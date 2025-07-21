@@ -3,26 +3,11 @@ import type { ThesisOffer } from '@/shared/types/content';
 
 const { supervisors } = defineProps<ThesisOffer>();
 
-const dayjs = useDayjs();
-const { t, locale } = useI18n();
-dayjsLocale(locale.value);
+const { t } = useI18n();
 const { doctorName } = useNameVariants();
 
 const supervisorsWithoutMe = computed(() => supervisors.filter(s => s !== doctorName));
 const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join(', ').replace('/, ([^,]*$)/', ` ${t('message.and')} `));
-
-async function dayjsLocale(locale: string) {
-    switch (locale) {
-        case 'en':
-            await import('dayjs/locale/en');
-            break;
-        case 'ca':
-            await import('dayjs/locale/ca');
-            break;
-    }
-
-    dayjs.locale(locale);
-}
 </script>
 
 <template>
@@ -55,15 +40,26 @@ async function dayjsLocale(locale: string) {
             </template>
         </UCollapsible>
 
-        <div class="flex flex-row justify-end items-end gap-2">
-            <span class="italic text-sm">{{ t('message.aimedAt') }}:</span>
+        <div class="flex flex-row justify-end items-center gap-2">
+            <span class="text-sm">{{ t('message.aimedAt') }}:</span>
             <UBadge
                 v-for="(type, index) in type"
                 :key="index"
                 size="md"
                 variant="soft"
-                class="rounded-full order-last"
-            >{{ t(`message.${type}Thesis`) }}</UBadge>
+                class="rounded-full"
+            >{{ t(`message.${type}`) }}</UBadge>
+            <UModal>
+                <UButton
+                    size="xs"
+                    class="rounded-full cursor-pointer"
+                    :label="t('message.apply')"
+                />
+
+                <template #content>
+
+                </template>
+            </UModal>
         </div>
     </UCard>
 </template>
