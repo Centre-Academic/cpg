@@ -19,6 +19,8 @@ defineI18nRoute({
 
         <HomeScientificDissemination />
 
+        <HomeThesisOffer />
+
         <HomeSupervisedTheses />
 
         <HomeTeaching />

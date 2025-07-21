@@ -13,7 +13,6 @@ export const useSupervisedThesesStore = defineStore('supervisedTheses', () => {
                 ...supervisedThesis,
                 plainText: [
                     supervisedThesis.title,
-                    supervisedThesis.student,
                     toPlainText(supervisedThesis.abstract),
                     supervisedThesis.defenseDate,
                     supervisedThesis.supervisors.join(' '),
@@ -25,7 +24,6 @@ export const useSupervisedThesesStore = defineStore('supervisedTheses', () => {
 
         const { data } = await useSanityQuery<SupervisedThesis[]>(groq`*[_type == 'thesis' && defined(defense.date)] | order(defense.date desc)${partial} {
             title,
-            student,
             'abstract': abstract[_key == $languageCode][0].value,
             'defenseDate': defense.date,
             'supervisors': supervisors[]->{

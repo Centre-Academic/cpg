@@ -12,6 +12,10 @@ export default {
             name: 'scientific dissemination',
             title: '@.capitalize:section.scientificDissemination.name',
         },
+        thesisOffer: {
+            name: 'thesis offer',
+            title: '@.capitalize:section.thesisOffer.name',
+        },
         supervisedTheses: {
             name: 'supervised theses',
             title: '@.capitalize:section.supervisedTheses.name',
@@ -46,6 +50,12 @@ export default {
         phdThesis: 'PhD thesis',
         mscThesis: 'Master thesis',
         bscThesis: 'Bachelor thesis',
+        phd: 'PhD',
+        msc: 'MSc',
+        bsc: 'BSc',
+        aimedAt: 'Target students',
+        apply: 'Apply',
+        noThesisOffer: '',
         labelEmail: 'Email me',
         contactEmailOkHeading: 'Success!',
         contactEmailOkText: 'I will contact you as soon as possible.',
@@ -73,6 +83,9 @@ export default {
             description: '',
         },
         scientificDissemination: {
+            description: '',
+        },
+        thesisOffer: {
             description: '',
         },
         supervisedTheses: {

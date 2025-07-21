@@ -133,6 +133,11 @@ export type Thesis = {
     } & InternationalizedArrayTechTextValue
   >
   type: Array<string>
+  studentProfile: Array<
+    {
+      _key: string
+    } & InternationalizedArrayStringValue
+  >
   programme?: Array<
     {
       _key: string

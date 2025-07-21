@@ -8,7 +8,7 @@ import { apiVersion } from '../env';
 const defenseDateDependant: CustomValidator = (
     value,
     { parent },
-) => value !== undefined || !(parent as Thesis['defense']).date || 'Required field';
+) => value !== undefined || !(parent as Thesis['defense'])?.date || 'Required field';
 
 const studentDependant: CustomValidator = (
     value,
@@ -49,6 +49,12 @@ export const thesis = defineType({
             validation: rule => rule.required().custom(
                 (value, { document }) => !document?.student || value?.length === 1 || 'The project must be of a single type.',
             ),
+        }),
+        defineField({
+            name: 'studentProfile',
+            title: 'Student profile',
+            type: 'internationalizedArrayString',
+            validation: rule => rule.required(),
         }),
         defineField({
             name: 'programme',
@@ -131,7 +137,6 @@ export const thesis = defineType({
                     fieldset: 'score',
                 }),
             ],
-            validation: rule => rule.custom(studentDependant),
             hidden: ({ document }) => document?.student === undefined,
             preview: {
                 select: {

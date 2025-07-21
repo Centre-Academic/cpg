@@ -12,6 +12,9 @@ export default {
         scientificDissemination: {
             title: '@:section.scientificDissemination.title - {name}',
         },
+        thesisOffer: {
+            title: '@:section.thesisOffer.title - {name}',
+        },
         supervisedTheses: {
             title: '@:section.supervisedTheses.title - {name}',
         },
