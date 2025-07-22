@@ -11,6 +11,11 @@ const title = computed(() => t(`page.${section.value || 'home'}.title`, { name: 
 const description = computed(() => t(`page.${section.value || 'home'}.description`));
 
 useHead(head);
+useHead({
+    bodyAttrs: {
+        class: 'bg-neutral-300',
+    },
+});
 useSeoMeta({
     title,
     description,
