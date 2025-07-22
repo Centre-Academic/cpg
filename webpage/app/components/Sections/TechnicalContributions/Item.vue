@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TechnicalContribution } from '@/shared/types/content';
+import type { TechnicalContribution } from '#shared/types/content';
 
 defineProps<TechnicalContribution>();
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Course } from '@/shared/types/content';
+import type { Course } from '#shared/types/content';
 
 defineProps<Course>();
 const { t, } = useI18n();

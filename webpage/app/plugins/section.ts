@@ -1,6 +1,7 @@
 export default defineNuxtPlugin(() => {
     const section = useState<Section>('section');
     const { root } = useAppConfig();
+
     const { name } = useRoute();
 
     if (!name) return;

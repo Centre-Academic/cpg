@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ThesisOffer } from '@/shared/types/content';
+import type { ThesisOffer } from '#shared/types/content';
 
 const { supervisors } = defineProps<ThesisOffer>();
 
