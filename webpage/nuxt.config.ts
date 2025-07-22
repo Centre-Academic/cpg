@@ -10,6 +10,9 @@ export default defineNuxtConfig({
     devtools: { enabled: true },
     app: {
         head: {
+            bodyAttrs: {
+                class: 'bg-neutral-300',
+            },
             link: [
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
             ],
