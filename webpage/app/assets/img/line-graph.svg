@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid" width="1600" height="900">
+    <defs>
+        <filter id="blur">
+            <feGaussianBlur stdDeviation="0" />
+        </filter>
+
+        <style>
+            :root {
+                --color-neutral-500: oklch(55.4% 0.046 257.417)
+            }
+        </style>
+    </defs>
+    <!-- <rect width="1600" height="900" fill="aqua" /> -->
+    <path d="
+        M 0 600 L 1000 600 L 1020 550 L 1040 660 L 1060 200 L 1080 600 L 1140 600 L 1160 800 L 1180 450 L 1200 660 L 1220 600 L 1600 600
+    " stroke="var(--color-neutral-500)" stroke-width="5px" stroke-linejoin="round" fill="none" filter="url(#blur)" />
+</svg>
