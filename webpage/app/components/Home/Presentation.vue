@@ -25,7 +25,7 @@ await callOnce('about', async () => {
 <template>
     <div class="grid grid-cols-1 md:grid-cols-2 pt-12 md:pt-24">
         <div>
-            <img src="@/assets/man-with-dog.png" class="mx-auto" />
+            <img src="@/assets/img/man-with-dog.png" class="mx-auto" />
         </div>
         <div class="flex flex-col gap-5 md:text-right md:order-first">
             <h3 class="flex flex-col">
