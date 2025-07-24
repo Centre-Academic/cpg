@@ -7,7 +7,7 @@ const { courses } = storeToRefs(store);
 </script>
 
 <template>
-    <HomeSharedSection name="teaching">
+    <HomeSharedSection name="teaching" v-if="!!courses">
         <div
             v-if="courses && courses.length > 0"
             class="flex flex-col gap-4"

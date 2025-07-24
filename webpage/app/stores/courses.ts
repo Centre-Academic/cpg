@@ -25,7 +25,7 @@ export const useCoursesStore = defineStore('courses', () => {
             })),
         };
 
-        const { data } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'${filter}]${order} {
+        const { data, error } = await useSanityQuery<Course[]>(groq`*[_type == 'teaching'${filter}]${order} {
             academicYear,
             semester,
             'subject': subject[_key == $languageCode][0].value,
@@ -36,9 +36,13 @@ export const useCoursesStore = defineStore('courses', () => {
             languageCode: useI18n().locale,
         }, options);
 
-        if (!data.value) throw Error('Failed on getting courses.');
-
-        courses.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `teaching` query.');
+        } else {
+            courses.value = data.value;
+        }
     }
 
     return {

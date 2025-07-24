@@ -6,7 +6,7 @@ const { publications } = storeToRefs(store);
 </script>
 
 <template>
-    <HomeSharedSection name="publications">
+    <HomeSharedSection name="publications" v-if="!!publications">
         <div class="flex flex-col gap-4">
             <SectionsPublicationsItem
                 v-for="(publication, index) in publications?.slice(0, n)"

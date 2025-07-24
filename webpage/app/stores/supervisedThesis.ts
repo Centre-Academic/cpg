@@ -22,7 +22,7 @@ export const useSupervisedThesesStore = defineStore('supervisedTheses', () => {
             })),
         };
 
-        const { data } = await useSanityQuery<SupervisedThesis[]>(groq`*[_type == 'thesis' && defined(defense.date)] | order(defense.date desc)${partial} {
+        const { data, error } = await useSanityQuery<SupervisedThesis[]>(groq`*[_type == 'thesis' && defined(defense.date)] | order(defense.date desc)${partial} {
             title,
             'abstract': abstract[_key == $languageCode][0].value,
             'defenseDate': defense.date,
@@ -36,9 +36,13 @@ export const useSupervisedThesesStore = defineStore('supervisedTheses', () => {
             languageCode: useI18n().locale,
         }, options);
 
-        if (!data.value) throw Error('Failed on getting supervised theses.');
-
-        supervisedTheses.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `thesis` query.');
+        } else {
+            supervisedTheses.value = data.value;
+        }
     }
 
     return {

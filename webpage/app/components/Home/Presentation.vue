@@ -6,15 +6,19 @@ const { firstName, lastName } = useNameVariants();
 const about = useState<About>('about');
 
 await callOnce('about', async () => {
-    const { data } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
+    const { data, error } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
         overview,
     }`, {
         languageCode: locale,
     });
 
-    if (!data.value) throw Error();
-
-    about.value = data.value;
+    if (error.value) {
+        console.error(error.value);
+    } else if (!data.value) {
+        console.warn('Empty data returned on `about` query.');
+    } else {
+        about.value = data.value;
+    }
 });
 </script>
 

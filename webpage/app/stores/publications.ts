@@ -21,7 +21,7 @@ export const usePublicationsStore = defineStore('publications', () => {
             })),
         };
 
-        const { data } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc)${partial} {
+        const { data, error } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc)${partial} {
             title,
             abstract,
             'authors': authors[]->{
@@ -32,9 +32,13 @@ export const usePublicationsStore = defineStore('publications', () => {
             links,
         }`, {}, options);
 
-        if (!data.value) throw Error('Failed on getting publications.');
-
-        publications.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `publications` query.');
+        } else {
+            publications.value = data.value;
+        }
     }
 
     return {

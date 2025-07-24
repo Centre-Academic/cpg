@@ -21,7 +21,7 @@ export const useThesisOfferStore = defineStore('thesisOffer', () => {
             })),
         };
 
-        const { data } = await useSanityQuery<ThesisOffer[]>(groq`*[_type == 'thesis' && !defined(student)] ${partial} {
+        const { data, error } = await useSanityQuery<ThesisOffer[]>(groq`*[_type == 'thesis' && !defined(student)] ${partial} {
             title,
             'abstract': abstract[_key == $languageCode][0].value,
             'supervisors': supervisors[]->{
@@ -33,9 +33,13 @@ export const useThesisOfferStore = defineStore('thesisOffer', () => {
             languageCode: useI18n().locale,
         }, options);
 
-        if (!data.value) throw Error('Failed on getting thesis offer.');
-
-        thesisOffer.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `thesis` query.');
+        } else {
+            thesisOffer.value = data.value;
+        }
     }
 
     return {

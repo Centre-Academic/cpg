@@ -18,7 +18,7 @@ export const useTechnicalContributionsStore = defineStore('technicalContribution
             })),
         };
 
-        const { data } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc)${partial} {
+        const { data, error } = await useSanityQuery<TechnicalContribution[]>(groq`*[_type == 'technicalContribution'] | order(date desc)${partial} {
             title,
             language,
             'description': description[_key == $languageCode][0].value,
@@ -27,9 +27,13 @@ export const useTechnicalContributionsStore = defineStore('technicalContribution
             languageCode: useI18n().locale,
         }, options);
 
-        if (!data.value) throw Error('Failed on getting technical contributions.');
-
-        technicalContributions.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `technicalContribution` query.');
+        } else {
+            technicalContributions.value = data.value;
+        }
     }
 
     return {

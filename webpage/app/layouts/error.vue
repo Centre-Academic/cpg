@@ -2,6 +2,12 @@
 import { en, ca } from '@nuxt/ui/locale';
 
 const { locale } = useI18n();
+
+useHead({
+    bodyAttrs: {
+        class: 'bg-neutral-300',
+    },
+});
 </script>
 
 <template>

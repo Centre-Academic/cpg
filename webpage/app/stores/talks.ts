@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia';
-import { toPlainText } from '@portabletext/vue';
 
 export const useTalksStore = defineStore('talks', () => {
     const { locale, t } = useI18n();
@@ -24,7 +23,7 @@ export const useTalksStore = defineStore('talks', () => {
             })),
         };
 
-        const { data } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc)${partial} {
+        const { data, error } = await useSanityQuery<Talk[]>(groq`*[_type == 'talk'] | order(date desc)${partial} {
             title,
             'location': select(
                 location.online => $online,
@@ -39,9 +38,13 @@ export const useTalksStore = defineStore('talks', () => {
             online: t('message.online'),
         }, options);
 
-        if (!data.value) throw Error('Failed on getting talks.');
-
-        talks.value = data.value;
+        if (error.value) {
+            console.error(error.value);
+        } else if (!data.value) {
+            console.warn('Empty data returned on `talks` query.');
+        } else {
+            talks.value = data.value;
+        }
     }
 
     return {
