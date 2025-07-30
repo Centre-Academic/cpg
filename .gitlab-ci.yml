@@ -23,8 +23,7 @@ ts-test:
   stage: test
   image: node
   script:
-    - npm i -g typescript
-    - pwd
+    - npm i
     - npm run ts-test -w webpage
 
 lint-test:
