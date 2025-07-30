@@ -66,8 +66,5 @@ export default defineNuxtConfig({
             files: ['shared.ts', 'ca.ts'],
         }],
         baseUrl: `https://${domain}`,
-        bundle: {
-            optimizeTranslationDirective: false, // https://github.com/nuxt-modules/i18n/issues/3238#issuecomment-2672492536
-        },
     },
 });
