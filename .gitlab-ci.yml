@@ -16,20 +16,22 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
   - test
 
-ts-test:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+ts-test:
+  stage: test
+  image: node
+  script:
+    - npm i
+    - npm run ts-test -w webpage
+
+lint-test:
+  stage: test
   script:
     - echo "To implement ts test"
 
-lint-test:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
-  script:
-    - echo "To implement ts test"
-
-unit-test:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+unit-test:
+  stage: test
   script:
     - echo "To implement unittest"
