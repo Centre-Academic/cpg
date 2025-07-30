@@ -23,7 +23,7 @@ ts-test:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     - cd webpage
-    - npx tsc
+    - tsc
 
 lint-test:   # This job also runs in the test stage.
   stage: test    # It can run at the same time as unit-test-job (in parallel).
