@@ -19,19 +19,12 @@
 stages:
   - test
 
-ts-test:
-  stage: test
-  image: node
-  script:
-    - npm i
-    - npm run ts-test -w webpage
-
-lint-test:
-  stage: test
-  script:
-    - echo "To implement ts test"
-
-unit-test:
-  stage: test
-  script:
-    - echo "To implement unittest"
+include:
+  - local: '/cms/.gitlab-ci.yml'
+    rules:
+      - changes:
+        - 'cms/*'
+  - local: '/webpage/.gitlab-ci.yml'
+    rules:
+      - changes:
+        - 'webpage/*'

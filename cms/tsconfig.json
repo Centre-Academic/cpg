@@ -8,6 +8,7 @@
     "forceConsistentCasingInFileNames": true,
     "module": "Preserve",
     "moduleDetection": "force",
+    "noEmit": true,
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true

@@ -1,0 +1,7 @@
+cms-ts-test:
+  stage: test
+  image: node
+  allow_failure: true
+  script:
+    - npm i
+    - npm run ts:cms
