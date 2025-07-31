@@ -1,0 +1,16 @@
+webpage-ts-test:
+  stage: test
+  image: node
+  script:
+    - npm i
+    - npm run ts:webpage
+
+webpage-lint-test:
+  stage: test
+  script:
+    - echo "To implement ts test"
+
+webpage-unit-test:
+  stage: test
+  script:
+    - echo "To implement unittest"

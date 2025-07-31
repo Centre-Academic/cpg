@@ -8,7 +8,6 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "ts-test": "tsc",
     "test": "vitest"
   },
   "dependencies": {
