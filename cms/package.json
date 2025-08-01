@@ -16,19 +16,19 @@
   ],
   "dependencies": {
     "@portabletext/types": "^2.0.13",
-    "@sanity/vision": "^3.99.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "sanity": "^3.99.0",
+    "@sanity/vision": "^4.2.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sanity": "^4.2.0",
     "sanity-plugin-internationalized-array": "^3.0.1",
     "styled-components": "^6.1.8"
   },
   "devDependencies": {
-    "@sanity/eslint-config-studio": "^4.0.0",
-    "@types/react": "^18.0.25",
-    "eslint": "^8.6.0",
+    "@sanity/eslint-config-studio": "^5.0.2",
+    "@types/react": "^19.1.9",
+    "eslint": "^9.32.0",
     "prettier": "^3.0.2",
-    "typescript": "^5.1.6"
+    "typescript": "^5.8.3"
   },
   "prettier": {
     "semi": false,
