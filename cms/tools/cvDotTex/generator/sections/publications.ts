@@ -1,7 +1,6 @@
 import sectionTitle from '../helpers/sectionTitle';
 import sectionSubtitle from '../helpers/sectionSubtitle';
-import { Publication } from '../../../../sanity.types';
-import { Translator } from '../../types';
+import { Translator, CPublication } from '../../types';
 
 const me = 'Pachón-García, C.';
 
@@ -23,25 +22,25 @@ const underlineMe = (list: string[]) => {
 
 const commaSeparatedList = (list: string[]) => underlineMe(list).join('; ');
 
-const publicationEntry = ({ authors, date, title, journal, location, doi, submitted, type }: Publication) =>
+const publicationEntry = ({ authors, date, title, journal, location, doi, submitted, type }: CPublication) =>
 `${commaSeparatedList(authors)} ${date.substring(0, 4)}${type === 'preprint' && submitted ? ' (submitted for publication)' : ''}. \\textbf{${title}}. \\textit{${journal}}. ${location}, {\\color{blue}\\url{${buildDoiUrl(journal, doi)}}}
 \\vspace{\\smallspace}`;
 
-const publicationType = (type: string, publications: Publication[], T: Translator) =>
+const publicationType = (type: string, publications: CPublication[], T: Translator) =>
 `${sectionSubtitle(T[sectionSubtitleDictionary[type]])}
 
 ${publications.map((publication) => publicationEntry(publication)).join('\n\n')}`;
 
-function publicationEntriesByType(publications: Publication[], T: Translator) {
+function publicationEntriesByType(publications: CPublication[], T: Translator) {
     const groupedPublications: {
-        [key: keyof typeof sectionSubtitleDictionary]: Publication[];
+        [key: keyof typeof sectionSubtitleDictionary]: CPublication[];
     } = Object.groupBy(publications, ({ type }) => type);
 
     return Object.keys(sectionSubtitleDictionary).map(type => publicationType(type, groupedPublications[type], T)).join('\n\n');
 }
 
 export default (
-    publications: Publication[],
+    publications: CPublication[],
     T: Translator,
 ) => `${sectionTitle(T.publications)}
 

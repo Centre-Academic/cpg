@@ -1,6 +1,6 @@
-import { CAbout } from '../../types';
+import { PersonalInformationAndAbout } from '../../types';
 
-export default (about: CAbout, hideSensitiveData: boolean = false) => `\\begin{center}
+export default (about: PersonalInformationAndAbout, hideSensitiveData: boolean = false) => `\\begin{center}
     {\\color{primary}\\huge\\textsc{${about.name} ${about.surname}}} \\\\
     \\vspace{\\tinyspace}
     {\\large ${about.title}} \\\\

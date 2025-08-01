@@ -1,5 +1,6 @@
 import type {
     About,
+    PersonalInformation,
     Education,
     Publication,
     Talk,
@@ -12,23 +13,34 @@ import type {
 
 import type { PortableTextBlock } from '@portabletext/types';
 
-export type CAbout = Omit<About, 'presentation'> & {
+type Internal = '_id' | '_type' | '_createdAt' | '_updatedAt' | '_rev';
+
+export type PersonalInformationAndAbout = PersonalInformation & Omit<About, Internal |'presentation'> & {
     presentation: PortableTextBlock[];
 }
 
-export type CTechnicalContribution = Omit<TechnicalContribution, 'description'> & {
+export type CTechnicalContribution = Omit<TechnicalContribution, Internal | 'description'> & {
     description: PortableTextBlock[];
 }
 
-export type CThesis = Thesis & {
+export type CThesis = Omit<Thesis, Internal | 'defense' | 'type' | 'supervisors'> & {
     defenseDate: string;
     type: string;
+    supervisors: string[];
+}
+
+export type CEducation = Omit<Education, Internal | 'advisors'> & {
+    advisors: string[],
+}
+
+export type CPublication = Omit<Publication, Internal | 'authors'> & {
+    authors: string[],
 }
 
 export type CvSections = {
-    about: CAbout;
-    education: Education[];
-    publications: Publication[];
+    about: PersonalInformationAndAbout;
+    education: CEducation[];
+    publications: CPublication[];
     contributedTalks: Talk[];
     invitedTalks: Talk[];
     technicalContributions: CTechnicalContribution[];

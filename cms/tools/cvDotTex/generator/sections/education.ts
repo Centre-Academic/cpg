@@ -1,11 +1,10 @@
-import { Education } from '../../../../sanity.types';
 import sectionTitle from '../helpers/sectionTitle';
-import { Translator } from '../../types';
+import { Translator, CEducation } from '../../types';
 
 const commaSeparatedList = (list: string[], T: Translator) => list.join(', ').replace(/, ([^,]*$)/, ` ${T.and} $1`);
 
 const educationEntry = (
-    { title, start, end, thesis, advisors, programme, department, university }: Education,
+    { title, start, end, thesis, advisors, programme, department, university }: CEducation,
     T: Translator,
 ) => `\\textbf{${title}} \\hspace*{\\fill} ${start.substring(0, 4)}\\,--\\,${end ? end.substring(0, 4) : T.present} \\par`.concat(
     thesis ? `\n\\hspace{0.05\\textwidth}\\textsf{${T.thesis}:} ${thesis}\\par` : '',
@@ -16,6 +15,6 @@ const educationEntry = (
     `\n\\vspace{\\smallspace}`,
 );
 
-export default (education: Education[], T: Translator) => `${sectionTitle(T.education)}
+export default (education: CEducation[], T: Translator) => `${sectionTitle(T.education)}
 
 ${education.map(entry => educationEntry(entry, T)).join('\n\n')}`;
