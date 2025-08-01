@@ -8,9 +8,11 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "eslint": "eslint",
     "test": "vitest"
   },
   "dependencies": {
+    "@nuxt/eslint": "^1.7.1",
     "@nuxt/icon": "^1.13.0",
     "@nuxt/ui": "^3.3.0",
     "@nuxtjs/i18n": "^10.0.3",
@@ -21,6 +23,7 @@
     "@vueuse/motion": "^3.0.3",
     "@vueuse/nuxt": "^13.6.0",
     "dayjs-nuxt": "^2.1.11",
+    "eslint": "^9.32.0",
     "nuxt": "^3.17.5",
     "nuxt-mail": "^7.0.1",
     "pinia": "^3.0.3",

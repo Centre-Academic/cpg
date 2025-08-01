@@ -26,6 +26,7 @@ export default defineNuxtConfig({
         '@nuxt/test-utils/module',
         '@pinia/nuxt',
         'nuxt-mail',
+        '@nuxt/eslint',
     ],
     runtimeConfig: {
         sanity: {
