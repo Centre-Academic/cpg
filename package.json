@@ -8,7 +8,8 @@
     "dev:webpage": "npm run dev --workspace=webpage",
     "dev:cms": "npm run dev --workspace=cms",
     "ts:webpage": "tsc -p webpage",
-    "ts:cms": "tsc -p cms"
+    "ts:cms": "tsc -p cms",
+    "eslint:webpage": "npm run eslint -w webpage"
   },
   "workspaces": [
     "webpage",

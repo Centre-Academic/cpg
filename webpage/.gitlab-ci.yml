@@ -7,8 +7,10 @@ webpage-ts-test:
 
 webpage-lint-test:
   stage: test
+  image: node
   script:
-    - echo "To implement ts test"
+    - npm i
+    - npm run eslint -w webpage
 
 webpage-unit-test:
   stage: test
