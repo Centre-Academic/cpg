@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { breakpointsTailwind } from '@vueuse/core';
 
+defineEmits<{
+    closeDialog: [],
+}>();
+
 const tenant = useState<Tenant>('tenant');
 const localePath = useLocalePath();
 const { lg } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.lg });
@@ -21,7 +25,7 @@ const { root: { sections } }  = useAppConfig();
             :to="localePath(`${tenant}-${section.name}`)"
             @click="$emit('closeDialog')"
         >
-            <UIcon :name="section.icon" v-if="!lg" />
+            <UIcon v-if="!lg" :name="section.icon" />
             {{ t(`section.${section.name}.title`) }}
         </ULink>
     </nav>

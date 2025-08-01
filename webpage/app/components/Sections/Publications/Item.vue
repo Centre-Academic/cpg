@@ -35,7 +35,7 @@ const publicationIcons: Record<string, string> = {
                         v-for="(author, index) in authors"
                         :key="index"
                     >
-                        <span v-if="index !== 0" >&#x2013</span>
+                        <span v-if="index !== 0" >&#x2013;</span>
                         <span
                             class="italic"
                             :class="Object.values(nameVariants).includes(author) && 'underline'"

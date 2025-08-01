@@ -8,13 +8,13 @@ const openedDialog = ref(false);
 
 <template>
     <USlideover
+        v-model:open="openedDialog"
         :ui="{
             content: 'w-xs bg-primary-600 shadow-[0px_0px_10px_1px] sm:shadow-[0px_0px_10px_1px] shadow-primary-700 sm:ring-0',
             header: 'border-0 mb-5',
             body: 'p-0 sm:p-0',
         }"
         :close="{ size: 'xl', color: 'primary', class: 'cursor-pointer' }"
-        v-model:open="openedDialog"
     >
         <UButton
             :icon="icons.menu"

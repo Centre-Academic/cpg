@@ -7,7 +7,7 @@ const { courses } = storeToRefs(store);
 </script>
 
 <template>
-    <HomeSharedSection name="teaching" v-if="!!courses">
+    <HomeSharedSection v-if="!!courses" name="teaching">
         <div
             v-if="courses && courses.length > 0"
             class="flex flex-col gap-4"
@@ -25,7 +25,7 @@ const { courses } = storeToRefs(store);
             }"
         >
             <i18n-t keypath="message.noActiveCourses" tag="div">
-                <template v-slot:link>
+                <template #link>
                     <ULink :to="localePath('teaching')" class="cursor-pointer">{{ $t('message.allCourses') }}</ULink>
                 </template>
             </i18n-t>

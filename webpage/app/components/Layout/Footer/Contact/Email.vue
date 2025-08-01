@@ -45,8 +45,8 @@ function close() {
                     variant="link"
                     :icon="icons.close"
                     size="xl"
-                    @click="close"
                     class="p-0 cursor-pointer"
+                    @click="close"
                 />
             </div>
 

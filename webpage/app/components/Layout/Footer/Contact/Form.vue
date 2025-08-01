@@ -27,7 +27,7 @@ async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
             body: '',
             error: false,
         };
-    } catch (e) {
+    } catch (e) { // eslint-disable-line @typescript-eslint/no-unused-vars
         // manage error
         state.value.error = true;
     }
@@ -38,8 +38,8 @@ async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
     <UForm
         :schema="schema"
         :state="state"
-        @submit="manageEmailSending"
         class="flex flex-col gap-4"
+        @submit="manageEmailSending"
     >
         <UFormField :label="t('form.address')" name="address" required>
             <UInput v-model="state.address" class="w-full" />

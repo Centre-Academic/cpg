@@ -14,7 +14,7 @@ const { icons } = useAppConfig();
     >
         <UAccordion
             :items="talks"
-            labelKey="title"
+            label-key="title"
             :ui="{
                 item: 'px-3 data-[state=open]:bg-muted rounded-lg hover:bg-muted border-none lg:data-[state=open]:scale-107 duration-800 ease-in-out data-[state=open]:shadow',
                 trigger: 'cursor-pointer',
