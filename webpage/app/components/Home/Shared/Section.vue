@@ -13,8 +13,8 @@ const { t } = useI18n();
 
 <template>
     <div
-        class="w-full lg:w-3/4 transition-[width] duration-300 flex flex-col gap-3"
         v-motion
+        class="w-full lg:w-3/4 transition-[width] duration-300 flex flex-col gap-3"
         :initial="{
             opacity: 0,
             y: 10,

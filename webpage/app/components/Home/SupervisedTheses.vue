@@ -6,7 +6,7 @@ const { supervisedTheses } = storeToRefs(store);
 </script>
 
 <template>
-    <HomeSharedSection name="supervisedTheses" v-if="!!supervisedTheses">
+    <HomeSharedSection v-if="!!supervisedTheses" name="supervisedTheses">
         <div class="flex flex-col gap-4">
             <SectionsSupervisedThesesItem
                 v-for="(supervisedThesis, index) in supervisedTheses?.slice(0, n)"

@@ -28,3 +28,8 @@ include:
     rules:
       - changes:
         - 'webpage/*'
+
+null-job:
+  stage: .pre
+  script:
+    - exit 0

@@ -23,7 +23,7 @@ const section = useState<Section>('section');
                 </div>
             </div>
 
-            <template #content v-if="!!description">
+            <template v-if="!!description" #content>
                 <SharedPortableText :text-block="description" />
             </template>
         </UCollapsible>

@@ -56,9 +56,7 @@ const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join
                     :label="t('message.apply')"
                 />
 
-                <template #content>
-
-                </template>
+                <template #content/>
             </UModal>
         </div>
     </UCard>

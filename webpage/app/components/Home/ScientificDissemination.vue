@@ -6,7 +6,7 @@ const { talks } = storeToRefs(store);
 </script>
 
 <template>
-    <HomeSharedSection name="scientificDissemination" v-if="!!talks">
+    <HomeSharedSection v-if="!!talks" name="scientificDissemination">
         <SectionsScientificDisseminationItemList v-if="!!talks" :talks="talks.slice(0, n)" />
     </HomeSharedSection>
 </template>
