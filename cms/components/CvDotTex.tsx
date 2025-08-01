@@ -38,7 +38,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
                 generateLatex(data, language, hideSensitiveData),
             );
         })();
-    }, [language, hideSensitiveData]);
+    }, [language, hideSensitiveData, queries, client, generateLatex]);
 
     async function copyText() {
         await navigator.clipboard.writeText(latexCode)
