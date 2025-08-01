@@ -1,9 +1,9 @@
-import type { Translator, CAbout } from '../../types';
+import type { Translator, PersonalInformationAndAbout } from '../../types';
 
 import sectionTitle from '../helpers/sectionTitle';
 import portableTextToLatex from '../helpers/portableTextToLatex';
 
-export default (about: CAbout, T: Translator) => about.presentation && `${sectionTitle(T.aboutMe)}
+export default (about: PersonalInformationAndAbout, T: Translator) => about.presentation && `${sectionTitle(T.aboutMe)}
   
 {
 \\setlength{\\parindent}{12pt}

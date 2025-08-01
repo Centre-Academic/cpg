@@ -1,4 +1,4 @@
-import { Translator, CAbout } from '../../types';
+import { Translator, PersonalInformationAndAbout } from '../../types';
 import sectionTitle from '../helpers/sectionTitle';
 import capitalize from '../helpers/capitalize';
 
@@ -9,7 +9,7 @@ const languageEntry = (
 
 const languageSeparator = () => `\n    \\hspace{\\mediumspace}$\\sim$\\hspace{\\mediumspace}\n    `;
 
-export default (about: CAbout, T: Translator) => `${sectionTitle(T.languages)}
+export default (about: PersonalInformationAndAbout, T: Translator) => `${sectionTitle(T.languages)}
 
 {
 \\centering
