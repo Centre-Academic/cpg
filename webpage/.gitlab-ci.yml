@@ -14,5 +14,9 @@ webpage-lint-test:
 
 webpage-unit-test:
   stage: test
+  variables:
+    NUXT_MAIL_MESSAGE_TO: some@email.com
+  image: node
   script:
-    - echo "To implement unittest"
+    - npm i
+    - npm run test -w webpage
