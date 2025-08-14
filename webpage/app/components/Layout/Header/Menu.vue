@@ -1,32 +1,54 @@
 <script setup lang="ts">
-import { breakpointsTailwind } from '@vueuse/core';
-
-defineEmits<{
-    closeDialog: [],
-}>();
+import type { NavigationMenuItem } from '#ui/types';
 
 const tenant = useState<Tenant>('tenant');
+const section = useState<Section>('section');
 const localePath = useLocalePath();
-const { lg } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.lg });
 const { t } = useI18n();
 
 const { root: { sections } }  = useAppConfig();
+const menu = computed(() => Object.entries(Object.groupBy(sections, ({ group }) => group)).map(([ group, sections ]) => ({
+    group,
+    sections: sections?.map<NavigationMenuItem>(({ name, icon }) => ({
+        label: t(`section.${name}.title`),
+        icon,
+        to: localePath(`${tenant.value}-${name}`),
+    })),
+    active: sections?.some(({ name }) => name === section.value),
+})));
 </script>
 
 <template>
-    <nav class="flex flex-col lg:flex-row gap-1">
-        <ULink
-            v-for="(section, index) in sections" :key="index"
-            exact
-            raw
-            class="w-full lg:w-fit py-5 lg:py-7 lg:pt-10 lg:pb-3 px-5 lg:px-3 text-md lg:text-lg rounded-none lg:rounded-none lg:rounded-b-lg self-start font-stretch-semi-condensed font-semibold lg:font-medium hover:lg:shadow-[0_5px_3px_-5px] flex flex-row gap-3 items-center"
-            inactive-class="text-primary-300 lg:text-primary-500 hover:bg-primary-500 hover:lg:bg-primary-400 hover:lg:text-primary-300 lg:shadow-primary-400"
-            active-class="bg-primary-500 lg:bg-primary-600 text-primary-300 lg:shadow-primary-900"
-            :to="localePath(`${tenant}-${section.name}`)"
-            @click="$emit('closeDialog')"
+    <nav class="flex flex-row gap-4">
+        <UPopover
+            v-for="({ group, sections, active }, index) in menu" :key="index"
+            mode="hover"
+            :content="{
+                align: 'end',
+            }"
+            :open-delay="200"
+            :ui="{
+                content: 'p-1 bg-primary-50',
+            }"
         >
-            <UIcon v-if="!lg" :name="section.icon" />
-            {{ t(`section.${section.name}.title`) }}
-        </ULink>
+            <UButton
+                variant="ghost"
+                class="pt-10 pb-3 px-7 text-lg rounded-none rounded-b-lg font-semibold"
+                active-variant="solid"
+                :active
+            >
+                {{ t(`section.group.${group}.title`) }}
+            </UButton>
+
+            <template #content>
+                <UNavigationMenu
+                    :items="sections"
+                    orientation="vertical"
+                    :ui="{
+                        link: 'text-md'
+                    }"
+                />
+            </template>
+        </UPopover>
     </nav>
 </template>

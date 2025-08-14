@@ -29,7 +29,7 @@ const openedDialog = ref(false);
         </template>
 
         <template #body>
-            <LayoutHeaderMenu @close-dialog="openedDialog = false" />
+            <LayoutHeaderSlideoverMenu @close-dialog="openedDialog = false" />
         </template>
     </USlideover>
 </template>

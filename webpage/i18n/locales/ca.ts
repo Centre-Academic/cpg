@@ -1,5 +1,15 @@
 export default {
     section: {
+        group: {
+            research: {
+                name: 'recerca',
+                title: '@.capitalize:section.group.research.name',
+            },
+            academy: {
+                name: 'acadèmia',
+                title: '@.capitalize:section.group.academy.name',
+            },
+        },
         publications: {
             name: 'publicacions',
             title: '@.capitalize:section.publications.name',
