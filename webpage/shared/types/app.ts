@@ -10,3 +10,15 @@ export type NameVariants = {
     doctorName: string;
     doctorReverseName: string;
 };
+
+export type ApplyEmail = {
+    address: string;
+    error?: boolean;
+}
+
+export type ContactEmail = {
+    address: string;
+    subject: string;
+    body: string;
+    error?: boolean;
+}

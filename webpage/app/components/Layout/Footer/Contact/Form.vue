@@ -4,7 +4,7 @@ import { object, string } from 'yup';
 
 const { t } = useI18n();
 
-const state = defineModel<EmailState>({ required: true });
+const state = defineModel<ContactEmail>({ required: true });
 const mail = useMail();
 
 const schema = object({
@@ -13,7 +13,7 @@ const schema = object({
     body: string().required(t('form.requiredField')),
 });
 
-async function manageEmailSending(event: FormSubmitEvent<EmailState>) {
+async function manageEmailSending(event: FormSubmitEvent<ContactEmail>) {
     try {
         await mail.send({
             replyTo: event.data.address,
