@@ -81,6 +81,12 @@ export default {
         invalidEmail: 'Email no vàlid',
         requiredField: 'Camp obligatori',
         submit: 'Envia',
+        apply: {
+            title: '',
+            info: '',
+            subject: '',
+            body: '',
+        },
     },
     page: {
         home: {

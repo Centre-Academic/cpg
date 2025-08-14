@@ -49,15 +49,7 @@ const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join
                 variant="soft"
                 class="rounded-full"
             >{{ t(`message.${type}`) }}</UBadge>
-            <UModal>
-                <UButton
-                    size="xs"
-                    class="rounded-full cursor-pointer"
-                    :label="t('message.apply')"
-                />
-
-                <template #content/>
-            </UModal>
+            <SectionsThesisOfferApply :thesis-title="title" />
         </div>
     </UCard>
 </template>

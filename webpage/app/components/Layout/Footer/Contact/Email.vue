@@ -3,7 +3,7 @@ const { icons } = useAppConfig();
 const { t } = useI18n();
 const openedEmailForm = ref(false);
 
-const emailState = ref<EmailState>({
+const emailState = ref<ContactEmail>({
     address: '',
     subject: '',
     body: '',
