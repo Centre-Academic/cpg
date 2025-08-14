@@ -82,10 +82,10 @@ export default {
         requiredField: 'Camp obligatori',
         submit: 'Envia',
         apply: {
-            title: '',
-            info: '',
-            subject: '',
-            body: '',
+            title: 'Aplica a l\'oferta de tesi',
+            info: 'Estàs a punt d\'aplicar a l\'oferta de tesi {thesisTitle}. Escriu el teu correu electrònic i em posaré en contacte amb tu.',
+            subject: 'Sol·licitud d\'oferta de tesi',
+            body: 'Tesi sol·licitada: {thesisTitle}\n\nEmail del sol·licitant: {email}',
         },
     },
     page: {
