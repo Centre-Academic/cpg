@@ -16,7 +16,8 @@ const { icons } = useAppConfig();
             :items="talks"
             label-key="title"
             :ui="{
-                item: 'px-3 data-[state=open]:bg-muted rounded-lg hover:bg-muted border-none lg:data-[state=open]:scale-107 duration-800 ease-in-out data-[state=open]:shadow',
+                root: 'flex flex-col gap-1',
+                item: 'px-3 data-[state=open]:bg-muted rounded-lg hover:bg-muted border-none duration-800 ease-in-out data-[state=open]:shadow',
                 trigger: 'cursor-pointer',
                 content: 'text-sm pb-3 ps-5',
             }"
