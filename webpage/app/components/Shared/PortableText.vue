@@ -14,7 +14,7 @@ defineProps<{ textBlock: PortableTextBlock[] }>();
             },
             marks: {
                 progLang: (_, { slots }) => h('span', { class: 'font-serif' }, slots.default?.()),
-                link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank' }, slots.default?.()),
+                link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank', class: 'text-muted hover:text-dimmed' }, slots.default?.()),
             },
         }"
     />
