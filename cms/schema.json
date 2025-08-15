@@ -1259,8 +1259,22 @@
       "abstract": {
         "type": "objectAttribute",
         "value": {
-          "type": "inline",
-          "name": "techText"
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "internationalizedArrayTechTextValue"
+            }
+          }
         },
         "optional": false
       },
