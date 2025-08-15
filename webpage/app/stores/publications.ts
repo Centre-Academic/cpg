@@ -23,14 +23,16 @@ export const usePublicationsStore = defineStore('publications', () => {
 
         const { data, error } = await useSanityQuery<Publication[]>(groq`*[_type == 'publication'] | order(date desc)${partial} {
             title,
-            abstract,
+            'abstract': abstract[_key == $languageCode][0].value,
             'authors': authors[]->{
                 'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
             }.name,
             date,
             type,
             links,
-        }`, {}, options);
+        }`, {
+            languageCode: useI18n().locale,
+        }, options);
 
         if (error.value) {
             console.error(error.value);

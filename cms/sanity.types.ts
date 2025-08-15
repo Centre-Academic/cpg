@@ -230,7 +230,11 @@ export type Publication = {
   _updatedAt: string
   _rev: string
   title: string
-  abstract: TechText
+  abstract: Array<
+    {
+      _key: string
+    } & InternationalizedArrayTechTextValue
+  >
   date: string
   authors: Array<{
     _ref: string

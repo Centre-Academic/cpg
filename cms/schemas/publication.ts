@@ -19,7 +19,7 @@ export const publication = defineType({
         defineField({
             name: 'abstract',
             title: 'Abstract',
-            type: 'techText',
+            type: 'internationalizedArrayTechText',
             validation: rule => rule.required(),
         }),
         defineField({
