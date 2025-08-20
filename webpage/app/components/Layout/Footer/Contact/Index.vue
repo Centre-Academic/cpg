@@ -2,7 +2,7 @@
 </script>
 
 <template>
-    <div class="flex flex-row sm:gap-1">
+    <div class="flex flex-row gap-3 sm:gap-1">
         <LayoutFooterContactLinks />
         <LayoutFooterContactEmail />
     </div>

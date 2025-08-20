@@ -35,7 +35,7 @@ function close() {
             :icon="icons.envelope"
             size="xl"
             variant="link"
-            class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400 order-5"
+            class="cursor-pointer text-3xl hover:text-primary-400 order-5"
         />
 
         <template #content>

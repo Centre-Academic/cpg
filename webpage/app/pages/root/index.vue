@@ -10,7 +10,7 @@ defineI18nRoute({
 </script>
 
 <template>
-    <UContainer class="flex flex-col gap-20 items-center">
+    <UContainer class="flex flex-col gap-10 sm:gap-20 items-center">
         <HomePresentation />
 
         <HomePublications />

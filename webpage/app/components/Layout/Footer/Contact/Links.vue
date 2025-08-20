@@ -51,7 +51,7 @@ const contactLinksConfig = {
         v-bind="contactLinksConfig[source](value)"
         size="xl"
         variant="link"
-        class="cursor-pointer text-xl sm:text-3xl hover:text-primary-400"
+        class="cursor-pointer text-3xl hover:text-primary-400"
         target="_blank"
     />
 </template>
