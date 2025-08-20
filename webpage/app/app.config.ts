@@ -41,7 +41,7 @@ export default defineAppConfig({
         },
         colors: {
             primary: 'slate',
-            secondary: 'rose', // amber, yellow, rose
+            secondary: 'amber', // amber, yellow, rose
             neutral: 'slate',
             white: 'white',
         },

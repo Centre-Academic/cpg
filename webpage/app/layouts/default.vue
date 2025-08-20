@@ -26,7 +26,7 @@ useSeoMeta({
     <UApp :locale="{ en, ca }[locale]">
         <div
             class="flex flex-col min-h-dvh"
-            :class="!section && 'bg-radial-[farthest-side_at_top_left] from-primary-950 from-20% via-primary-100 via-50% to-transparent to-90% bg-size-[auto_500px] bg-no-repeat'"
+            :class="!section && 'bg-size-[auto_50dvw] bg-radial-[farthest-side_at_top_left] from-primary-500/80 to-transparent to-70% bg-no-repeat'"
         >
             <LayoutHeader v-if="!!section" />
 

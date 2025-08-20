@@ -1,6 +1,6 @@
 <template>
-    <footer class="bg-radial-[farthest-side_at_bottom_right] from-primary-600 from-50% to-transparent to-95%">
-        <div class="h-30 sm:h-40 px-4 sm:px-5 py-2 flex flex-row justify-between items-end">
+    <footer class="h-30 sm:h-60 flex flex-col justify-end bg-gradient-to-t from-primary-400/80 to-transparent">
+        <div class="flex flex-row justify-between items-center px-4 sm:px-5 py-2">
             <LayoutFooterLanguageSwitcher />
             <LayoutFooterContact />
         </div>
