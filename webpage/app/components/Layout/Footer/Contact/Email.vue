@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { breakpointsTailwind } from '@vueuse/core';
+
 const { icons } = useAppConfig();
 const { t } = useI18n();
-const openedEmailForm = ref(false);
+const { sm } = useBreakpoints(breakpointsTailwind);
 
+const openedEmailForm = ref(false);
 const emailState = ref<ContactEmail>({
     address: '',
     subject: '',
@@ -16,18 +19,21 @@ function close() {
         500,
     );
 }
+
+const headerElement = ref<HTMLElement>();
+
+if (import.meta.client && !sm.value) {
+    headerElement.value = document.getElementsByTagName('footer')[0];
+}
 </script>
 
 <template>
     <UPopover
         v-model:open="openedEmailForm"
-        :content="{
-            side: 'top',
-            align: 'end',
-        }"
+        :reference="headerElement"
         class="order-last"
         :ui="{
-            content: 'w-lg bg-primary-50 p-4 flex flex-col gap-2',
+            content: 'w-[90vw] sm:w-lg bg-primary-50 p-4 flex flex-col gap-2',
         }"
     >
         <UButton
@@ -36,6 +42,7 @@ function close() {
             size="xl"
             variant="link"
             class="cursor-pointer text-3xl hover:text-primary-400 order-5"
+            :class="openedEmailForm && 'text-primary-400'"
         />
 
         <template #content>
