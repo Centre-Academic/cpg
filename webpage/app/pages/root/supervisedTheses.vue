@@ -8,9 +8,13 @@ defineI18nRoute({
     },
 });
 
-const store = useSupervisedThesesStore();
-await callOnce('supervisedTheses', () => store.fetchSupervisedTheses());
-const { supervisedTheses } = storeToRefs(store);
+const { data: supervisedTheses } = await useFetchContent<SupervisedThesis[]>(
+    getContentQuery('supervisedThesis'),
+    {},
+    {
+        transform: input => contentToPlain(input, ['title', 'abstract', 'defenseDate', 'supervisors', 'university', 'type']),
+    },
+);
 
 const filter = ref('');
 const filteredSupervisedTheses = computed(() => {

@@ -1,15 +1,18 @@
 <script setup lang="ts">
 const n = 3;
-const store = usePublicationsStore();
-await callOnce('homePublications', () => store.fetchPublications(n));
-const { publications } = storeToRefs(store);
+
+const { data: publications } = await useFetchContent<Publication[]>(
+    getContentQuery('publication', {
+        slice: groq`[0..${n - 1}]`,
+    }),
+);
 </script>
 
 <template>
     <HomeSharedSection v-if="!!publications" name="publications">
         <div class="flex flex-col gap-4">
             <SectionsPublicationsItem
-                v-for="(publication, index) in publications?.slice(0, n)"
+                v-for="(publication, index) in publications"
                 :key="index"
                 v-bind="publication"
             />

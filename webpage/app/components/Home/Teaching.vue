@@ -1,9 +1,12 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
 
-const store = useCoursesStore();
-await callOnce('currentCourses', () => store.fetchCourses('currently'));
-const { courses } = storeToRefs(store);
+const { data: courses } = await useFetchContent<Course[]>(getContentQuery('teaching', {
+    filter: groq`
+        && dateTime(array::join([academicYear, '-09-01T00:00:00Z'], '')) < dateTime(now())
+        && dateTime(array::join([academicYear + 1, '-08-31T00:00:00Z'], '')) > dateTime(now())`,
+    order: groq`semester asc, hours desc`,
+}));
 </script>
 
 <template>

@@ -8,9 +8,13 @@ defineI18nRoute({
     },
 });
 
-const store = useThesisOfferStore();
-await callOnce('thesisOffer', () => store.fetchThesisOffer());
-const { thesisOffer } = storeToRefs(store);
+const { data: thesisOffer } = await useFetchContent<ThesisOffer[]>(
+    getContentQuery('thesisOffer'),
+    {},
+    {
+        transform: input => contentToPlain(input, ['title', 'abstract', 'supervisors', 'type', 'studentProfile']),
+    },
+);
 
 const filter = ref('');
 const filteredThesisOffer = computed(() => {

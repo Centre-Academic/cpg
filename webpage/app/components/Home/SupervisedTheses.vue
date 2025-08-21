@@ -1,15 +1,16 @@
 <script setup lang="ts">
 const n = 3;
-const store = useSupervisedThesesStore();
-await callOnce('homeSupervisedTheses', () => store.fetchSupervisedTheses(n));
-const { supervisedTheses } = storeToRefs(store);
+
+const { data: supervisedTheses } = await useFetchContent<SupervisedThesis[]>(getContentQuery('supervisedThesis', {
+    slice: groq`[0..${n - 1}]`,
+}));
 </script>
 
 <template>
     <HomeSharedSection v-if="!!supervisedTheses" name="supervisedTheses">
         <div class="flex flex-col gap-4">
             <SectionsSupervisedThesesItem
-                v-for="(supervisedThesis, index) in supervisedTheses?.slice(0, n)"
+                v-for="(supervisedThesis, index) in supervisedTheses"
                 :key="index"
                 v-bind="supervisedThesis"
             />

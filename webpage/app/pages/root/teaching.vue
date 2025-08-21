@@ -1,16 +1,22 @@
 <script setup lang="ts">
 useState<Section>('section').value = 'teaching';
 
-const store = useCoursesStore();
-await callOnce('courses', () => store.fetchCourses());
-const { courses } = storeToRefs(store);
-
 defineI18nRoute({
     paths: {
         en: '/teaching',
         ca: '/docencia',
     },
 });
+
+const { data: courses } = await useFetchContent<Course[]>(
+    getContentQuery('teaching', {
+        order: groq`academicYear desc, hours desc`,
+    }),
+    {},
+    {
+        transform: input => contentToPlain(input, ['academicYear', 'subject', 'programme', 'school', 'description']),
+    },
+);
 
 const filter = ref('');
 const filteredCourses = computed(() => {
