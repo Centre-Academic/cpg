@@ -12,20 +12,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-    <div
-        v-motion
-        class="w-full lg:w-3/4 transition-[width] duration-300 flex flex-col gap-3"
-        :initial="{
-            opacity: 0,
-            y: 10,
-        }"
-        :visible-once="{
-            opacity: 1,
-            transition: {
-                delay: 200,
-            },
-        }"
-    >
+    <div class="w-full lg:w-3/4 transition-[width] duration-300 flex flex-col gap-3">
         <SharedHeading :title="t(`section.${sectionName}.title`)" />
 
         <slot />

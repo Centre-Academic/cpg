@@ -23,8 +23,8 @@ const { icons } = useAppConfig();
 
         <template #content>
             <UButton
-                v-for="(locale, index) in locales"
-                :key="index"
+                v-for="locale in locales"
+                :key="locale.code"
                 :label="locale.name"
                 variant="ghost"
                 :active="locale.code === currentLocale"
@@ -36,8 +36,8 @@ const { icons } = useAppConfig();
     </UPopover>
     <div v-else class="flex flex-row">
         <UButton
-            v-for="(locale, index) in locales"
-            :key="index"
+            v-for="locale in locales"
+            :key="locale.code"
             :label="locale.name"
             variant="link"
             :active="locale.code === currentLocale"
