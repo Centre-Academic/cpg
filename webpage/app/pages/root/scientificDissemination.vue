@@ -8,9 +8,15 @@ defineI18nRoute({
     },
 });
 
-const store = useTalksStore();
-await callOnce('talks', () => store.fetchTalks());
-const { talks } = storeToRefs(store);
+const { t } = useI18n();
+
+const { data: talks } = await useFetchContent<Talk[]>(
+    getContentQuery('talk'),
+    { online: t('message.online') },
+    {
+        transform: input => contentToPlain(input, ['title', 'location', 'date', 'event', 'organiser', 'url']),
+    },
+);
 
 const filter = ref('');
 const filteredTalks = computed(() => {

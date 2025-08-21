@@ -1,25 +1,10 @@
 <script setup lang="ts">
-const { locale } = useI18n();
-
 const { firstName, lastName } = useNameVariants();
 
-const about = useState<About>('about');
-
-await callOnce('about', async () => {
-    const { data, error } = await useSanityQuery<About>(groq`*[_type == 'about' && languageCode == $languageCode][0]{
-        overview,
-    }`, {
-        languageCode: locale,
-    });
-
-    if (error.value) {
-        console.error(error.value);
-    } else if (!data.value) {
-        console.warn('Empty data returned on `about` query.');
-    } else {
-        about.value = data.value;
-    }
-});
+const query = groq`*[_type == 'about' && languageCode == $languageCode][0]{
+    overview,
+}`;
+const { data: about } = await useFetchContent<About>(query);
 </script>
 
 <template>
@@ -79,7 +64,7 @@ await callOnce('about', async () => {
                     },
                 }"
             >
-                <SharedPortableText :text-block="about.overview" />
+                <SharedPortableText :text-block="about?.overview" />
             </div>
         </div>
     </div>

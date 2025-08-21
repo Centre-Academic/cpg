@@ -8,9 +8,13 @@ defineI18nRoute({
     },
 });
 
-const store = usePublicationsStore();
-await callOnce('publications', () => store.fetchPublications());
-const { publications } = storeToRefs(store);
+const { data: publications } = await useFetchContent<Publication[]>(
+    getContentQuery('publication'),
+    {},
+    {
+        transform: input => contentToPlain(input, ['title', 'abstract', 'authors', 'date', 'type']),
+    },
+);
 
 const filter = ref('');
 const filteredPublications = computed(() => {

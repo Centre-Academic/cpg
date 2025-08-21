@@ -8,9 +8,13 @@ defineI18nRoute({
     },
 });
 
-const store = useTechnicalContributionsStore();
-await callOnce('technicalContributions', () => store.fetchTechnicalContributions());
-const { technicalContributions } = storeToRefs(store);
+const { data: technicalContributions } = await useFetchContent<TechnicalContribution[]>(
+    getContentQuery('technicalContribution'),
+    {},
+    {
+        transform: input => contentToPlain(input, ['title', 'description']),
+    },
+);
 
 const filter = ref('');
 const filteredTechnicalContributions = computed(() => {
