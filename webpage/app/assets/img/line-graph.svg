@@ -10,7 +10,8 @@
             }
         </style>
     </defs>
+
     <path d="
         M 0 600 L 1100 600 L 1120 550 L 1140 660 L 1160 200 L 1180 600 L 1240 600 L 1260 800 L 1280 450 L 1300 660 L 1320 600 L 1600 600
-    " stroke="var(--color-neutral)" stroke-width="5px" stroke-linejoin="round" fill="none" filter="url(#blur)" />
+    " stroke="var(--color-neutral)" stroke-width="15px" stroke-linejoin="round" fill="none" filter="url(#blur)" />
 </svg>
