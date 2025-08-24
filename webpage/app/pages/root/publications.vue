@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useState<string>('page').value = 'publications';
 useState<Section>('section').value = 'publications';
 
 defineI18nRoute({

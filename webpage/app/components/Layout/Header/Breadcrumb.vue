@@ -15,8 +15,12 @@ const section = useState<Section>('section');
             :to="localePath('/')"
             class="text-3xl"
         />
-        <UIcon :name="icons.chevronRight" class="text-lg lg:text-2xl" />
-        <span class="text-lg lg:text-2xl">
+        <UIcon
+            v-if="!!section"
+            :name="icons.chevronRight"
+            class="text-lg lg:text-2xl"
+        />
+        <span v-if="!!section" class="text-lg lg:text-2xl">
             <ClientOnly>{{ t(`section.${section}.title`) }}</ClientOnly>
         </span>
     </div>

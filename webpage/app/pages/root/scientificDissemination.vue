@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useState<string>('page').value = 'scientificDissemination';
 useState<Section>('section').value = 'scientificDissemination';
 
 defineI18nRoute({

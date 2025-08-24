@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useState<string>('page').value = 'supervisedTheses';
 useState<Section>('section').value = 'supervisedTheses';
 
 defineI18nRoute({

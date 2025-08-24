@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useState<string>('page').value = 'thesisOffer';
 useState<Section>('section').value = 'thesisOffer';
 
 defineI18nRoute({

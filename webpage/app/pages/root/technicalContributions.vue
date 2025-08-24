@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useState<string>('page').value = 'technicalContributions';
 useState<Section>('section').value = 'technicalContributions';
 
 defineI18nRoute({
