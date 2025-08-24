@@ -1,3 +1,4 @@
+import type { PortableTextBlock } from '@portabletext/types';
 
 export type Tenant = 'root' | 'about';
 
@@ -11,6 +12,12 @@ export type NameVariants = {
     doctorReverseName: string;
 };
 
+export type ObfuscatedEmail = {
+    username: string;
+    server: string;
+    domain: string;
+}
+
 export type ApplyEmail = {
     address: string;
     error?: boolean;
@@ -22,3 +29,5 @@ export type ContactEmail = {
     body: string;
     error?: boolean;
 }
+
+export type StaticText = PortableTextBlock[];

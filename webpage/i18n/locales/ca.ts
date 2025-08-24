@@ -110,5 +110,9 @@ export default {
         teaching: {
             description: '',
         },
+        privacyPolicy: {
+            title: 'Política de privadesa - {name}',
+            description: '',
+        },
     },
 };

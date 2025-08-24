@@ -1,8 +1,8 @@
 import { defineType } from 'sanity';
 
 export const techText = defineType({
-    type: 'array',
     name: 'techText',
+    type: 'array',
     of: [{
         type: 'block',
         styles: [],

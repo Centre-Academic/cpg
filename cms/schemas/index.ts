@@ -10,7 +10,9 @@ import { recognition } from './recognition';
 import { teaching } from './teaching';
 import { institution } from './institution';
 import { person } from './person';
+import { neutralText } from './neutralText';
 import { techText } from './techText';
+import { staticContent } from './staticContent';
 
 export const schemaTypes = [
     personalInformation,
@@ -27,5 +29,7 @@ export const schemaTypes = [
     teaching,
     institution,
     person,
+    neutralText,
     techText,
+    staticContent,
 ];

@@ -13,6 +13,20 @@
  */
 
 // Source: schema.json
+export type StaticContent = {
+  _id: string
+  _type: 'staticContent'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name: Slug
+  text: Array<
+    {
+      _key: string
+    } & InternationalizedArrayNeutralTextValue
+  >
+}
+
 export type TechText = Array<{
   children?: Array<{
     marks?: Array<string>
@@ -22,6 +36,25 @@ export type TechText = Array<{
   }>
   style?: 'normal'
   listItem?: never
+  markDefs?: Array<{
+    href?: string
+    _type: 'link'
+    _key: string
+  }>
+  level?: number
+  _type: 'block'
+  _key: string
+}>
+
+export type NeutralText = Array<{
+  children?: Array<{
+    marks?: Array<string>
+    text?: string
+    _type: 'span'
+    _key: string
+  }>
+  style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+  listItem?: 'bullet' | 'number'
   markDefs?: Array<{
     href?: string
     _type: 'link'
@@ -349,6 +382,11 @@ export type InternationalizedArrayTechTextValue = {
   value?: TechText
 }
 
+export type InternationalizedArrayNeutralTextValue = {
+  _type: 'internationalizedArrayNeutralTextValue'
+  value?: NeutralText
+}
+
 export type InternationalizedArrayTextValue = {
   _type: 'internationalizedArrayTextValue'
   value?: string
@@ -363,6 +401,12 @@ export type InternationalizedArrayTechText = Array<
   {
     _key: string
   } & InternationalizedArrayTechTextValue
+>
+
+export type InternationalizedArrayNeutralText = Array<
+  {
+    _key: string
+  } & InternationalizedArrayNeutralTextValue
 >
 
 export type InternationalizedArrayText = Array<
@@ -496,7 +540,9 @@ export type SanityAssetSourceData = {
 }
 
 export type AllSanitySchemaTypes =
+  | StaticContent
   | TechText
+  | NeutralText
   | Teaching
   | Recognition
   | Talk
@@ -512,9 +558,11 @@ export type AllSanitySchemaTypes =
   | About
   | PersonalInformation
   | InternationalizedArrayTechTextValue
+  | InternationalizedArrayNeutralTextValue
   | InternationalizedArrayTextValue
   | InternationalizedArrayStringValue
   | InternationalizedArrayTechText
+  | InternationalizedArrayNeutralText
   | InternationalizedArrayText
   | InternationalizedArrayString
   | SanityImagePaletteSwatch

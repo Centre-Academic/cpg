@@ -36,7 +36,7 @@ const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join
             <template #content>
                 <div class="font-semibold">{{ t('message.abstract') }}</div>
                 <USeparator />
-                <SharedPortableText :text-block="abstract" />
+                <SharedPortableText :text-block="abstract" format="tech" />
             </template>
         </UCollapsible>
 

@@ -25,7 +25,7 @@ const technicalContributionIcons: Record<string, string> = {
         <USeparator />
 
         <div class="flex-grow-1 text-sm">
-            <SharedPortableText :text-block="description" />
+            <SharedPortableText :text-block="description" format="tech" />
         </div>
 
         <UButton
