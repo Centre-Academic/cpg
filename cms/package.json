@@ -17,10 +17,10 @@
   ],
   "dependencies": {
     "@portabletext/types": "^2.0.13",
-    "@sanity/vision": "^4.4.1",
+    "@sanity/vision": "^4.5.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "sanity": "^4.4.1",
+    "sanity": "^4.5.0",
     "sanity-plugin-internationalized-array": "^3.0.1",
     "styled-components": "^6.1.8"
   },
