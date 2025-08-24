@@ -8,7 +8,7 @@ export default {
         title,
         birthYear,
         phoneNumber,
-        email,
+        'email': emails.main,
         location,
         orcid,
         scholar,

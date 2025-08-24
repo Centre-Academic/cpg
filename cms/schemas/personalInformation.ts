@@ -56,11 +56,21 @@ export const personalInformation = defineType({
             validation: rule => rule.required(),
         }),
         defineField({
-            name: 'email',
-            title: 'Email',
-            type: 'string',
+            name: 'emails',
+            type: 'object',
+            fields: [
+                defineField({
+                    name: 'main',
+                    type: 'string',
+                    validation: rule => rule.required().email(),
+                }),
+                defineField({
+                    name: 'legal',
+                    type: 'string',
+                    validation: rule => rule.required().email(),
+                }),
+            ],
             fieldset: 'contact',
-            validation: rule => rule.required(),
         }),
         defineField({
             name: 'orcid',
