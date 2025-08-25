@@ -10,9 +10,22 @@ const { t } = useI18n();
             <template #label>
                 <i18n-t keypath="form.consentMessage" tag="span">
                     <template #link>
-                        <ULink :to="$localePath('root-privacyPolicy')" target="_blank">
-                            {{ t('page.privacyPolicy.name') }}
-                        </ULink>
+                        <UModal
+                            :ui="{
+                                content: 'bg-primary-50 py-4',
+                                header: 'border-b-0 min-h-auto',
+                            }"
+                        >
+                            <UButton
+                                variant="link"
+                                class="p-0 cursor-pointer"
+                                :label="t('page.privacyPolicy.name')"
+                            />
+
+                            <template #body>
+                                <StaticPrivacyPolicy />
+                            </template>
+                        </UModal>
                     </template>
                 </i18n-t>
             </template>
