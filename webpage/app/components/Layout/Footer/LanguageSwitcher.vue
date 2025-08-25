@@ -34,7 +34,7 @@ const { icons } = useAppConfig();
             />
         </template>
     </UPopover>
-    <div v-else class="flex flex-row">
+    <div v-else class="flex flex-row justify-center">
         <UButton
             v-for="locale in locales"
             :key="locale.code"

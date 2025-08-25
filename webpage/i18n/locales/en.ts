@@ -111,7 +111,7 @@ export default {
             description: '',
         },
         privacyPolicy: {
-            title: 'Privacy Policy - {name}',
+            name: 'Privacy Policy',
             description: '',
         },
     },
