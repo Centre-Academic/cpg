@@ -58,8 +58,8 @@ if (import.meta.client && !sm.value) {
                 />
             </div>
 
-            <LayoutFooterContactForm v-if="emailState.error === undefined" v-model="emailState" />
-            <LayoutFooterContactSubmitted v-else :error="emailState.error" @close="close" />
+            <LayoutFooterContactEmailForm v-if="emailState.error === undefined" v-model="emailState" />
+            <LayoutFooterContactEmailSubmitted v-else :error="emailState.error" @close="close" />
         </template>
     </UPopover>
 </template>
