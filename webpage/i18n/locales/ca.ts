@@ -80,6 +80,7 @@ export default {
         body: 'Missatge',
         invalidEmail: 'Email no vàlid',
         requiredField: 'Camp obligatori',
+        requiredConsent: 'Has d\'accepar la política de privacitat per a poder enviar el formulari.',
         submit: 'Envia',
         apply: {
             title: 'Aplica a l\'oferta de tesi',
@@ -87,6 +88,7 @@ export default {
             subject: 'Sol·licitud d\'oferta de tesi',
             body: 'Tesi sol·licitada: {thesisTitle}\n\nEmail del sol·licitant: {email}',
         },
+        consentMessage: 'Accepto la {link} i el tractament de les meves dades per gestionar aquesta consulta.',
     },
     page: {
         home: {
@@ -111,7 +113,8 @@ export default {
             description: '',
         },
         privacyPolicy: {
-            name: 'Política de privadesa',
+            capitalName: 'Política de privadesa',
+            name: 'política de privadesa',
             description: '',
         },
     },

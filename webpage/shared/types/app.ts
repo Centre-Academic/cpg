@@ -20,6 +20,7 @@ export type ObfuscatedEmail = {
 
 export type ApplyEmail = {
     address: string;
+    consent: boolean;
     error?: boolean;
 }
 
@@ -27,6 +28,7 @@ export type ContactEmail = {
     address: string;
     subject: string;
     body: string;
+    consent: boolean;
     error?: boolean;
 }
 

@@ -8,6 +8,7 @@ const { t } = useI18n();
 const open = ref(false);
 const emailState = ref<ApplyEmail>({
     address: '',
+    consent: false,
 });
 
 function close() {

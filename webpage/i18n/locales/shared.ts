@@ -24,7 +24,7 @@ export default {
             title: '@:section.teaching.title - {name}',
         },
         privacyPolicy: {
-            title: ({ linked, named }: MessageContext) => `${linked('page.privacyPolicy.name')}${named('name') ? ` - ${named('name')}` : ''}`,
+            title: ({ linked, named }: MessageContext) => `${linked('page.privacyPolicy.capitalName')}${named('name') ? ` - ${named('name')}` : ''}`,
         },
     },
 };

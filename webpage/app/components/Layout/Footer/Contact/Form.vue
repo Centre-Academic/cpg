@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import { object, string } from 'yup';
+import { object, string, boolean } from 'yup';
 
 const { t } = useI18n();
 
@@ -11,6 +11,7 @@ const schema = object({
     address: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
     subject: string().required(t('form.requiredField')),
     body: string().required(t('form.requiredField')),
+    consent: boolean().required(t('form.requiredField')).oneOf([true], t('form.requiredConsent')),
 });
 
 async function manageEmailSending(event: FormSubmitEvent<ContactEmail>) {
@@ -25,6 +26,7 @@ async function manageEmailSending(event: FormSubmitEvent<ContactEmail>) {
             address: '',
             subject: '',
             body: '',
+            consent: false,
             error: false,
         };
     } catch (e) { // eslint-disable-line @typescript-eslint/no-unused-vars
@@ -53,7 +55,9 @@ async function manageEmailSending(event: FormSubmitEvent<ContactEmail>) {
             <UTextarea v-model="state.body" class="w-full" />
         </UFormField>
 
-        <UButton type="submit" class="self-end">
+        <SharedFormConsent v-model="state.consent" />
+
+        <UButton type="submit" class="self-end" loading-auto>
             {{ t('form.submit') }}
         </UButton>
     </UForm>

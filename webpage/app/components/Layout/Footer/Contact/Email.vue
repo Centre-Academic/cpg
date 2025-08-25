@@ -10,6 +10,7 @@ const emailState = ref<ContactEmail>({
     address: '',
     subject: '',
     body: '',
+    consent: false,
 });
 
 function close() {

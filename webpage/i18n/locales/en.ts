@@ -80,6 +80,7 @@ export default {
         body: 'Body',
         invalidEmail: 'Invalid email',
         requiredField: 'Required field',
+        requiredConsent: 'You must accept the privacy policy to submit the form.',
         submit: 'Submit',
         apply: {
             title: 'Apply to thesis offer',
@@ -87,6 +88,7 @@ export default {
             subject: 'Thesis offer request',
             body: 'Thesis requested: {thesisTitle}\n\nApplicant email: {email}',
         },
+        consentMessage: 'I accept the {link} and the processing of my data for the purpose of handling this inquiry.',
     },
     page: {
         home: {
@@ -111,7 +113,8 @@ export default {
             description: '',
         },
         privacyPolicy: {
-            name: 'Privacy Policy',
+            capitalName: 'Privacy Policy',
+            name: 'privacy policy',
             description: '',
         },
     },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { object, string } from 'yup';
+import { object, string, boolean } from 'yup';
 
 const { thesisTitle } = defineProps<{
     thesisTitle: string;
@@ -12,6 +12,7 @@ const mail = useMail();
 
 const schema = object({
     address: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
+    consent: boolean().required(t('form.requiredField')).oneOf([true], t('form.requiredConsent')),
 });
 
 async function manageEmailSending() {
@@ -27,6 +28,7 @@ async function manageEmailSending() {
 
         state.value = {
             address: '',
+            consent: false,
             error: false,
         };
     } catch (e) { // eslint-disable-line @typescript-eslint/no-unused-vars
@@ -51,6 +53,8 @@ async function manageEmailSending() {
         <UFormField :label="t('form.address')" name="address" required>
             <UInput v-model="state.address" class="w-full" />
         </UFormField>
+
+        <SharedFormConsent v-model="state.consent" />
 
         <UButton type="submit" class="self-end" loading-auto>
             {{ t('form.submit') }}
