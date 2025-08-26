@@ -5,13 +5,21 @@ const { icons } = useAppConfig();
 const { t } = useI18n();
 const { sm } = useBreakpoints(breakpointsTailwind);
 
-const openedEmailForm = ref(false);
-const emailState = ref<ContactEmail>({
+const initializeEmailFields: () => EmailFields = () => ({
     address: '',
     subject: '',
+    title: 'Contact form email received',
     body: '',
     consent: false,
 });
+const emailState = ref<EmailState>({
+    fields: initializeEmailFields(),
+    reset: function() {
+        this.fields = initializeEmailFields();
+    },
+});
+
+const openedEmailForm = ref(false);
 
 function close() {
     openedEmailForm.value = false;

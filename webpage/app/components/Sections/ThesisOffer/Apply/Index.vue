@@ -5,11 +5,21 @@ const { thesisTitle } = defineProps<{
 
 const { t } = useI18n();
 
-const open = ref(false);
-const emailState = ref<ApplyEmail>({
+const initializeEmailFields: () => EmailFields = () => ({
     address: '',
+    subject: t('form.apply.subject'),
+    title: t('form.apply.subject'),
+    body: t('form.apply.body', { thesisTitle }),
     consent: false,
 });
+const emailState = ref<EmailState>({
+    fields: initializeEmailFields(),
+    reset: function() {
+        this.fields = initializeEmailFields();
+    },
+});
+
+const open = ref(false);
 
 function close() {
     open.value = false;

@@ -18,18 +18,18 @@ export type ObfuscatedEmail = {
     domain: string;
 }
 
-export type ApplyEmail = {
-    address: string;
-    consent: boolean;
-    error?: boolean;
-}
-
-export type ContactEmail = {
+export type EmailFields = {
     address: string;
     subject: string;
+    title: string;
     body: string;
     consent: boolean;
+};
+
+export type EmailState = {
+    fields: EmailFields,
     error?: boolean;
+    reset: () => void;
 }
 
 export type StaticText = PortableTextBlock[];

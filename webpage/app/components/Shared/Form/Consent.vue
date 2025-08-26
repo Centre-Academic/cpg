@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const consent = defineModel<ContactEmail['consent']>({ required: true });
+const consent = defineModel<EmailFields['consent']>({ required: true });
 
 const { t } = useI18n();
 </script>
