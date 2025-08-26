@@ -8,7 +8,7 @@ const { t } = useI18n();
     <UFormField name="consent" required>
         <UCheckbox v-model="consent" required>
             <template #label>
-                <i18n-t keypath="form.consentMessage" tag="span">
+                <i18n-t keypath="form.consentMessage" tag="span" scope="global">
                     <template #link>
                         <UModal
                             :ui="{

@@ -17,7 +17,7 @@ const schema = object({
 </script>
 
 <template>
-    <i18n-t keypath="form.apply.info" tag="div">
+    <i18n-t keypath="form.apply.info" tag="div" scope="global">
         <template #thesisTitle>
             <span class="italic font-semibold">{{ thesisTitle }}</span>
         </template>
