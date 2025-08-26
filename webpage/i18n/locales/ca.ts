@@ -86,7 +86,7 @@ export default {
             title: 'Aplica a l\'oferta de tesi',
             info: 'Estàs a punt d\'aplicar a l\'oferta de tesi {thesisTitle}. Escriu el teu correu electrònic i em posaré en contacte amb tu.',
             subject: 'Sol·licitud d\'oferta de tesi',
-            body: 'Tesi sol·licitada: {thesisTitle}\n\nEmail del sol·licitant: {email}',
+            body: 'Tesi sol·licitada: {thesisTitle}',
         },
         consentMessage: 'Accepto la {link} i el tractament de les meves dades per gestionar aquesta consulta.',
     },

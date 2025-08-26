@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { FormSubmitEvent } from '@nuxt/ui';
 import { object, string, boolean } from 'yup';
+import { render } from '@vue-email/render';
+import { SharedEmailTemplate } from '#components';
 
 const { t } = useI18n();
 
@@ -14,12 +15,29 @@ const schema = object({
     consent: boolean().required(t('form.requiredField')).oneOf([true], t('form.requiredConsent')),
 });
 
-async function manageEmailSending(event: FormSubmitEvent<ContactEmail>) {
+function renderEmail(version: 'html' | 'text') {
+    return render(
+        SharedEmailTemplate,
+        {
+            title: 'Contact form email received',
+            email: state.value.address,
+            subject: state.value.subject,
+            body: state.value.body,
+        },
+        {
+            pretty: version === 'html',
+            plainText: version === 'text',
+        },
+    );
+}
+
+async function manageEmailSending() {
     try {
         await mail.send({
-            replyTo: event.data.address,
-            subject: event.data.subject,
-            text: event.data.body,
+            replyTo: state.value.address,
+            subject: state.value.subject,
+            html: await renderEmail('html'),
+            text: await renderEmail('text'),
         });
 
         state.value = {

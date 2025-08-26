@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { object, string, boolean } from 'yup';
+import { render } from '@vue-email/render';
+import { SharedEmailTemplate } from '#components';
 
 const { thesisTitle } = defineProps<{
     thesisTitle: string;
@@ -15,15 +17,29 @@ const schema = object({
     consent: boolean().required(t('form.requiredField')).oneOf([true], t('form.requiredConsent')),
 });
 
+function renderEmail(version: 'html' | 'text') {
+    return render(
+        SharedEmailTemplate,
+        {
+            title: t('form.apply.subject'),
+            email: state.value.address,
+            subject: t('form.apply.subject'),
+            body: t('form.apply.body', { thesisTitle }),
+        },
+        {
+            pretty: version === 'html',
+            plainText: version === 'text',
+        },
+    );
+}
+
 async function manageEmailSending() {
     try {
         await mail.send({
             replyTo: state.value.address,
             subject: t('form.apply.subject'),
-            text: t('form.apply.body', {
-                thesisTitle,
-                email: state.value.address,
-            }),
+            html: await renderEmail('html'),
+            text: await renderEmail('text'),
         });
 
         state.value = {
