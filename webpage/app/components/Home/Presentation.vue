@@ -22,7 +22,7 @@ const { data: about } = await useFetchContent<About>(query);
                 </span>
             </h3>
             <div>
-                <SharedPortableText :text-block="about?.overview" />
+                <SharedPortableText :text-block="about?.overview" format="tech" />
             </div>
         </div>
     </div>

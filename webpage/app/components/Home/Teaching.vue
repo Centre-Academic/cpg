@@ -27,7 +27,7 @@ const { data: courses } = await useFetchContent<Course[]>(getContentQuery('teach
                 body: 'text-center',
             }"
         >
-            <i18n-t keypath="message.noActiveCourses" tag="div">
+            <i18n-t keypath="message.noActiveCourses" tag="div" scope="global">
                 <template #link>
                     <ULink :to="localePath('teaching')" class="cursor-pointer">{{ $t('message.allCourses') }}</ULink>
                 </template>

@@ -1,56 +1,38 @@
 <script setup lang="ts">
-import { object, string } from 'yup';
+import { object, string, boolean } from 'yup';
 
-const { thesisTitle } = defineProps<{
+defineProps<{
     thesisTitle: string;
 }>();
 
-const { t } = useI18n();
+const state = defineModel<EmailState>({ required: true });
 
-const state = defineModel<ApplyEmail>({ required: true });
-const mail = useMail();
+const { t } = useI18n();
+const sendEmail = useSendEmail(state);
 
 const schema = object({
     address: string().email(t('form.invalidEmail')).required(t('form.requiredField')),
+    consent: boolean().required(t('form.requiredField')).oneOf([true], t('form.requiredConsent')),
 });
-
-async function manageEmailSending() {
-    try {
-        await mail.send({
-            replyTo: state.value.address,
-            subject: t('form.apply.subject'),
-            text: t('form.apply.body', {
-                thesisTitle,
-                email: state.value.address,
-            }),
-        });
-
-        state.value = {
-            address: '',
-            error: false,
-        };
-    } catch (e) { // eslint-disable-line @typescript-eslint/no-unused-vars
-        // manage error
-        state.value.error = true;
-    }
-}
 </script>
 
 <template>
-    <i18n-t keypath="form.apply.info" tag="div">
+    <i18n-t keypath="form.apply.info" tag="div" scope="global">
         <template #thesisTitle>
             <span class="italic font-semibold">{{ thesisTitle }}</span>
         </template>
     </i18n-t>
     <UForm
         :schema="schema"
-        :state="state"
+        :state="state.fields"
         class="flex flex-col gap-4"
-        @submit="manageEmailSending"
+        @submit="sendEmail"
     >
         <UFormField :label="t('form.address')" name="address" required>
-            <UInput v-model="state.address" class="w-full" />
+            <UInput v-model="state.fields.address" class="w-full" />
         </UFormField>
+
+        <SharedFormConsent v-model="state.fields.consent" />
 
         <UButton type="submit" class="self-end" loading-auto>
             {{ t('form.submit') }}

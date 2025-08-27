@@ -21,6 +21,7 @@ export const structure = async (S: StructureBuilder) => {
                             ),
                         ]),
                 ),
+            S.divider(),
             ...S.documentTypeListItems().filter(item => !['personalInformation', 'about'].includes(item.getId()!)),
         ]);
 }

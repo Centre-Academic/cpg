@@ -12,6 +12,10 @@ export const fieldTypes = [
     'string',
     'text',
     defineField({
+        name: 'neutralText',
+        type: 'neutralText',
+    }),
+    defineField({
         name: 'techText',
         type: 'techText',
     }),
