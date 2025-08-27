@@ -2,21 +2,23 @@
 import { PortableText, type PortableTextVueComponents } from '@portabletext/vue';
 import type { PortableTextBlock } from '@portabletext/types';
 
+type PlaceholderValues = {
+    email?: ObfuscatedEmail;
+};
+
 const {
     textBlock = [],
     format = 'neutral',
+    placeholderValues = {},
 } = defineProps<{
     textBlock?: PortableTextBlock[],
     format?: 'neutral' | 'tech',
+    placeholderValues?: PlaceholderValues,
 }>();
 
-const placeholders = ref<Record<string, string>>({});
+const { email } = placeholderValues;
 
-const { data: legalEmail } = await useFetchContent<ObfuscatedEmail>(groq`*[_type == 'personalInformation'][0].emails{
-    'username': string::split(legal, '@')[0],
-    'server': string::split(string::split(legal, '@')[1], '.')[0],
-    'domain': string::split(string::split(legal, '@')[1], '.')[1],
-}`);
+const placeholders = ref<Record<string, string>>({});
 
 const components: Record<typeof format, Partial<PortableTextVueComponents>> = {
     neutral: {
@@ -39,10 +41,10 @@ const components: Record<typeof format, Partial<PortableTextVueComponents>> = {
             link: ({ value }, { slots }) => h('a', { href: value.href, target: '_blank', class: 'text-muted hover:text-dimmed' }, slots.default?.()),
         },
     },
-}
+};
 
 onMounted(() => {
-    placeholders.value.email = `${legalEmail.value?.username}@${legalEmail.value?.server}.${legalEmail.value?.domain}`;
+    placeholders.value.email = `${email?.username}@${email?.server}.${email?.domain}`;
 });
 </script>
 
