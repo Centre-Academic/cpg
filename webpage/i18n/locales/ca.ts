@@ -1,3 +1,5 @@
+import type { MessageContext } from '@intlify/core-base';
+
 export default {
     section: {
         group: {
@@ -92,30 +94,38 @@ export default {
     },
     page: {
         home: {
+            title: '@:message.home - {name}',
             description: '',
         },
         publications: {
+            title: '@:section.publications.title - {name}',
             description: '',
         },
         technicalContributions: {
+            title: '@:section.technicalContributions.title - {name}',
             description: '',
         },
         scientificDissemination: {
+            title: '@:section.scientificDissemination.title - {name}',
             description: '',
         },
         thesisOffer: {
+            title: '@:section.thesisOffer.title - {name}',
             description: '',
         },
         supervisedTheses: {
+            title: '@:section.supervisedTheses.title - {name}',
             description: '',
         },
         teaching: {
+            title: '@:section.teaching.title - {name}',
             description: '',
         },
         privacyPolicy: {
             capitalName: 'Política de privadesa',
             name: 'política de privadesa',
             description: '',
+            title: ({ linked, named }: MessageContext) => `${linked('page.privacyPolicy.capitalName')}${named('name') ? ` - ${named('name')}` : ''}`,
         },
     },
 };
