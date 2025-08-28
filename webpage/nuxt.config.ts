@@ -59,12 +59,10 @@ export default defineNuxtConfig({
             code: 'en',
             language: 'en-GB',
             name: 'English',
-            files: ['shared.ts', 'en.ts'],
         }, {
             code: 'ca',
             language: 'ca-ES',
             name: 'Català',
-            files: ['shared.ts', 'ca.ts'],
         }],
         baseUrl: `https://${domain}`,
     },
