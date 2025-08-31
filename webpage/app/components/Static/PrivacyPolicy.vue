@@ -17,11 +17,14 @@ if (!privacyPolicy) {
 </script>
 
 <template>
-    <SharedPortableText :text-block="privacyPolicy || []" :placeholderValues="{
-        email: legalEmail || {
-            username: '',
-            server: '',
-            domain: '',
-        },
-    }" />
+    <SharedPortableText
+        :text-block="privacyPolicy || []"
+        :placeholder-values="{
+            email: legalEmail || {
+                username: '',
+                server: '',
+                domain: '',
+            },
+        }"
+    />
 </template>

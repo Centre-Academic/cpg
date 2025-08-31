@@ -5,17 +5,17 @@ const { icons } = useAppConfig();
 const { t } = useI18n();
 const { sm } = useBreakpoints(breakpointsTailwind);
 
-const initializeEmailFields: () => EmailFields = () => ({
+const initializeFormFields: () => FormFields = () => ({
     address: '',
     subject: '',
     title: 'Contact form email received',
     body: '',
     consent: false,
 });
-const emailState = ref<EmailState>({
-    fields: initializeEmailFields(),
+const formState = ref<FormState>({
+    fields: initializeFormFields(),
     reset: function() {
-        this.fields = initializeEmailFields();
+        this.fields = initializeFormFields();
     },
 });
 
@@ -24,7 +24,7 @@ const openedEmailForm = ref(false);
 function close() {
     openedEmailForm.value = false;
     setTimeout(
-        () => emailState.value.error = undefined,
+        () => formState.value.error = undefined,
         500,
     );
 }
@@ -66,8 +66,8 @@ if (import.meta.client && !sm.value) {
                 />
             </div>
 
-            <LayoutFooterContactEmailForm v-if="emailState.error === undefined" v-model="emailState" />
-            <LayoutFooterContactEmailSubmitted v-else :error="emailState.error" @close="close" />
+            <LayoutFooterContactEmailForm v-if="formState.error === undefined" v-model="formState" />
+            <LayoutFooterContactEmailSubmitted v-else :error="formState.error" @close="close" />
         </template>
     </UPopover>
 </template>

@@ -5,7 +5,7 @@ defineProps<{
     thesisTitle: string;
 }>();
 
-const state = defineModel<EmailState>({ required: true });
+const state = defineModel<FormState>({ required: true });
 
 const { t } = useI18n();
 const sendEmail = useSendEmail(state);

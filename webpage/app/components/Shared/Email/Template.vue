@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { Heading, Html, Head, Container, Section, Tailwind, Style } from '@vue-email/components';
 
-const dayjs = useDayjs();
-
 defineProps<{
     title: string;
     email: string;
     subject: string;
     body: string;
+    timestamp: string;
 }>();
 </script>
 
@@ -48,7 +47,7 @@ defineProps<{
             </table>
 
             <Section class="text-center text-sm mt-1">
-                Consent accepted at {{ dayjs().format('YYYY-MM-DD, HH:mm:ss ([GMT]Z)') }}
+                Consent accepted at {{ timestamp }}
             </Section>
         </Container>
     </Html>

@@ -7,7 +7,7 @@
   "scripts": {
     "dev:webpage": "npm run dev --workspace=webpage",
     "dev:cms": "npm run dev --workspace=cms",
-    "ts:webpage": "tsc -p webpage",
+    "ts:webpage": "npx nuxi typecheck webpage",
     "ts:cms": "tsc -p cms",
     "eslint:webpage": "npm run eslint -w webpage",
     "eslint:cms": "npm run eslint -w cms"

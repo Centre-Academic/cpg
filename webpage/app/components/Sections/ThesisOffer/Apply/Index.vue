@@ -5,17 +5,17 @@ const { thesisTitle } = defineProps<{
 
 const { t } = useI18n();
 
-const initializeEmailFields: () => EmailFields = () => ({
+const initializeFormFields: () => FormFields = () => ({
     address: '',
     subject: t('form.apply.subject'),
     title: t('form.apply.subject'),
     body: t('form.apply.body', { thesisTitle }),
     consent: false,
 });
-const emailState = ref<EmailState>({
-    fields: initializeEmailFields(),
+const formState = ref<FormState>({
+    fields: initializeFormFields(),
     reset: function() {
-        this.fields = initializeEmailFields();
+        this.fields = initializeFormFields();
     },
 });
 
@@ -24,7 +24,7 @@ const open = ref(false);
 function close() {
     open.value = false;
     setTimeout(
-        () => emailState.value.error = void 0,
+        () => formState.value.error = void 0,
         500,
     );
 }
@@ -47,8 +47,8 @@ function close() {
         />
 
         <template #body>
-            <SectionsThesisOfferApplyForm v-if="emailState.error === undefined" v-model="emailState" :thesis-title="thesisTitle" />
-            <SectionsThesisOfferApplySubmitted v-else :error="emailState.error" @close="close" />
+            <SectionsThesisOfferApplyForm v-if="formState.error === undefined" v-model="formState" :thesis-title="thesisTitle" />
+            <SectionsThesisOfferApplySubmitted v-else :error="formState.error" @close="close" />
         </template>
     </UModal>
 </template>
