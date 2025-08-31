@@ -1,4 +1,5 @@
 import { projectId, apiVersion, environment, token, domain } from './env';
+import vuePlugin from '@vitejs/plugin-vue';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -8,6 +9,11 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-05-15',
     css: ['~/assets/css/main.css'],
     devtools: { enabled: true },
+    nitro: {
+        rollupConfig: {
+            plugins: [vuePlugin()],
+        },
+    },
     app: {
         head: {
             link: [
@@ -25,25 +31,24 @@ export default defineNuxtConfig({
         '@nuxtjs/i18n',
         '@nuxt/test-utils/module',
         '@pinia/nuxt',
-        'nuxt-mail',
         '@nuxt/eslint',
     ],
     runtimeConfig: {
         sanity: {
             token,
         },
-        mail: {
-            message: {
-                to: process.env.NUXT_MAIL_MESSAGE_TO,
+        nodemailer: {
+            envelope: {
+                to: process.env.NUXT_NODEMAILER_ENVELOPE_TO,
             },
             smtp: {
                 host: 'smtp.gmail.com',
                 port: 587,
                 auth: {
-                    user: process.env.NUXT_MAIL_SMTP_AUTH_USER,
-                    pass: process.env.NUXT_MAIL_SMTP_AUTH_PASS,
+                    user: process.env.NUXT_NODEMAILER_SMTP_AUTH_USER,
+                    pass: process.env.NUXT_NODEMAILER_SMTP_AUTH_PASS,
                 },
-            },
+            }
         },
     },
     sanity: {

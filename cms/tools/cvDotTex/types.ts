@@ -15,8 +15,9 @@ import type { PortableTextBlock } from '@portabletext/types';
 
 type Internal = '_id' | '_type' | '_createdAt' | '_updatedAt' | '_rev';
 
-export type PersonalInformationAndAbout = PersonalInformation & Omit<About, Internal |'presentation'> & {
+export type PersonalInformationAndAbout = Omit<PersonalInformation, Internal | 'emails'> & Omit<About, Internal | 'presentation'> & {
     presentation: PortableTextBlock[];
+    email: string;
 }
 
 export type CTechnicalContribution = Omit<TechnicalContribution, Internal | 'description'> & {

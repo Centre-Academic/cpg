@@ -18,7 +18,7 @@ export type ObfuscatedEmail = {
     domain: string;
 }
 
-export type EmailFields = {
+export type FormFields = {
     address: string;
     subject: string;
     title: string;
@@ -26,10 +26,10 @@ export type EmailFields = {
     consent: boolean;
 };
 
-export type EmailState = {
-    fields: EmailFields,
+export type FormState = {
+    fields: FormFields,
     error?: boolean;
     reset: () => void;
-}
+};
 
 export type StaticText = PortableTextBlock[];

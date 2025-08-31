@@ -2,7 +2,8 @@
 import { breakpointsTailwind } from '@vueuse/core';
 
 const { sm } = useBreakpoints(breakpointsTailwind, { ssrWidth: breakpointsTailwind.sm });
-const { locales, setLocale, locale: currentLocale } = useI18n();
+// Unable to fix "TS2339: Property 'setLocale' does not exist on type 'Composer<...>'"
+const { locales, setLocale, locale: currentLocale } = useI18n() as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const { icons } = useAppConfig();
 </script>

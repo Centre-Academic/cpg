@@ -6,8 +6,8 @@ const section = useState<Section>('section');
 const localePath = useLocalePath();
 const { t } = useI18n();
 
-const { root: { sections } }  = useAppConfig();
-const menu = computed(() => Object.entries(Object.groupBy(sections, ({ group }) => group)).map(([ group, sections ]) => ({
+const { root: { sections: appSections } }  = useAppConfig();
+const menu = computed(() => Object.entries(Object.groupBy(appSections, ({ group }) => group)).map(([ group, sections ]) => ({
     group,
     sections: sections?.map<NavigationMenuItem>(({ name, icon }) => ({
         label: t(`section.${name}.title`),
