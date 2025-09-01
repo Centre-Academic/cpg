@@ -11,22 +11,24 @@ defineI18nRoute({
 </script>
 
 <template>
-    <div class="h-[320px] sm:h-[500px] bg-[url(/assets/img/cristian.jpg)] bg-no-repeat bg-cover lg:bg-right transition-[height] duration-300" />
+    <div>
+        <div class="h-[320px] sm:h-[500px] bg-[url(/assets/img/cristian.jpg)] bg-no-repeat bg-cover lg:bg-right transition-[height] duration-300 shadow-lg" />
 
-    <UContainer class="mt-10 flex flex-col gap-10 sm:gap-20 items-center -my-7">
-        <HomePresentation />
+        <UContainer class="mt-10 flex flex-col gap-10 sm:gap-20 items-center -my-7">
+            <HomePresentation />
 
-        <HomePublications />
+            <HomePublications />
 
-        <HomeTechnicalContributions />
+            <HomeTechnicalContributions />
 
-        <HomeScientificDissemination />
+            <HomeScientificDissemination />
 
-        <HomeThesisOffer />
+            <HomeThesisOffer />
 
-        <HomeSupervisedTheses />
+            <HomeSupervisedTheses />
 
-        <HomeTeaching />
-    </UContainer>
+            <HomeTeaching />
+        </UContainer>
+    </div>
 </template>
 
