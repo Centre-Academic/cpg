@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const tenant = useState<Tenant>('tenant');
 
 const { data: courses } = await useFetchContent<Course[]>(getContentQuery('teaching', {
     filter: groq`
@@ -29,7 +30,7 @@ const { data: courses } = await useFetchContent<Course[]>(getContentQuery('teach
         >
             <i18n-t keypath="message.noActiveCourses" tag="div" scope="global">
                 <template #link>
-                    <ULink :to="localePath('teaching')" class="cursor-pointer">{{ $t('message.allCourses') }}</ULink>
+                    <ULink :to="localePath(`${tenant}-teaching`)" class="cursor-pointer">{{ $t('message.allCourses') }}</ULink>
                 </template>
             </i18n-t>
         </UCard>
