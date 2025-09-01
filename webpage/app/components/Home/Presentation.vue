@@ -8,22 +8,17 @@ const { data: about } = await useFetchContent<About>(query);
 </script>
 
 <template>
-    <div class="grid grid-cols-1 md:grid-cols-2 pt-12 md:pt-24">
-        <div>
-            <img src="@/assets/img/man-with-dog.png" class="mx-auto">
-        </div>
-        <div class="flex flex-col gap-5 md:text-right md:order-first">
-            <h3 class="flex flex-col">
-                <span class="font-bold text-2xl">
+        <div class="w-full lg:w-3/4 mx-auto rounded-lg sm:rounded-2xl p-[1.5px] sm:p-[2.5px] bg-gradient-to-b from-primary-700 to-transparent to-40% transition-[width] duration-300">
+            <UContainer class="p-4 sm:px-4 lg:px-4 rounded-[calc(0.5rem-1.5px)] sm:rounded-[calc(1rem-3px)] bg-linear-178 sm:bg-linear-180 from-primary-200 from-20% sm:from-35% to-transparent to-75%">
+                <h1 class="font-bold text-2xl sm:text-3xl transition-[font-size]">
                     {{ firstName }}
-                </span>
-                <span class="font-black text-5xl">
+                </h1>
+                <h2 class="font-black text-4xl sm:text-5xl transition-[font-size]">
                     {{ lastName }}
-                </span>
-            </h3>
-            <div>
-                <SharedPortableText :text-block="about?.overview" format="tech" />
-            </div>
+                </h2>
+                <div class="mt-4">
+                    <SharedPortableText :text-block="about?.overview" format="tech" />
+                </div>
+            </UContainer>
         </div>
-    </div>
 </template>

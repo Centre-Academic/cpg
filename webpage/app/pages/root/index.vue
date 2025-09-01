@@ -11,7 +11,9 @@ defineI18nRoute({
 </script>
 
 <template>
-    <UContainer class="flex flex-col gap-10 sm:gap-20 items-center">
+    <div class="h-[320px] sm:h-[500px] bg-[url(/assets/img/cristian.jpg)] bg-no-repeat bg-cover lg:bg-right transition-[height] duration-300" />
+
+    <UContainer class="mt-10 flex flex-col gap-10 sm:gap-20 items-center -my-7">
         <HomePresentation />
 
         <HomePublications />
