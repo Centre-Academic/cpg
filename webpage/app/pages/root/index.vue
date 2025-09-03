@@ -12,7 +12,7 @@ defineI18nRoute({
 
 <template>
     <div>
-        <div class="h-[320px] sm:h-[500px] bg-[url(/assets/img/cristian.jpg)] bg-no-repeat bg-cover lg:bg-right transition-[height] duration-300 shadow-lg" />
+        <HomeImage />
 
         <UContainer class="mt-10 flex flex-col gap-10 sm:gap-20 items-center -my-7">
             <HomePresentation />
@@ -31,4 +31,3 @@ defineI18nRoute({
         </UContainer>
     </div>
 </template>
-

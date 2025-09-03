@@ -32,6 +32,7 @@ export default defineNuxtConfig({
         '@nuxt/test-utils/module',
         '@pinia/nuxt',
         '@nuxt/eslint',
+        '@nuxt/image',
     ],
     runtimeConfig: {
         sanity: {
@@ -70,5 +71,43 @@ export default defineNuxtConfig({
             name: 'Català',
         }],
         baseUrl: `https://${domain}`,
+    },
+    image: {
+        provider: 'sanity',
+        sanity: {
+            projectId,
+            dataset: environment,
+        },
+        presets: {
+            mobile: {
+                modifiers: {
+                    w: 900,
+                    h: 600,
+                    'fp-x': 0.39,
+                    q: 50,
+                },
+            },
+            tablet: {
+                modifiers: {
+                    w: 1500,
+                    q: 50,
+                    // sharp: 20,
+                },
+            },
+            laptop: {
+                modifiers: {
+                    w: 1500,
+                    q: 50,
+                    sharp: 20,
+                },
+            },
+            desktop: {
+                modifiers: {
+                    w: 2000,
+                    q: 50,
+                    sharp: 20,
+                },
+            },
+        },
     },
 });
