@@ -6,10 +6,8 @@ export default defineCliConfig({
         projectId,
         dataset: environment,
     },
-    /**
-     * Enable auto-updates for studios.
-     * Learn more at https://www.sanity.io/docs/cli#auto-updates
-     */
-    autoUpdates: true,
-    studioHost: 'cpg-cms',
+    deployment: {
+        appId: 'cxul1j0e94zu9mm3cdsky9vo',
+        autoUpdates: true,
+    },
 });
