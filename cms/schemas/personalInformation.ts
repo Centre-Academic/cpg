@@ -16,6 +16,10 @@ export const personalInformation = defineType({
             validation: rule => rule.required(),
         }),
         defineField({
+            name: 'cover',
+            type: 'image',
+        }),
+        defineField({
             name: 'surname',
             title: 'Surname',
             type: 'string',

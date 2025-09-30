@@ -355,6 +355,18 @@ export type PersonalInformation = {
   _updatedAt: string
   _rev: string
   name: string
+  cover?: {
+    asset?: {
+      _ref: string
+      _type: 'reference'
+      _weak?: boolean
+      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+    }
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
   surname: string
   birthYear: string
   location: {
