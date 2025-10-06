@@ -5,15 +5,15 @@
   "main": "package.json",
   "license": "UNLICENSED",
   "scripts": {
-    "dev:webpage": "npm run dev --workspace=webpage",
+    "dev:web": "npm run dev --workspace=web",
     "dev:cms": "npm run dev --workspace=cms",
-    "ts:webpage": "npx nuxi typecheck webpage",
+    "ts:web": "npx nuxi typecheck web",
     "ts:cms": "tsc -p cms",
-    "eslint:webpage": "npm run eslint -w webpage",
+    "eslint:web": "npm run eslint -w web",
     "eslint:cms": "npm run eslint -w cms"
   },
   "workspaces": [
-    "webpage",
+    "web",
     "cms"
   ]
 }

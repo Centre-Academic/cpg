@@ -1,22 +1,22 @@
-webpage-ts-test:
+web-ts-test:
   stage: test
   image: node
   script:
     - npm i
-    - npm run ts:webpage
+    - npm run ts:web
 
-webpage-lint-test:
+web-lint-test:
   stage: test
   image: node
   script:
     - npm i
-    - npm run eslint -w webpage
+    - npm run eslint -w web
 
-webpage-unit-test:
+web-unit-test:
   stage: test
   variables:
     NUXT_MAIL_MESSAGE_TO: some@email.com
   image: node
   script:
     - npm i
-    - npm run test -w webpage
+    - npm run test -w web

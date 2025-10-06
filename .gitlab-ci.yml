@@ -24,10 +24,10 @@ include:
     rules:
       - changes:
         - 'cms/*'
-  - local: '/webpage/.gitlab-ci.yml'
+  - local: '/web/.gitlab-ci.yml'
     rules:
       - changes:
-        - 'webpage/*'
+        - 'web/*'
 
 null-job:
   stage: .pre
