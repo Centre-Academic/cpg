@@ -33,7 +33,6 @@ const coverImageUrl = computed(() =>
             :style="{
                 backgroundImage: `url(${coverImageUrl})`,
             }"
-        >
-        </div>
+        />
     </ClientOnly>
 </template>

@@ -2,7 +2,7 @@
 import type { Course } from '#shared/types/content';
 
 defineProps<Course>();
-const { t, } = useI18n();
+const { t } = useI18n();
 
 const section = useState<Section>('section');
 </script>
@@ -19,7 +19,8 @@ const section = useState<Section>('section');
                     </UBadge>
                 </div>
                 <div class="text-sm">
-                    {{ programme }}, <span class="italic">{{ school }}</span>
+                    <template v-if="!!programme">{{ programme }}, </template>
+                    <span class="italic">{{ school }}</span>
                 </div>
             </div>
 
