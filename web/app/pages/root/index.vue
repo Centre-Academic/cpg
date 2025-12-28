@@ -14,7 +14,7 @@ defineI18nRoute({
     <div>
         <HomeImage />
 
-        <UContainer class="mt-10 flex flex-col gap-10 sm:gap-20 items-center -my-7">
+        <UContainer class="flex flex-col gap-10 sm:gap-20 items-center">
             <HomePresentation />
 
             <HomePublications />

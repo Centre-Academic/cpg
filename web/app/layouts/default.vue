@@ -31,7 +31,7 @@ useSeoMeta({
         >
             <LayoutHeader v-if="page !== 'home'" />
 
-            <div class="flex-grow-1">
+            <div class="grow">
                 <slot />
             </div>
 
