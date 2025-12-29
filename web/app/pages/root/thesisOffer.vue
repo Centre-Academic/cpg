@@ -13,7 +13,7 @@ const { data: thesisOffer } = await useFetchContent<ThesisOffer[]>(
     getContentQuery('thesisOffer'),
     {},
     {
-        transform: input => contentToPlain(input, ['title', 'abstract', 'supervisors', 'type', 'studentProfile']),
+        transform: input => contentToPlain(input, ['title', 'abstract', 'supervisors', 'degrees', 'studentProfile']),
     },
 );
 

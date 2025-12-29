@@ -82,7 +82,7 @@ export default {
         'supervisors': supervisors[]->{
             'name': firstName + ' ' + lastName,
         }.name,
-        'type': type[0],
+        'degree': degrees[0],
         'university': university->name + ' (' + university->acronym + ')',
     }`,
     teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){

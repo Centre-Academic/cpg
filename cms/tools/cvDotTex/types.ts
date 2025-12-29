@@ -24,9 +24,9 @@ export type CTechnicalContribution = Omit<TechnicalContribution, Internal | 'des
     description: PortableTextBlock[];
 }
 
-export type CThesis = Omit<Thesis, Internal | 'defense' | 'type' | 'supervisors'> & {
+export type CThesis = Omit<Thesis, Internal | 'defense' | 'degrees' | 'supervisors'> & {
     defenseDate: string;
-    type: string;
+    degree: string;
     supervisors: string[];
 }
 

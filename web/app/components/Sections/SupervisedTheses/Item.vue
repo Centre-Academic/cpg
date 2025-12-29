@@ -74,7 +74,7 @@ async function dayjsLocale(locale: string) {
                 :to="url"
                 target="_blank"
             />
-            <UBadge size="md" variant="soft" class="rounded-full order-last">{{ t(`message.${type}Thesis`) }}</UBadge>
+            <UBadge size="md" variant="soft" class="rounded-full order-last">{{ t(`message.${degree}Thesis`) }}</UBadge>
         </div>
     </UCard>
 </template>
