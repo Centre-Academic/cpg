@@ -6,10 +6,10 @@ const me = 'Cristian Pachón-García';
 const commaSeparatedList = (list: string[], T: Translator) => list.join(', ').replace(/, ([^,]*$)/, ` ${T.and} $1`);
 
 const thesisEntry = (
-    { title, student, defenseDate, supervisors, type, university }: CThesis,
+    { title, student, defenseDate, supervisors, degree, university }: CThesis,
     T: Translator,
     languageId: string,
-) => `\\textbf{${title}}, ${T[type]}\\hspace*{\\fill} ${(new Intl.DateTimeFormat(languageId, { year: 'numeric', month: 'long' })).format(new Date(defenseDate))}\\par
+) => `\\textbf{${title}}, ${T[degree]}\\hspace*{\\fill} ${(new Intl.DateTimeFormat(languageId, { year: 'numeric', month: 'long' })).format(new Date(defenseDate))}\\par
 {\\centering\\parbox[t]{0.90\\textwidth}{
 \\textsf{${T.student}:} ${student}. \\textsf{${T.cosupervisedWith}} ${
     commaSeparatedList(

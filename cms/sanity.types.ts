@@ -20,11 +20,19 @@ export type StaticContent = {
   _updatedAt: string
   _rev: string
   name: Slug
-  text: Array<
-    {
-      _key: string
-    } & InternationalizedArrayNeutralTextValue
-  >
+  text: InternationalizedArrayNeutralText
+}
+
+export type InternationalizedArrayNeutralText = Array<
+  {
+    _key: string
+  } & InternationalizedArrayNeutralTextValue
+>
+
+export type Slug = {
+  _type: 'slug'
+  current: string
+  source?: string
 }
 
 export type TechText = Array<{
@@ -65,6 +73,13 @@ export type NeutralText = Array<{
   _key: string
 }>
 
+export type InstitutionReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'institution'
+}
+
 export type Teaching = {
   _id: string
   _type: 'teaching'
@@ -73,29 +88,24 @@ export type Teaching = {
   _rev: string
   academicYear: number
   semester: 1 | 2
-  subject: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
+  subject: InternationalizedArrayString
   hours: number
-  programme: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  school: {
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'institution'
-  }
-  description?: Array<
-    {
-      _key: string
-    } & InternationalizedArrayTechTextValue
-  >
+  programme: InternationalizedArrayString
+  school: InstitutionReference
+  description?: InternationalizedArrayTechText
 }
+
+export type InternationalizedArrayTechText = Array<
+  {
+    _key: string
+  } & InternationalizedArrayTechTextValue
+>
+
+export type InternationalizedArrayString = Array<
+  {
+    _key: string
+  } & InternationalizedArrayStringValue
+>
 
 export type Recognition = {
   _id: string
@@ -104,12 +114,7 @@ export type Recognition = {
   _updatedAt: string
   _rev: string
   title: string
-  organisation: {
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'institution'
-  }
+  organisation: InstitutionReference
   date: string
 }
 
@@ -122,24 +127,11 @@ export type Talk = {
   title: string
   url?: string
   event?: string
-  organiser?: {
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'institution'
-  }
+  organiser?: InstitutionReference
   location: {
     online: boolean
-    city: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
-    country: Array<
-      {
-        _key: string
-      } & InternationalizedArrayStringValue
-    >
+    city: InternationalizedArrayString
+    country: InternationalizedArrayString
   }
   date: string
   type: 'congress' | 'seminar' | 'workshop'
@@ -153,6 +145,13 @@ export type ThesisLinkList = Array<{
   _key: string
 }>
 
+export type PersonReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'person'
+}
+
 export type Thesis = {
   _id: string
   _type: 'thesis'
@@ -160,51 +159,25 @@ export type Thesis = {
   _updatedAt: string
   _rev: string
   title: string
-  abstract: Array<
+  abstract: InternationalizedArrayTechText
+  degrees: Array<string>
+  studentProfile: InternationalizedArrayString
+  programme?: InternationalizedArrayString
+  supervisors: Array<
     {
       _key: string
-    } & InternationalizedArrayTechTextValue
+    } & PersonReference
   >
-  type: Array<string>
-  studentProfile: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  programme?: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
-  supervisors: Array<{
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    _key: string
-    [internalGroqTypeReferenceTo]?: 'person'
-  }>
-  student?: {
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'person'
-  }
-  university?: {
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    [internalGroqTypeReferenceTo]?: 'institution'
-  }
+  student?: PersonReference
+  university?: InstitutionReference
   links?: ThesisLinkList
   defense?: {
     date?: string
-    committee?: Array<{
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      _key: string
-      [internalGroqTypeReferenceTo]?: 'person'
-    }>
+    committee?: Array<
+      {
+        _key: string
+      } & PersonReference
+    >
     score?: number
     cumlaude?: boolean
   }
@@ -240,11 +213,7 @@ export type TechnicalContribution = {
   _rev: string
   title: string
   language: 'python' | 'r'
-  description: Array<
-    {
-      _key: string
-    } & InternationalizedArrayTechTextValue
-  >
+  description: InternationalizedArrayTechText
   url: string
   date: string
 }
@@ -263,19 +232,13 @@ export type Publication = {
   _updatedAt: string
   _rev: string
   title: string
-  abstract: Array<
+  abstract: InternationalizedArrayTechText
+  date: string
+  authors: Array<
     {
       _key: string
-    } & InternationalizedArrayTechTextValue
+    } & PersonReference
   >
-  date: string
-  authors: Array<{
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    _key: string
-    [internalGroqTypeReferenceTo]?: 'person'
-  }>
   journal: string
   location: string
   doi: string
@@ -290,20 +253,18 @@ export type Experience = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  title: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
+  title: InternationalizedArrayString
   company: string
   start: string
   end?: string
-  description: Array<
-    {
-      _key: string
-    } & InternationalizedArrayTextValue
-  >
+  description: InternationalizedArrayText
 }
+
+export type InternationalizedArrayText = Array<
+  {
+    _key: string
+  } & InternationalizedArrayTextValue
+>
 
 export type Education = {
   _id: string
@@ -311,27 +272,17 @@ export type Education = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  title: Array<
-    {
-      _key: string
-    } & InternationalizedArrayStringValue
-  >
+  title: InternationalizedArrayString
   start: string
   end?: string
   thesis?: string
-  advisors?: Array<{
-    _ref: string
-    _type: 'reference'
-    _weak?: boolean
-    _key: string
-    [internalGroqTypeReferenceTo]?: 'person'
-  }>
-  programme?: string
-  department?: Array<
+  advisors?: Array<
     {
       _key: string
-    } & InternationalizedArrayStringValue
+    } & PersonReference
   >
+  programme?: string
+  department?: InternationalizedArrayString
   university?: string
 }
 
@@ -348,6 +299,13 @@ export type About = {
   languageCode: 'en' | 'ca'
 }
 
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+}
+
 export type PersonalInformation = {
   _id: string
   _type: 'personalInformation'
@@ -356,12 +314,7 @@ export type PersonalInformation = {
   _rev: string
   name: string
   cover?: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
+    asset?: SanityImageAssetReference
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
@@ -389,6 +342,22 @@ export type PersonalInformation = {
   }>
 }
 
+export type SanityImageCrop = {
+  _type: 'sanity.imageCrop'
+  top: number
+  bottom: number
+  left: number
+  right: number
+}
+
+export type SanityImageHotspot = {
+  _type: 'sanity.imageHotspot'
+  x: number
+  y: number
+  height: number
+  width: number
+}
+
 export type InternationalizedArrayTechTextValue = {
   _type: 'internationalizedArrayTechTextValue'
   value?: TechText
@@ -408,30 +377,6 @@ export type InternationalizedArrayStringValue = {
   _type: 'internationalizedArrayStringValue'
   value?: string
 }
-
-export type InternationalizedArrayTechText = Array<
-  {
-    _key: string
-  } & InternationalizedArrayTechTextValue
->
-
-export type InternationalizedArrayNeutralText = Array<
-  {
-    _key: string
-  } & InternationalizedArrayNeutralTextValue
->
-
-export type InternationalizedArrayText = Array<
-  {
-    _key: string
-  } & InternationalizedArrayTextValue
->
-
-export type InternationalizedArrayString = Array<
-  {
-    _key: string
-  } & InternationalizedArrayStringValue
->
 
 export type SanityImagePaletteSwatch = {
   _type: 'sanity.imagePaletteSwatch'
@@ -459,20 +404,15 @@ export type SanityImageDimensions = {
   aspectRatio: number
 }
 
-export type SanityImageHotspot = {
-  _type: 'sanity.imageHotspot'
-  x: number
-  y: number
-  height: number
-  width: number
-}
-
-export type SanityImageCrop = {
-  _type: 'sanity.imageCrop'
-  top: number
-  bottom: number
-  left: number
-  right: number
+export type SanityImageMetadata = {
+  _type: 'sanity.imageMetadata'
+  location?: Geopoint
+  dimensions?: SanityImageDimensions
+  palette?: SanityImagePalette
+  lqip?: string
+  blurHash?: string
+  hasAlpha?: boolean
+  isOpaque?: boolean
 }
 
 export type SanityFileAsset = {
@@ -495,6 +435,13 @@ export type SanityFileAsset = {
   path?: string
   url?: string
   source?: SanityAssetSourceData
+}
+
+export type SanityAssetSourceData = {
+  _type: 'sanity.assetSourceData'
+  name?: string
+  id?: string
+  url?: string
 }
 
 export type SanityImageAsset = {
@@ -520,17 +467,6 @@ export type SanityImageAsset = {
   source?: SanityAssetSourceData
 }
 
-export type SanityImageMetadata = {
-  _type: 'sanity.imageMetadata'
-  location?: Geopoint
-  dimensions?: SanityImageDimensions
-  palette?: SanityImagePalette
-  lqip?: string
-  blurHash?: string
-  hasAlpha?: boolean
-  isOpaque?: boolean
-}
-
 export type Geopoint = {
   _type: 'geopoint'
   lat?: number
@@ -538,27 +474,20 @@ export type Geopoint = {
   alt?: number
 }
 
-export type Slug = {
-  _type: 'slug'
-  current: string
-  source?: string
-}
-
-export type SanityAssetSourceData = {
-  _type: 'sanity.assetSourceData'
-  name?: string
-  id?: string
-  url?: string
-}
-
 export type AllSanitySchemaTypes =
   | StaticContent
+  | InternationalizedArrayNeutralText
+  | Slug
   | TechText
   | NeutralText
+  | InstitutionReference
   | Teaching
+  | InternationalizedArrayTechText
+  | InternationalizedArrayString
   | Recognition
   | Talk
   | ThesisLinkList
+  | PersonReference
   | Thesis
   | Institution
   | Person
@@ -566,26 +495,24 @@ export type AllSanitySchemaTypes =
   | PublicationLinkList
   | Publication
   | Experience
+  | InternationalizedArrayText
   | Education
   | About
+  | SanityImageAssetReference
   | PersonalInformation
+  | SanityImageCrop
+  | SanityImageHotspot
   | InternationalizedArrayTechTextValue
   | InternationalizedArrayNeutralTextValue
   | InternationalizedArrayTextValue
   | InternationalizedArrayStringValue
-  | InternationalizedArrayTechText
-  | InternationalizedArrayNeutralText
-  | InternationalizedArrayText
-  | InternationalizedArrayString
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
-  | SanityImageHotspot
-  | SanityImageCrop
-  | SanityFileAsset
-  | SanityImageAsset
   | SanityImageMetadata
-  | Geopoint
-  | Slug
+  | SanityFileAsset
   | SanityAssetSourceData
+  | SanityImageAsset
+  | Geopoint
+
 export declare const internalGroqTypeReferenceTo: unique symbol

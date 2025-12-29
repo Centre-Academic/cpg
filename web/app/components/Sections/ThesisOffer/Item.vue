@@ -43,12 +43,12 @@ const commaSeparatedSupervisors = computed(() => supervisorsWithoutMe.value.join
         <div class="flex flex-row justify-end items-center gap-2">
             <span class="text-sm">{{ t('message.aimedAt') }}:</span>
             <UBadge
-                v-for="(type, index) in type"
+                v-for="(degree, index) in degrees"
                 :key="index"
                 size="md"
                 variant="soft"
                 class="rounded-full"
-            >{{ t(`message.${type}`) }}</UBadge>
+            >{{ t(`message.${degree}`) }}</UBadge>
             <SectionsThesisOfferApply :thesis-title="title" />
         </div>
     </UCard>

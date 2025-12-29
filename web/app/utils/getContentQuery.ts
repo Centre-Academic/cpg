@@ -38,7 +38,7 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
             'name': firstName + ' ' + lastName,
         }.name,
         'university': university->name + ' (' + university->acronym + ')',
-        'type': type[0],
+        'degree': degrees[0],
         links,
     }`,
     teaching: ({ filter, order }) => groq`*[_type == 'teaching'${filter || ''}] | order(${order || ''}) {
@@ -61,7 +61,7 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
         'supervisors': supervisors[]->{
             'name': firstName + ' ' + lastName,
         }.name,
-        type,
+        degrees,
         'studentProfile': studentProfile[_key == $languageCode][0].value,
     }`,
 };

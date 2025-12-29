@@ -35,7 +35,7 @@ export const thesis = defineType({
                 .custom<Thesis['abstract']>(validations.required),
         }),
         defineField({
-            name: 'type',
+            name: 'degrees',
             type: 'array',
             of: [{ type: 'string' }],
             options: {
