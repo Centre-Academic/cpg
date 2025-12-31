@@ -13,7 +13,10 @@ const { data: publications } = await useFetchContent<Publication[]>(
     getContentQuery('publication'),
     {},
     {
-        transform: input => contentToPlain(input, ['title', 'abstract', 'authors', 'date', 'type']),
+        transform: (response) => ({
+          ...response,
+          data: contentToPlain<Publication>(response.data || [], ['title', 'abstract', 'authors', 'date', 'type']),
+        }),
     },
 );
 

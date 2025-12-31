@@ -15,7 +15,10 @@ const { data: courses } = await useFetchContent<Course[]>(
     }),
     {},
     {
-        transform: input => contentToPlain(input, ['academicYear', 'subject', 'programme', 'school', 'description']),
+        transform: (response) => ({
+          ...response,
+          data: contentToPlain<Course>(response.data || [], ['academicYear', 'subject', 'programme', 'school', 'description']),
+        }),
     },
 );
 
