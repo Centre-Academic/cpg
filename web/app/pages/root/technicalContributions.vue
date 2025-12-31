@@ -10,11 +10,14 @@ defineI18nRoute({
 });
 
 const { data: technicalContributions } = await useFetchContent<TechnicalContribution[]>(
-    getContentQuery('technicalContribution'),
-    {},
-    {
-        transform: input => contentToPlain(input, ['title', 'description']),
-    },
+  getContentQuery('technicalContribution'),
+  {},
+  {
+    transform: (response) => ({
+      ...response,
+      data: contentToPlain<TechnicalContribution>(response.data || [], ['title', 'description']),
+    }),
+  },
 );
 
 const filter = ref('');

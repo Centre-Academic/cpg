@@ -15,7 +15,10 @@ const { data: talks } = await useFetchContent<Talk[]>(
     getContentQuery('talk'),
     { online: t('message.online') },
     {
-        transform: input => contentToPlain(input, ['title', 'location', 'date', 'event', 'organiser', 'url']),
+        transform: (response) => ({
+          ...response,
+          data: contentToPlain<Talk>(response.data || [], ['title', 'location', 'date', 'event', 'organiser', 'url']),
+        }),
     },
 );
 

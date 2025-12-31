@@ -13,7 +13,10 @@ const { data: supervisedTheses } = await useFetchContent<SupervisedThesis[]>(
     getContentQuery('supervisedThesis'),
     {},
     {
-        transform: input => contentToPlain(input, ['title', 'abstract', 'defenseDate', 'supervisors', 'university', 'degree']),
+        transform: (response) => ({
+          ...response,
+          data: contentToPlain<SupervisedThesis>(response.data || [], ['title', 'abstract', 'defenseDate', 'supervisors', 'university', 'degree']),
+        }),
     },
 );
 
