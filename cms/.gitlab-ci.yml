@@ -1,6 +1,6 @@
-cms-ts-test:
+cms-typecheck-test:
   stage: test
   image: node
   script:
     - npm i
-    - npm run ts:cms
+    - npm run typecheck:cms
