@@ -1,4 +1,4 @@
-cms-typecheck-test:
+cms-typecheck:
   stage: test
   image: node
   script:
