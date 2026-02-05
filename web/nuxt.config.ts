@@ -11,12 +11,6 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   devtools: { enabled: true },
 
-  vite: {
-    optimizeDeps: {
-      include: ['react-compiler-runtime', 'react', 'react-dom'], // workaround to fix nuxtjs/sanity error
-    },
-  },
-
   nitro: {
     rollupConfig: {
       plugins: [vuePlugin()],
