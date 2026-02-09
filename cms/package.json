@@ -10,26 +10,27 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
+    "typecheck": "tsc",
     "eslint": "eslint"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
-    "@portabletext/types": "^4.0.0",
-    "@sanity/vision": "^5.1.0",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "sanity": "^5.1.0",
-    "sanity-plugin-internationalized-array": "^3.0.1",
-    "styled-components": "^6.1.19"
+    "@portabletext/types": "^4.0.1",
+    "@sanity/vision": "^5.8.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sanity": "^5.8.1",
+    "sanity-plugin-internationalized-array": "^4.0.0",
+    "styled-components": "^6.3.9"
   },
   "devDependencies": {
-    "@sanity/eslint-config-studio": "^5.0.2",
-    "@types/react": "^19.2.7",
-    "eslint": "^9.39.2",
-    "prettier": "^3.0.2",
-    "typescript": "^5.8.3"
+    "@sanity/eslint-config-studio": "^6.0.0",
+    "@types/react": "^19.2.13",
+    "eslint": "^10.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
   },
   "prettier": {
     "semi": false,

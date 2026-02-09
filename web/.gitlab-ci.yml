@@ -1,22 +1,22 @@
-web-ts-test:
+web-typecheck:
   stage: test
   image: node
   script:
     - npm i
-    - npm run ts:web
+    - npm run typecheck:web
 
-web-lint-test:
+web-eslint:
   stage: test
   image: node
   script:
     - npm i
-    - npm run eslint -w web
+    - npm run eslint:web
 
-web-unit-test:
+web-test:
   stage: test
   variables:
     NUXT_MAIL_MESSAGE_TO: some@email.com
   image: node
   script:
     - npm i
-    - npm run test -w web
+    - npm run test:web
