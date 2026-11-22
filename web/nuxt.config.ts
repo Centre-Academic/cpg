@@ -30,7 +30,6 @@ export default defineNuxtConfig({
     '@nuxtjs/sanity',
     'dayjs-nuxt',
     '@nuxtjs/i18n',
-    '@nuxt/test-utils/module',
     '@nuxt/eslint',
     '@nuxt/image',
   ],
