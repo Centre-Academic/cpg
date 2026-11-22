@@ -67,7 +67,7 @@ async function dayjsLocale(locale: string) {
                 v-for="({ source, url }, index) in links"
                 :key="index"
                 :icon="supervisedThesisIcons[source]"
-                size="xl"
+                size="xs"
                 variant="soft"
                 class="p-1.5 rounded-full"
                 :class="`order-${Object.keys(supervisedThesisIcons).indexOf(source) + 1}`"

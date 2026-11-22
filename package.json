@@ -5,16 +5,11 @@
   "main": "package.json",
   "license": "UNLICENSED",
   "scripts": {
-    "dev:web": "npm run dev --workspace=web",
-    "dev:cms": "npm run dev --workspace=cms",
+    "dev:web": "pnpm --filter './web' run dev",
+    "dev:cms": "pnpm --filter './cms' run dev",
     "typecheck:web": "npx nuxi typecheck web",
     "typecheck:cms": "tsc -p cms",
-    "eslint:web": "npm run eslint -w web",
-    "eslint:cms": "npm run eslint -w cms",
-    "test:web": "npm run test -w web"
-  },
-  "workspaces": [
-    "web",
-    "cms"
-  ]
+    "eslint:web": "pnpm --filter './web' run eslint -w web",
+    "eslint:cms": "pnpm --filter './cms' run eslint -w cms",
+    "test:web": "pnpm --filter './web' run test -w web"
 }

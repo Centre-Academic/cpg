@@ -19,6 +19,7 @@
   "dependencies": {
     "@portabletext/types": "^4.0.1",
     "@sanity/icons": "^5.4.0",
+    "@sanity/ui": "^4.4.12",
     "@sanity/vision": "^6.24.0",
     "react": "^19.2.4",
     "react-dom": "^19.3.1",

@@ -32,7 +32,6 @@ const technicalContributionIcons: Record<string, string> = {
             :title="t('message.viewSource', { language: capitalize(language) })"
             :icon="technicalContributionIcons[language]"
             variant="link"
-            size="xl"
             :to="url"
             target="_blank"
             class="p-0 self-end"
