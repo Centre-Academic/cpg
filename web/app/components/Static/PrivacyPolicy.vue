@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: privacyPolicy } = await useFetchContent<StaticText>(
-  groq`*[_type == 'staticContent' && name.current == 'privacy-policy'][0].text[language == $languageCode || _key == $languageCode][0].value`,
+  groq`*[_type == 'staticContent' && name.current == 'privacy-policy'][0].text[language == $languageCode][0].value`,
 );
 
 const { data: legalEmail } = await useFetchContent<ObfuscatedEmail>(

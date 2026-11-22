@@ -18,7 +18,7 @@ export default {
     languagesLevel,
   }`,
   education: `*[_type == 'education']|order(start desc){
-    'title': title[language == $language || _key == $language][0].value,
+    'title': title[language == $language][0].value,
     start,
     end,
     thesis,
@@ -26,7 +26,7 @@ export default {
       'name': firstName + ' ' + lastName,
     }.name,
     programme,
-    'department': department[language == $language || _key == $language][0].value,
+    'department': department[language == $language][0].value,
     university,
   }`,
   publications: `*[_type == 'publication']|order(date desc){
@@ -48,8 +48,8 @@ export default {
     'organiser': organiser->acronym,
     'location': location{
       online,
-      'city': city[language == $language || _key == $language][0].value,
-      'country': country[language == $language || _key == $language][0].value,
+      'city': city[language == $language][0].value,
+      'country': country[language == $language][0].value,
     },
     date,
   }`,
@@ -60,8 +60,8 @@ export default {
     'organiser': organiser->acronym,
     'location': location{
       online,
-      'city': city[language == $language || _key == $language][0].value,
-      'country': country[language == $language || _key == $language][0].value,
+      'city': city[language == $language][0].value,
+      'country': country[language == $language][0].value,
     },
     date,
   }`,
@@ -72,7 +72,7 @@ export default {
   }`,
   technicalContributions: `*[_type == 'technicalContribution']|order(date desc){
     title,
-    'description': description[language == $language || _key == $language][0].value,
+    'description': description[language == $language][0].value,
     url,
   }`,
   theses: `*[_type == 'thesis' && defined(defense.date)]|order(defense.date desc){
@@ -87,15 +87,15 @@ export default {
   }`,
   teachingExperience: `*[_type == 'teaching']|order(academicYear desc, semester desc, hours desc){
     academicYear,
-    'subject': subject[language == $language || _key == $language][0].value,
-    'programme': programme[language == $language || _key == $language][0].value,
+    'subject': subject[language == $language][0].value,
+    'programme': programme[language == $language][0].value,
     'school': school->acronym,
     hours,
   }`,
   experience: `*[_type == 'experience']|order(start desc){
-    'title': title[language == $language || _key == $language][0].value,
+    'title': title[language == $language][0].value,
     company,
-    'description': description[language == $language || _key == $language][0].value,
+    'description': description[language == $language][0].value,
     start,
     end,
   }`,

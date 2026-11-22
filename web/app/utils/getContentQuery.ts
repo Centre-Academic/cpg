@@ -11,7 +11,7 @@ type ContentType =
 const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
   publication: ({ slice }) => groq`*[_type == 'publication'] | order(date desc)${slice || ''} {
     title,
-    'abstract': abstract[language == $languageCode || _key == $languageCode][0].value,
+    'abstract': abstract[language == $languageCode][0].value,
     'authors': authors[]->{
       'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
     }.name,
@@ -23,7 +23,7 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
     title,
     'location': select(
       location.online => $online,
-      location.city[language == $languageCode || _key == $languageCode][0].value + ', ' + location.country[language == $languageCode || _key == $languageCode][0].value,
+      location.city[language == $languageCode][0].value + ', ' + location.country[language == $languageCode][0].value,
     ),
     date,
     event,
@@ -32,7 +32,7 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
   }`,
   supervisedThesis: ({ slice }) => groq`*[_type == 'thesis' && defined(defense.date)] | order(defense.date desc)${slice || ''} {
     title,
-    'abstract': abstract[language == $languageCode || _key == $languageCode][0].value,
+    'abstract': abstract[language == $languageCode][0].value,
     'defenseDate': defense.date,
     'supervisors': supervisors[]->{
       'name': firstName + ' ' + lastName,
@@ -44,25 +44,25 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
   teaching: ({ filter, order }) => groq`*[_type == 'teaching'${filter || ''}] | order(${order || ''}) {
     academicYear,
     semester,
-    'subject': subject[language == $languageCode || _key == $languageCode][0].value,
-    'programme': programme[language == $languageCode || _key == $languageCode][0].value,
+    'subject': subject[language == $languageCode][0].value,
+    'programme': programme[language == $languageCode][0].value,
     'school': school->name + select(defined(school->acronym) => ' (' + school->acronym + ')', ''),
-    'description': description[language == $languageCode || _key == $languageCode][0].value,
+    'description': description[language == $languageCode][0].value,
   }`,
   technicalContribution: ({ slice }) => groq`*[_type == 'technicalContribution'] | order(date desc)${slice || ''} {
     title,
     language,
-    'description': description[language == $languageCode || _key == $languageCode][0].value,
+    'description': description[language == $languageCode][0].value,
     url,
   }`,
   thesisOffer: ({ slice }) => groq`*[_type == 'thesis' && !defined(student)]${slice || ''} {
     title,
-    'abstract': abstract[language == $languageCode || _key == $languageCode][0].value,
+    'abstract': abstract[language == $languageCode][0].value,
     'supervisors': supervisors[]->{
       'name': firstName + ' ' + lastName,
     }.name,
     degrees,
-    'studentProfile': studentProfile[language == $languageCode || _key == $languageCode][0].value,
+    'studentProfile': studentProfile[language == $languageCode][0].value,
   }`,
 };
 
