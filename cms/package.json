@@ -18,10 +18,11 @@
   ],
   "dependencies": {
     "@portabletext/types": "^4.0.1",
-    "@sanity/vision": "^5.8.1",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/vision": "^6.24.0",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^5.8.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.24.0",
     "sanity-plugin-internationalized-array": "^4.0.0",
     "styled-components": "^6.3.9"
   },

@@ -1,6 +1,8 @@
 import { defineField, defineType } from 'sanity';
 import type { PublicationLinkList, ThesisLinkList } from '../sanity.types';
-import { BookIcon, ArchiveIcon, CodeIcon } from '@sanity/icons';
+import { ArchiveIcon } from '@sanity/icons/Archive';
+import { BookIcon } from '@sanity/icons/Book';
+import { CodeIcon } from '@sanity/icons/Code';
 
 type LinkList = PublicationLinkList | ThesisLinkList;
 

@@ -1,4 +1,4 @@
-import { CalendarIcon } from '@sanity/icons';
+import { CalendarIcon } from '@sanity/icons/Calendar';
 import CvDotTex from '../../components/CvDotTex';
 import queries from './queries';
 import generateLatex from './generator';

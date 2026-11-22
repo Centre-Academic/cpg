@@ -1,8 +1,10 @@
 import type { CvSections, LanguageConfig } from '../tools/cvDotTex/types';
 
 import { Tool, useClient } from 'sanity';
-import { TabList, TabPanel, Tab, Code, Card, Container, Flex, Button, Text, Checkbox } from '@sanity/ui';
-import { CopyIcon, ThumbsUpIcon } from '@sanity/icons';
+import { TabList, TabPanel, Tab, Card, Container, Flex, Button, Text, Checkbox } from '@sanity/ui';
+import { Code } from '@sanity/ui/code';
+import { CopyIcon } from '@sanity/icons/Copy';
+import { ThumbsUpIcon } from '@sanity/icons/ThumbsUp';
 import { useEffect, useState } from 'react';
 
 interface CvDotTexToolOptions {
@@ -67,7 +69,7 @@ export default function CvDotTex({ tool }: { tool: Tool<CvDotTexToolOptions> }) 
                 />
             </Flex>
 
-            <TabList space={2}>
+            <TabList gap={2}>
                 {languages.map(({ code, name }, index) => (
                     <Tab
                         key={index}
