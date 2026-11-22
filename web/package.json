@@ -21,7 +21,7 @@
     "@nuxtjs/i18n": "^10.2.3",
     "@nuxtjs/sanity": "^2.1.0",
     "@portabletext/types": "^4.0.1",
-    "@portabletext/vue": "^1.0.14",
+    "@portabletext/vue": "^2.0.0",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue-email/components": "^0.0.21",
     "@vue-email/render": "^0.0.9",
