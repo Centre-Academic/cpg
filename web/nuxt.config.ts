@@ -1,11 +1,7 @@
 import { projectId, apiVersion, environment, token, domain } from './env';
 import vuePlugin from '@vitejs/plugin-vue';
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  // future: {
-  //   compatibilityVersion: 4,
-  // },
   compatibilityDate: '2025-05-15',
 
   css: ['~/assets/css/main.css'],
@@ -35,7 +31,6 @@ export default defineNuxtConfig({
     'dayjs-nuxt',
     '@nuxtjs/i18n',
     '@nuxt/test-utils/module',
-    '@pinia/nuxt',
     '@nuxt/eslint',
     '@nuxt/image',
   ],
