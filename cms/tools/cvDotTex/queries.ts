@@ -32,7 +32,11 @@ export default {
   publications: `*[_type == 'publication']|order(date desc){
     type,
     'authors': authors[]->{
-      'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
+      'name': lastName + ', ' + array::join([
+        string::split(string::split(firstName, '-')[0], '')[0] + '.',
+        select(defined(string::split(firstName, '-')[1]) => '-' + string::split(string::split(firstName, '-')[1], '')[0] + '.', ''),
+        select(defined(string::split(firstName, '-')[2]) => '-' + string::split(string::split(firstName, '-')[2], '')[0] + '.', ''),
+      ], '')
     }.name,
     date,
     title,

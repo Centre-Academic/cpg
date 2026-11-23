@@ -13,7 +13,11 @@ const queries: Record<ContentType, (modifiers: Modifiers) => string> = {
     title,
     'abstract': abstract[language == $languageCode][0].value,
     'authors': authors[]->{
-      'name': lastName + ', ' + string::split(firstName, '')[0] + '.',
+      'name': lastName + ', ' + array::join([
+        string::split(string::split(firstName, '-')[0], '')[0] + '.',
+        select(defined(string::split(firstName, '-')[1]) => '-' + string::split(string::split(firstName, '-')[1], '')[0] + '.', ''),
+        select(defined(string::split(firstName, '-')[2]) => '-' + string::split(string::split(firstName, '-')[2], '')[0] + '.', ''),
+      ], ''),
     }.name,
     date,
     type,
