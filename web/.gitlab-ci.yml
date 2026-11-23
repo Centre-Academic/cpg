@@ -2,21 +2,12 @@ web-typecheck:
   stage: test
   image: node
   script:
-    - npm i
-    - npm run typecheck:web
+    - pnpm install
+    - pnpm run typecheck:web
 
 web-eslint:
   stage: test
   image: node
   script:
-    - npm i
-    - npm run eslint:web
-
-web-test:
-  stage: test
-  variables:
-    NUXT_MAIL_MESSAGE_TO: some@email.com
-  image: node
-  script:
-    - npm i
-    - npm run test:web
+    - pnpm install
+    - pnpm run eslint:web

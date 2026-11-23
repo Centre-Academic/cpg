@@ -2,5 +2,5 @@ cms-typecheck:
   stage: test
   image: node
   script:
-    - npm i
-    - npm run typecheck:cms
+    - pnpm install
+    - pnpm run typecheck:cms
