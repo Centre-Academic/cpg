@@ -1,11 +1,13 @@
 import { defineField, defineType } from 'sanity';
 import { Card, Text } from '@sanity/ui';
 import { validations } from '../internationalizedArray';
+import { PresentationIcon } from '@sanity/icons/Presentation';
 
 export const teaching = defineType({
   type: 'document',
   name: 'teaching',
   title: 'Teaching experience',
+  icon: PresentationIcon,
   fieldsets: [
     {
       name: 'course',

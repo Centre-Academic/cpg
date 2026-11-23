@@ -3,6 +3,7 @@ import { validations } from '../internationalizedArray';
 import { InternationalizedArrayItem } from 'sanity-plugin-internationalized-array';
 import { Talk } from '../sanity.types';
 import { ValidationContext } from 'sanity';
+import { MicrophoneIcon } from '@sanity/icons/Microphone';
 
 function checkOnline(field: InternationalizedArrayItem[], { document }: ValidationContext) {
   return (document?.location as Talk['location']).online
@@ -18,6 +19,7 @@ export const talk = defineType({
   type: 'document',
   name: 'talk',
   title: 'Scientific dissemination',
+  icon: MicrophoneIcon,
   fields: [
     defineField({
       name: 'title',
