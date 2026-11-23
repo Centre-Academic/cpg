@@ -529,6 +529,13 @@
         },
         "optional": false
       },
+      "ects": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "number"
+        },
+        "optional": true
+      },
       "programme": {
         "type": "objectAttribute",
         "value": {

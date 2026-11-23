@@ -95,6 +95,7 @@ export default {
     'programme': programme[language == $language][0].value,
     'school': school->acronym,
     hours,
+    ects,
   }`,
   experience: `*[_type == 'experience']|order(start desc){
     'title': title[language == $language][0].value,

@@ -14,9 +14,9 @@ import getExperience from './sections/experience';
 import getLanguages from './sections/languages';
 
 export default (
-    data: CvSections,
-    language: LanguageConfig,
-    hideSensitiveData: boolean = false,
+  data: CvSections,
+  language: LanguageConfig,
+  hideSensitiveData: boolean = false,
 ) => `%!LW recipe=latexmk (lualatex)
 
 \\documentclass[a4paper,10pt]{article}
@@ -51,10 +51,10 @@ export default (
 %%% PAGE LAYOUT %%%
 %%%%%%%%%%%%%%%%%%%
 \\geometry{
-    margin=\\cvmargin,
-    footskip=\\mediumspace,
-    nohead,
-    nomarginpar,
+  margin=\\cvmargin,
+  footskip=\\mediumspace,
+  nohead,
+  nomarginpar,
 }
 \\newlength\\cvdatecell\\setlength\\cvdatecell{0.16\\textwidth}
 \\newlength\\cvcolsep\\setlength\\cvcolsep{0.02\\textwidth}

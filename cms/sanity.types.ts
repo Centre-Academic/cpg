@@ -92,6 +92,7 @@ export type Teaching = {
   semester: 1 | 2
   subject: InternationalizedArrayString
   hours: number
+  ects?: number
   programme: InternationalizedArrayString
   school: InstitutionReference
   description?: InternationalizedArrayTechText

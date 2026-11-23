@@ -14,7 +14,7 @@ export const teaching = defineType({
       options: { columns: 2 },
     },
     {
-      name: 'subject',
+      name: 'length',
       options: { columns: 2 },
     },
   ],
@@ -66,7 +66,15 @@ export const teaching = defineType({
       name: 'hours',
       title: 'Hours',
       type: 'number',
+      fieldset: 'length',
       validation: rule => rule.required().positive().precision(0),
+    }),
+    defineField({
+      name: 'ects',
+      title: 'ECTS',
+      type: 'number',
+      fieldset: 'length',
+      validation: rule => rule.integer().positive(),
     }),
     defineField({
       name: 'programme',
