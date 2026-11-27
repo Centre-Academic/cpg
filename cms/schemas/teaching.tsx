@@ -74,7 +74,7 @@ export const teaching = defineType({
       title: 'ECTS',
       type: 'number',
       fieldset: 'length',
-      validation: rule => rule.integer().positive(),
+      validation: rule => rule.positive(),
     }),
     defineField({
       name: 'programme',
