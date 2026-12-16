@@ -7,10 +7,10 @@
   "scripts": {
     "dev:web": "pnpm --filter './web' run dev",
     "dev:cms": "pnpm --filter './cms' run dev",
-    "typecheck:web": "npx nuxi typecheck web",
+    "eslint:web": "pnpm --filter './web' run lint",
+    "eslint:cms": "pnpm --filter './cms' run lint",
+    "typecheck:web": "pnpm --filter './web' run typecheck",
     "typecheck:cms": "tsc -p cms",
-    "eslint:web": "pnpm --filter './web' run eslint -w web",
-    "eslint:cms": "pnpm --filter './cms' run eslint -w cms",
     "test:web": "pnpm --filter './web' run test -w web"
   }
 }
