@@ -7,8 +7,8 @@
   "scripts": {
     "dev:web": "pnpm --filter './web' run dev",
     "dev:cms": "pnpm --filter './cms' run dev",
-    "eslint:web": "pnpm --filter './web' run lint",
-    "eslint:cms": "pnpm --filter './cms' run lint",
+    "lint:web": "pnpm --filter './web' run lint",
+    "lint:cms": "pnpm --filter './cms' run lint",
     "typecheck:web": "pnpm --filter './web' run typecheck",
     "typecheck:cms": "tsc -p cms",
     "test:web": "pnpm --filter './web' run test -w web"
