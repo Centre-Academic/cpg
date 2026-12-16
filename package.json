@@ -12,5 +12,6 @@
     "typecheck:web": "pnpm --filter './web' run typecheck",
     "typecheck:cms": "tsc -p cms",
     "test:web": "pnpm --filter './web' run test -w web"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
