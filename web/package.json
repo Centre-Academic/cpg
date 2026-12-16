@@ -6,11 +6,10 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt prepare && nuxt typecheck",
-    "eslint": "eslint",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
     "test": "vitest"
   },
   "dependencies": {
@@ -30,7 +29,7 @@
     "@vueuse/nuxt": "^15.0.0",
     "dayjs": "^1.11.23",
     "dayjs-nuxt": "^2.1.11",
-    "eslint": "^10.0.0",
+    "eslint": "^10.17.0",
     "nuxt": "^4.6.4",
     "typescript": "^6.0.3",
     "vue": "^3.5.16",
@@ -46,6 +45,7 @@
     "@iconify-json/logos": "^1.2.20",
     "@iconify-json/lucide": "^1.2.158",
     "@types/nodemailer": "^7.0.9",
-    "nodemailer": "^8.0.1"
+    "nodemailer": "^8.0.1",
+    "vue-tsc": "^3.4.1"
   }
 }

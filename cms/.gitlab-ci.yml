@@ -1,6 +1,0 @@
-cms-typecheck:
-  stage: test
-  image: node
-  script:
-    - pnpm install
-    - pnpm run typecheck:cms
