@@ -21,11 +21,6 @@ jobs:
           filters: |
             web:
               - 'web/**'
-            cms:
-              - 'cms/**'
-          filters: |
-            web:
-              - 'web/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
