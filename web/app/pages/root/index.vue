@@ -2,32 +2,34 @@
 useState<string>('page').value = 'home';
 useState<Section>('section').value = void 0;
 
-defineI18nRoute({
+definePageMeta({
+  i18n: {
     paths: {
-        en: '/',
-        ca: '/',
+      en: '/',
+      ca: '/',
     },
+  },
 });
 </script>
 
 <template>
-    <div>
-        <HomeImage />
+  <div>
+    <HomeImage />
 
-        <UContainer class="flex flex-col gap-10 sm:gap-20 items-center">
-            <HomePresentation />
+    <UContainer class="flex flex-col gap-10 sm:gap-20 items-center">
+      <HomePresentation />
 
-            <HomePublications />
+      <HomePublications />
 
-            <HomeTechnicalContributions />
+      <HomeTechnicalContributions />
 
-            <HomeScientificDissemination />
+      <HomeScientificDissemination />
 
-            <HomeThesisOffer />
+      <HomeThesisOffer />
 
-            <HomeSupervisedTheses />
+      <HomeSupervisedTheses />
 
-            <HomeTeaching />
-        </UContainer>
-    </div>
+      <HomeTeaching />
+    </UContainer>
+  </div>
 </template>

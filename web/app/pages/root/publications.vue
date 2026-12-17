@@ -2,42 +2,44 @@
 useState<string>('page').value = 'publications';
 useState<Section>('section').value = 'publications';
 
-defineI18nRoute({
+definePageMeta({
+  i18n: {
     paths: {
-        en: '/publications',
-        ca: '/publicacions',
+      en: '/publications',
+      ca: '/publicacions',
     },
+  },
 });
 
 const { data: publications } = await useFetchContent<Publication[]>(
-    getContentQuery('publication'),
-    {},
-    {
-        transform: (response) => ({
-          ...response,
-          data: contentToPlain<Publication>(response.data || [], ['title', 'abstract', 'authors', 'date', 'type']),
-        }),
-    },
+  getContentQuery('publication'),
+  {},
+  {
+    transform: (response) => ({
+      ...response,
+      data: contentToPlain<Publication>(response.data || [], ['title', 'abstract', 'authors', 'date', 'type']),
+    }),
+  },
 );
 
 const filter = ref('');
 const filteredPublications = computed(() => {
-    if (!filter.value) return publications.value;
+  if (!filter.value) return publications.value;
 
-    const filterRegexp = new RegExp(filter.value, 'i');
+  const filterRegexp = new RegExp(filter.value, 'i');
 
-    return publications.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
+  return publications.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
 });
 </script>
 
 <template>
-    <SharedSection v-model="filter">
-        <div class="flex flex-col gap-4">
-            <SectionsPublicationsItem
-                v-for="(publication, index) in filteredPublications"
-                :key="index"
-                v-bind="publication"
-            />
-        </div>
-    </SharedSection>
+  <SharedSection v-model="filter">
+    <div class="flex flex-col gap-4">
+      <SectionsPublicationsItem
+        v-for="(publication, index) in filteredPublications"
+        :key="index"
+        v-bind="publication"
+      />
+    </div>
+  </SharedSection>
 </template>

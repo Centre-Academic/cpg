@@ -1,18 +1,17 @@
 <script setup lang="ts">
 
-defineI18nRoute({
-    paths: {
-        en: '/',
-        ca: '/',
-    },
-});
-
 definePageMeta({
-    layout: 'about',
+  layout: 'about',
+  i18n: {
+    paths: {
+      en: '/',
+      ca: '/',
+    },
+  },
 });
 
 </script>
 
 <template>
-    <div>about</div>
+  <div>about</div>
 </template>

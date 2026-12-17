@@ -53,6 +53,7 @@ export default defineNuxtConfig({
     perspective: 'published',
     apiVersion,
   },
+
   i18n: {
     strategy: 'prefix_except_default',
     defaultLocale: 'en',
@@ -67,6 +68,7 @@ export default defineNuxtConfig({
     }],
     baseUrl: `https://${domain}`,
   },
+
   image: {
     provider: 'sanity',
     sanity: {

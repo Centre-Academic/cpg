@@ -4,8 +4,8 @@ import en from './locales/en';
 import ca from './locales/ca';
 
 export default defineI18nConfig(() => ({
-    messages: {
-        en,
-        ca,
-    },
+  messages: {
+    en,
+    ca,
+  },
 }));

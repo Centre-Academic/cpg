@@ -2,14 +2,16 @@
 useState<string>('page').value = 'privacyPolicy';
 useState<Section>('section').value = void 0;
 
-defineI18nRoute({
+definePageMeta({
+  i18n: {
     paths: {
-        en: '/privacy-policy',
-        ca: '/politica-de-privadesa',
+      en: '/privacy-policy',
+      ca: '/politica-de-privadesa',
     },
+  },
 });
 </script>
 
 <template>
-    <StaticPage />
+  <StaticPage />
 </template>

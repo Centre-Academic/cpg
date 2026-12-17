@@ -2,42 +2,44 @@
 useState<string>('page').value = 'supervisedTheses';
 useState<Section>('section').value = 'supervisedTheses';
 
-defineI18nRoute({
+definePageMeta({
+  i18n: {
     paths: {
-        en: '/supervised-theses',
-        ca: '/tesis-supervisades',
+      en: '/supervised-theses',
+      ca: '/tesis-supervisades',
     },
+  },
 });
 
 const { data: supervisedTheses } = await useFetchContent<SupervisedThesis[]>(
-    getContentQuery('supervisedThesis'),
-    {},
-    {
-        transform: (response) => ({
-          ...response,
-          data: contentToPlain<SupervisedThesis>(response.data || [], ['title', 'abstract', 'defenseDate', 'supervisors', 'university', 'degree']),
-        }),
-    },
+  getContentQuery('supervisedThesis'),
+  {},
+  {
+    transform: (response) => ({
+      ...response,
+      data: contentToPlain<SupervisedThesis>(response.data || [], ['title', 'abstract', 'defenseDate', 'supervisors', 'university', 'degree']),
+    }),
+  },
 );
 
 const filter = ref('');
 const filteredSupervisedTheses = computed(() => {
-    if (!filter.value) return supervisedTheses.value;
+  if (!filter.value) return supervisedTheses.value;
 
-    const filterRegexp = new RegExp(filter.value, 'i');
+  const filterRegexp = new RegExp(filter.value, 'i');
 
-    return supervisedTheses.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
+  return supervisedTheses.value?.filter(({ plainText }) => plainText!.match(filterRegexp));
 });
 </script>
 
 <template>
-    <SharedSection v-model="filter">
-        <div class="flex flex-col gap-4">
-            <SectionsSupervisedThesesItem
-                v-for="(supervisedThesis, index) in filteredSupervisedTheses"
-                :key="index"
-                v-bind="supervisedThesis"
-            />
-        </div>
-    </SharedSection>
+  <SharedSection v-model="filter">
+    <div class="flex flex-col gap-4">
+      <SectionsSupervisedThesesItem
+        v-for="(supervisedThesis, index) in filteredSupervisedTheses"
+        :key="index"
+        v-bind="supervisedThesis"
+      />
+    </div>
+  </SharedSection>
 </template>
