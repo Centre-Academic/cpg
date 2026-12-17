@@ -1,12 +1,10 @@
 import { createTransport } from 'nodemailer';
 import dayjs from 'dayjs';
-import { render } from '@vue-email/render';
-import SharedEmailTemplate from '@/components/Shared/Email/Template.vue';
 import type { FormFields } from '#shared/types/app';
 
-function renderEmail(fields: FormFields, version: 'html' | 'text') {
-  return render(
-    SharedEmailTemplate,
+function renderEmail(fields: FormFields) {
+  return renderEmailComponent(
+    'Template',
     {
       title: fields.title,
       email: fields.address,
@@ -14,10 +12,7 @@ function renderEmail(fields: FormFields, version: 'html' | 'text') {
       body: fields.body,
       timestamp: dayjs().format('YYYY-MM-DD, HH:mm:ss ([GMT]Z)'),
     },
-    {
-      pretty: version === 'html',
-      plainText: version === 'text',
-    },
+    { plainText: true },
   );
 }
 
@@ -31,6 +26,8 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const { html, text } = await renderEmail(body);
+
   const { nodemailer } = useRuntimeConfig();
   const transport = createTransport(nodemailer.smtp);
 
@@ -38,7 +35,7 @@ export default defineEventHandler(async (event) => {
     ...nodemailer.envelope,
     replyTo: body.address,
     subject: body.subject,
-    html: await renderEmail(body, 'html'),
-    text: await renderEmail(body, 'text'),
+    html,
+    text,
   });
 });

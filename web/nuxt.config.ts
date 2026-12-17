@@ -1,5 +1,4 @@
 import { projectId, apiVersion, environment, token, domain } from './env';
-import vuePlugin from '@vitejs/plugin-vue';
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
@@ -7,11 +6,6 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   devtools: { enabled: true },
 
-  nitro: {
-    rollupConfig: {
-      plugins: [vuePlugin()],
-    },
-  },
   app: {
     head: {
       link: [
@@ -32,7 +26,9 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxt/eslint',
     '@nuxt/image',
+    'nuxt-email-renderer',
   ],
+
   runtimeConfig: {
     sanity: {
       token,

@@ -3,6 +3,7 @@ packages:
   - cms
 
 allowBuilds:
+  '@parcel/watcher': false
   esbuild: false
   vue-demi: false
 linkWorkspacePackages: true
