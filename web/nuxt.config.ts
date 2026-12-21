@@ -1,4 +1,6 @@
-import { projectId, apiVersion, environment, token, domain } from './env';
+import { domain } from './env';
+
+const environment = process.env.NODE_ENV || 'development';
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
@@ -30,28 +32,25 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
-    sanity: {
-      token,
-    },
     nodemailer: {
       envelope: {
-        to: process.env.NUXT_NODEMAILER_ENVELOPE_TO,
+        to: '',
       },
       smtp: {
         host: 'smtp.gmail.com',
         port: 587,
         auth: {
-          user: process.env.NUXT_NODEMAILER_SMTP_AUTH_USER,
-          pass: process.env.NUXT_NODEMAILER_SMTP_AUTH_PASS,
+          user: '',
+          pass: '',
         },
       }
     },
   },
   sanity: {
-    projectId,
+    projectId: 'fbmw17ft',
     dataset: environment,
     perspective: 'published',
-    apiVersion,
+    apiVersion: '2026-12-21',
   },
 
   i18n: {
@@ -72,7 +71,7 @@ export default defineNuxtConfig({
   image: {
     provider: 'sanity',
     sanity: {
-      projectId,
+      projectId: 'fbmw17ft',
       dataset: environment,
     },
     presets: {
