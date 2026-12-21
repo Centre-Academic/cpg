@@ -4,7 +4,7 @@ import type { FormFields } from '#shared/types/app';
 
 function renderEmail(fields: FormFields) {
   return renderEmailComponent(
-    'Template',
+    'UserContact',
     {
       title: fields.title,
       email: fields.address,
